@@ -126,6 +126,11 @@ jobs:
           test -s dist/NomiUploader-Python-CLI.zip
           tag=nomi-uploader-v1.4i.9
           if gh release view "$tag" >/dev/null 2>&1; then
+            released_sha=$(gh api "repos/${{ github.repository }}/commits/$tag" --jq '.sha')
+            if [ "$released_sha" != "${{ github.sha }}" ]; then
+              echo "Release $tag already points to $released_sha. Skipping publication for this commit."
+              exit 0
+            fi
             gh release upload "$tag" dist/NomiUploader-Windows.zip dist/NomiUploader-Linux-x86_64.tar.gz dist/NomiUploader-macOS-arm64.zip dist/NomiUploader-macOS-x86_64.zip dist/NomiUploader-Python-CLI.zip --clobber
             gh release edit "$tag" --notes-file uploader/RELEASE.md
           else

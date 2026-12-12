@@ -166,7 +166,7 @@ function buildLayout(){
  const historyControls=document.getElementById("runHistory").closest(".row");
  historyPanel.insertBefore(historyControls,historyPanel.querySelector(".copy-tools"));
  const detail=document.createElement("div");detail.className="stack";
- detail.innerHTML=`<div id="selectedRun" class="status-line">Select a saved run.</div><div class="row"><button onclick="historyAction('resume')">Resume</button><button onclick="historyAction('modify')">Modify</button><button onclick="historyAction('restart')">Restart</button><button onclick="historyAction('replace')">Resume in a new room</button><button onclick="historyAction('delete')">Delete Run</button></div><div class="row"><label>Pass<select id="historyPass" onchange="loadBatch()"></select></label><label>Batch<select id="historyBatch" onchange="loadBatch()"></select></label></div><label>Message<select id="historyMessage" onchange="showRestartMessage()"></select></label><div class="row"><button onclick="loadBatch(true)">Go to checkpoint</button><button onclick="copyRestartPosition()">Copy restart position</button><span id="restartCopyFeedback" role="status"></span></div><textarea id="restartMessageText" aria-label="Selected restart message" rows="4" readonly></textarea><button onclick="historyAction('manual')">Manual Restart at selected message</button><label>Batch messages<textarea id="batchMessages" readonly rows="12"></textarea></label><label>Batch debug output<textarea id="batchDebug" readonly rows="9"></textarea></label>`;
+ detail.innerHTML=`<div id="selectedRun" class="status-line">Select a saved run.</div><div class="row"><button onclick="historyAction('resume')">Resume</button><button onclick="historyAction('modify')">Modify</button><button onclick="historyAction('restart')">Restart</button><button onclick="historyAction('replace')">Resume in a new room</button><button onclick="historyAction('delete')">Delete Run</button></div><div class="row"><label>Pass<input id="historyPass" type="number" min="1" step="1" value="1" onkeydown="if(event.key==='Enter')loadBatch()"></label><label>Batch<input id="historyBatch" type="number" min="1" step="1" value="1" onkeydown="if(event.key==='Enter')loadBatch()"></label><button onclick="loadBatch()">Load batch</button></div><div class="row"><label>Message number<input id="historyMessageJump" type="number" min="1" step="1" onkeydown="if(event.key==='Enter')jumpToHistoryMessage()"></label><button onclick="jumpToHistoryMessage()">Go to message</button></div><div class="row"><button id="previousBatchPage" disabled onclick="loadBatch(false,batchPage-1)">Previous page</button><span id="batchPageStatus" role="status"></span><button id="nextBatchPage" disabled onclick="loadBatch(false,batchPage+1)">Next page</button></div><label>Message<select id="historyMessage" onchange="showRestartMessage()"></select></label><div class="row"><button onclick="loadBatch(true)">Go to checkpoint</button><button onclick="copyRestartPosition()">Copy restart position</button><span id="restartCopyFeedback" role="status"></span></div><textarea id="restartMessageText" aria-label="Selected restart message" rows="4" readonly></textarea><button onclick="historyAction('manual')">Manual Restart at selected message</button><label>Batch messages<textarea id="batchMessages" readonly rows="12"></textarea></label><label>Batch debug output<textarea id="batchDebug" readonly rows="9"></textarea></label>`;
  historyControls.after(detail);
  // Keep settings available in the destination step, with appearance as its own panel.
  const appearance=document.createElement("section");
@@ -543,38 +543,59 @@ function renderUploadReview(){
  const destination=privateUpload?"Private chat":(room?.name||project.room_uuid||"Select an upload room")+" · Replies in "+(project.reply_destination==="private"?"private chat":"room");
  el("uploadReview").textContent=(project.nomi||"Select a receiving Nomi")+" · "+destination+"\n"+project.queue.map(item=>item.path.split(/[\\/]/).pop()).join(", ");
 }
-let batchRows=[];
+let batchRows=[], batchPage=1, loadedBatch=null;
 function showRestartMessage(){
  const row=batchRows.find(item=>item.index===Number(el("historyMessage").value));
  el("restartMessageText").value=row?.text||"";
 }
 function copyRestartPosition(){
- const pass=el("historyPass").value, index=el("historyMessage").value;
- if(pass&&index)copyText(pass+":"+index,"restartCopyFeedback");
+ if(!historySelectionIsCurrent())return;
+ const index=el("historyMessage").value;
+ if(index)copyText(loadedBatch.pass+":"+index,"restartCopyFeedback");
 }
-function fillNumberOptions(control,count,selected){
- control.replaceChildren(...Array.from({length:count},(_,i)=>new Option(i+1,i+1)));
- control.value=String(Math.min(count,selected));
+function historySelectionIsCurrent(){
+ return loadedBatch&&Number(el("historyPass").value)===loadedBatch.pass&&Number(el("historyBatch").value)===loadedBatch.batch;
 }
-async function loadBatch(reset=false){
+function jumpToHistoryMessage(){
+ const field=el("historyMessageJump");
+ if(field.value&&field.reportValidity())loadBatch(false,1,Number(field.value));
+}
+async function loadBatch(reset=false,page=1,messageIndex=null){
  const run=loadedRun;if(!run)return;
+ const batchField=el("historyBatch"),passField=el("historyPass");
+ if(!reset&&(!passField.reportValidity()||(messageIndex===null&&!batchField.reportValidity())))return;
  const token=++runDetailsToken;
- let batch=Number(el("historyBatch").value)||1, pass=Number(el("historyPass").value)||1;
+ loadedBatch=null;
+ el("previousBatchPage").disabled=true;el("nextBatchPage").disabled=true;
+ el("batchPageStatus").textContent="Loading messages…";
+ let batch=Number(batchField.value)||1, pass=Number(passField.value)||1;
  try{
-  const data=await call("run_details",run,batch,pass,reset);
+  const data=await call("run_details",run,batch,pass,reset,page,messageIndex);
   if(token!==runDetailsToken||run!==loadedRun)return;
   batch=data.batch||batch;pass=data.pass_number||pass;
   const r=data.recovery;
   el("selectedRun").textContent=(r.nomi||"Unknown Nomi")+(r.upload_destination==="private"?" · Private chat":" · Room "+(r.room_uuid||"unknown"))+" · "+run+"\n"+checkpointPosition(r);
-  fillNumberOptions(el("historyBatch"),data.batches,batch);
-  fillNumberOptions(el("historyPass"),data.passes,pass);
-  el("historyMessage").replaceChildren(...data.messages.map(row=>new Option(pass+":"+row.index+" · "+row.kind+" · "+row.text.slice(0,90),row.index)));
+  batchField.max=data.batches;batchField.value=batch;
+  passField.max=data.passes;passField.value=pass;
+  el("historyMessageJump").max=data.total_messages;
+  batchPage=data.page;
+  loadedBatch={batch,pass};
+  el("previousBatchPage").disabled=batchPage<=1;
+  el("nextBatchPage").disabled=batchPage>=data.pages;
+  const first=data.messages[0]?.index,last=data.messages.at(-1)?.index;
+  el("batchPageStatus").textContent="Batch "+batch+" of "+data.batches+" · Messages "+first+"–"+last+" · Page "+batchPage+" of "+data.pages;
+  const picker=el("historyMessage");
+  picker.replaceChildren();
+  for(const row of data.messages){
+   picker.add(new Option(pass+":"+row.index+" · "+row.kind+" · "+row.text.slice(0,90),row.index));
+  }
   el("batchMessages").value=data.messages.map(row=>pass+":"+row.index+" · batch "+batch+"/"+data.batches+" · "+row.kind+(row.entry_label?" · "+row.entry_label:"")+(row.part?" · part "+row.part+"/"+row.parts:"")+"\n"+row.text).join("\n\n");
   if(data.position)el("historyMessage").value=String(data.position[1]);
   batchRows=data.messages;showRestartMessage();
   el("batchDebug").value=data.debug.join("\n")||"No recorded activity for this batch and pass.";
  }catch(e){if(token===runDetailsToken){
   el("selectedRun").textContent=run;
+  el("batchPageStatus").textContent="Could not load messages";
   el("batchMessages").value=String(e);
   el("batchDebug").value="";
   el("historyMessage").replaceChildren();batchRows=[];showRestartMessage();
@@ -588,7 +609,11 @@ async function historyAction(action){
    await call("delete_run",run);
    loadedRun=null;++runDetailsToken;
    el("selectedRun").textContent="Select a saved run.";
-   for(const id of ["historyBatch","historyPass","historyMessage"])el(id).replaceChildren();
+   loadedBatch=null;batchRows=[];batchPage=1;
+   el("historyMessage").replaceChildren();el("historyMessageJump").value="";
+   el("historyBatch").value=1;el("historyPass").value=1;
+   el("batchPageStatus").textContent="";
+   el("previousBatchPage").disabled=true;el("nextBatchPage").disabled=true;
    for(const id of ["batchMessages","batchDebug","restartMessageText"])el(id).value="";
    await poll();await refreshRuns();return
   }
@@ -598,7 +623,8 @@ async function historyAction(action){
   }
   if(action==="restart"){if(confirm("Restart this run from its first message using its saved plan? Messages already sent may be duplicated.")){await call("restart_saved",run,1,1);showView("upload")}return}
   if(action==="manual"){
-   const pass=Number(el("historyPass").value),index=Number(el("historyMessage").value);
+   if(!historySelectionIsCurrent()){alert("Load the selected pass and batch before restarting.");return}
+   const pass=loadedBatch.pass,index=Number(el("historyMessage").value);
    if(!pass||!index)return;
    const target=pass+":"+index+"\n\n"+el("restartMessageText").value;
    if(confirm("Restart at "+target+"? Messages already sent from this point may be duplicated.")){

@@ -781,14 +781,16 @@ class API:
 
     @staticmethod
     def _history_rows(cp):
-        rows = []
+        return list(API._iter_history_rows(cp))
+
+    @staticmethod
+    def _iter_history_rows(cp):
         with cp.open(encoding="utf-8") as history:
             for line in history:
                 try:
-                    rows.append(json.loads(line))
+                    yield json.loads(line)
                 except ValueError:
                     break
-        return rows
 
     @staticmethod
     def _run_completed(directory, rows):
@@ -866,42 +868,77 @@ class API:
         if run_id != (self.project.get("active_run") or "legacy"):
             raise ValueError("The selected run changed. Reopen the action.")
 
-    def run_details(self, run_id, batch=1, pass_number=1, at_checkpoint=False):
+    def _history_plan(self, directory):
+        plan_file = directory/"plan.json"
+        checkpoint = directory/"upload.jsonl"
+        source = plan_file if plan_file.is_file() else checkpoint
+        stat = source.stat()
+        revision = (source, stat.st_ino, stat.st_mtime_ns, stat.st_size)
+        cached = getattr(self, "_history_plan_cache", None)
+        if cached is not None and cached[0] == revision:
+            return cached[1], cached[2]
+
+        plan = json.loads(plan_file.read_text(encoding="utf-8")) if source == plan_file else self._checkpoint_plan(checkpoint)
+        batch_starts = []
+        for index, message in enumerate(plan["messages"]):
+            if message["batch"] > len(batch_starts):
+                batch_starts.append(index)
+        batch_starts.append(len(plan["messages"]))
+        self._history_plan_cache = (revision, plan, batch_starts)
+        return plan, batch_starts
+
+    def run_details(self, run_id, batch=1, pass_number=1, at_checkpoint=False, page=1, message_index=None):
         self._require_selected(run_id)
         directory = self._active_dir()
-        plan_file = directory/"plan.json"
-        cp = directory/"upload.jsonl"
-        rows = self._history_rows(cp)
-        if plan_file.is_file():
-            plan = json.loads(plan_file.read_text(encoding="utf-8"))
-        else:
-            plan = self._checkpoint_plan(cp)
+        checkpoint = directory/"upload.jsonl"
+        plan, batch_starts = self._history_plan(directory)
         recovery = self.recovery_status()
         position = None
+        batch, pass_number, page = int(batch), int(pass_number), int(page)
         if at_checkpoint:
             pending = recovery.get("uncertain_sends") or recovery.get("ambiguous_replies") or recovery.get("retryable_replies") or recovery.get("unrequested_replies")
             position = pending[0] if pending else recovery.get("next") or recovery.get("last_confirmed")
-            if position and 1 <= position[1] <= len(plan["messages"]):
-                pass_number, index = position
-                batch = plan["messages"][index-1]["batch"]
-        messages = [dict(row, index=i) for i, row in enumerate(plan["messages"], 1)
-                    if row["batch"] == int(batch)]
-        positions = {row["index"] for row in messages}
+            if position is None:
+                batch, pass_number, page = 1, 1, 1
+        elif message_index is not None:
+            position = (pass_number, int(message_index))
+
+        page_size = 200
+        if position:
+            pass_number, message_index = position
+            if not 1 <= message_index <= len(plan["messages"]):
+                raise ValueError(f"Message must be between 1 and {len(plan['messages'])}.")
+            batch = plan["messages"][message_index-1]["batch"]
+            page = (message_index-1-batch_starts[batch-1]) // page_size + 1
+        if not 1 <= pass_number <= plan["passes"]:
+            raise ValueError(f"Pass must be between 1 and {plan['passes']}.")
+        if not 1 <= batch <= plan["batches"]:
+            raise ValueError(f"Batch must be between 1 and {plan['batches']}.")
+
+        start, stop = batch_starts[batch-1:batch+1]
+        pages = (stop-start+page_size-1) // page_size
+        page = max(1, min(page, pages))
+        first = start+(page-1)*page_size
+        last = min(first+page_size, stop)
+        messages = [dict(row, index=index) for index, row in
+                    enumerate(plan["messages"][first:last], first+1)]
         debug = deque(maxlen=2000)
         log = directory/"debug.log"
         if log.is_file():
             with log.open(encoding="utf-8", errors="replace") as stream:
                 for line in stream:
                     match = re.match(r"(\d+):(\d+) · ", line)
-                    if match and int(match[1]) == int(pass_number) and int(match[2]) in positions:
+                    if match and int(match[1]) == pass_number and first < int(match[2]) <= last:
                         debug.append(line.rstrip())
         if not debug:
-            for event in rows:
-                if event.get("pass") == int(pass_number) and event.get("index") in positions:
-                    debug.append(f"{pass_number}:{event['index']} · {event['event']}")
+            for event in self._iter_history_rows(checkpoint):
+                index = event.get("index")
+                if event.get("pass") == pass_number and isinstance(index, int) and first < index <= last:
+                    debug.append(f"{pass_number}:{index} · {event['event']}")
         return {"messages": messages, "debug": list(debug), "batches": plan["batches"],
                 "passes": plan["passes"], "recovery": recovery, "batch": batch,
-                "pass_number": pass_number, "position": position}
+                "pass_number": pass_number, "position": position, "page": page,
+                "pages": pages, "total_messages": len(plan["messages"])}
 
     def _checkpoint_plan(self, checkpoint):
         self.recovery_status()

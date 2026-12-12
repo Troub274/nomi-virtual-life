@@ -109,6 +109,29 @@ class StatusPollingTests(unittest.TestCase):
         self.assertEqual(details["messages"], [{"text": "second", "batch": 2, "index": 2}])
         self.assertEqual(details["debug"], ["2:2 · message 2/2 · batch 2/2 · sending content"])
 
+    def test_large_history_plan_pages_messages_and_jumps_to_batch_1800(self):
+        self.write_checkpoint(1)
+        plan = self.gui.DATA/"plan.json"
+        messages = [{"text": f"Message {index}", "batch": 1} for index in range(1, 140001)]
+        messages.extend({"text": f"Batch {batch}", "batch": batch} for batch in range(2, 1801))
+        plan.write_text(json.dumps({"messages": messages, "batches": 1800, "passes": 1}),
+                        encoding="utf-8")
+        (self.gui.DATA/"debug.log").write_text(
+            "1:1800 · message 1800/141799 · delivery unverified\n"
+            "1:1801 · message 1801/141799 · confirmed\n", encoding="utf-8")
+        first = self.api.run_details("legacy", at_checkpoint=True)
+        self.assertEqual(len(first["messages"]), 200)
+        self.assertEqual(first["pages"], 700)
+        with patch.object(Path, "read_text", side_effect=AssertionError("plan should be cached")):
+            target = self.api.run_details("legacy", message_index=1800)
+            self.assertEqual(target["page"], 9)
+            self.assertEqual(target["messages"][-1]["index"], 1800)
+            self.assertEqual(target["position"], (1, 1800))
+            self.assertEqual(len(target["debug"]), 1)
+            self.assertIn("delivery unverified", target["debug"][0])
+            last = self.api.run_details("legacy", batch=1800)
+            self.assertEqual(last["messages"], [{"text": "Batch 1800", "batch": 1800, "index": 141799}])
+
     def test_warning_covers_unselected_room_and_accepts_override(self):
         other = uuid.uuid4().hex
         room, nomi = str(uuid.uuid4()), str(uuid.uuid4())
