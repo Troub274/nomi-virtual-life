@@ -68,6 +68,12 @@ reply. Choose **Resume** to continue. If a cleanly paused run's room was deleted
 choose **Resume in a new room** to create a replacement and continue from the
 same checkpoint.
 
+If a late reply appears in private chat, select **Reply received — Continue**
+in **Upload**. Verify that the displayed prompt matches the reply you saw and
+confirm receipt. Pasting the reply is optional. The uploader records the
+receipt and continues without retrying the acknowledged prompt. If another
+operation needs review, use **Normal Resume** to deal with it explicitly.
+
 To replay part of the saved plan, select the message and choose **Manual Restart
 at selected message**. To change the plan first, choose **Modify**, edit the
 inputs and settings, and preview the revised plan before selecting the restart

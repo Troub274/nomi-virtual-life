@@ -149,6 +149,25 @@ class StatusPollingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "generation changed"):
             self.api.recover_resume(run_id="legacy", generation=2)
 
+    def test_continue_after_private_receipt_rejects_other_pending_retries(self):
+        self.write_checkpoint(2)
+        status = {"state": "SAFE_TO_RESUME", "generation": 1, "retryable_replies": [(1, 2)]}
+        with patch.object(self.api, "recovery_status", return_value=status), \
+             patch.object(self.api, "_run", return_value=True) as run:
+            with self.assertRaisesRegex(ValueError, "No retry was authorized"):
+                self.api.continue_after_received_replies("legacy", 1)
+            run.assert_not_called()
+            status["retryable_replies"] = []
+            self.assertTrue(self.api.continue_after_received_replies("legacy", 1))
+            self.assertFalse(any(arg.startswith(("--recover-", "--retry-")) for arg in run.call_args.args[0]))
+
+    def test_advanced_recovery_accepts_numeric_pass_and_message(self):
+        self.write_checkpoint(2)
+        with patch.object(self.api, "recovery_status", return_value={"state": "SAFE_TO_RESUME"}), \
+             patch.object(self.api, "_run", return_value=True) as run:
+            self.assertTrue(self.api.advanced_resume("noreply", " 1:499 "))
+            self.assertIn("1:499", run.call_args.args[0])
+
     def test_new_reply_attempt_does_not_inherit_old_rejection(self):
         events = [
             {"event": "start", "room_uuid": "room", "passes": 1, "messages_per_pass": 1},

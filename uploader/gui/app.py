@@ -1022,6 +1022,16 @@ class API:
         return self._checkpoint_module.accept_private_reply(cp,position,text.strip(),allow_empty=True)
 
     @run_action
+    def continue_after_received_replies(self, run_id, generation):
+        self._require_selected(run_id)
+        status = self.recovery_status()
+        if status.get("generation") != generation:
+            raise ValueError("The checkpoint generation changed. Reopen recovery.")
+        if any(status.get(key) for key in ("uncertain_sends", "ambiguous_replies", "retryable_replies")):
+            raise ValueError("Another operation still needs review. No retry was authorized.")
+        return self.recover_resume(run_id=run_id, generation=generation)
+
+    @run_action
     def recover_resume(self, send_tokens=None, reply_tokens=None, run_id=None, replace_room=False, generation=None):
         """Explicitly authorized recovery; preserve the checkpoint as the source of truth."""
         if self.proc and self.proc.poll() is None:
@@ -1071,7 +1081,8 @@ class API:
             raise ValueError("Unsupported advanced recovery operation.")
         if self.proc and self.proc.poll() is None:
             raise RuntimeError("Stop the active upload before recovery.")
-        if not re.fullmatch(r"[1-9]\\d*:[1-9]\\d*", str(position)):
+        position = str(position).strip()
+        if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", position):
             raise ValueError("Position must be PASS:INDEX (positive integers).")
         directory=self._active_dir()
         if not self._has_checkpoint(directory):

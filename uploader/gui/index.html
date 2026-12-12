@@ -70,7 +70,7 @@ pre{white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;ba
 <label>Fallback Reply Prompt<textarea id="replyPrompt" placeholder="Leave blank to use the periodic prompt for each content type" oninput="editSettings()" style="min-height:75px"></textarea></label>
 <p class="small">A file's reflection interval can override this default. A blank file interval uses Settings; 0 disables reflections.</p>
 </div></section>
-<section><h2>Run controls</h2><p id="uploadReview" class="status-line"></p><div class="row"><button onclick="start(true)">Preview / dry run</button><button class="primary" onclick="start(false)">Start NEW upload</button><button onclick="resume()">Normal Resume</button><button onclick="openRestartPicker()">Manual Restart…</button><button id="pauseButton" onclick="pauseUpload()">Pause</button></div>
+<section><h2>Run controls</h2><p id="uploadReview" class="status-line"></p><div class="row"><button onclick="start(true)">Preview / dry run</button><button class="primary" onclick="start(false)">Start NEW upload</button><button onclick="resume()">Normal Resume</button><button id="continueReceivedReplyButton" disabled onclick="resume(false,null,true)">Reply received — Continue</button><button onclick="openRestartPicker()">Manual Restart…</button><button id="pauseButton" onclick="pauseUpload()">Pause</button></div>
 <div class="row"><select id="runHistory" onchange="switchRun()" style="flex:1" aria-label="Previous upload runs"><option value="">Upload history</option></select><button onclick="refreshRuns()">Refresh history</button><button onclick="switchRun()">Load run</button></div>
 <p class="small" id="recoveryRecommendation">Recovery recommendation: no checkpoint selected</p><p class="small" id="state">Connecting to desktop host…</p><progress id="bar" max="1" value="0"></progress><p id="stats" class="small">No upload yet</p>
 <p class="small">Start NEW upload creates a separate checkpoint, even when changing Nomis. Resume continues the currently selected run. Previous run files are retained locally. Preview never sends messages.</p>
@@ -682,7 +682,7 @@ function renderRecoveryOptions(status){
  sendBtn.disabled=!sends.length;replyBtn.disabled=!replies.length;
  summary.textContent=sends.length+" uncertain content send(s), "+replies.length+" uncertain reply request(s). Buttons are enabled only when the selected checkpoint records a matching operation.";
 }
-function receivedReplyDialog(item){
+function receivedReplyDialog(item, allowRetry=true){
  return new Promise(resolve=>{
   const dialog=document.createElement("dialog");
   dialog.style.cssText="max-width:650px;width:85%;background:#181c22;color:inherit;border:1px solid #a64dff;border-radius:12px";
@@ -694,7 +694,10 @@ function receivedReplyDialog(item){
   dialog.querySelector("form").onsubmit=e=>{e.preventDefault();finish("received")};
   text.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();finish("received")}};
   dialog.querySelector('[data-action="wait"]').onclick=()=>finish("wait");
-  dialog.querySelector('[data-action="retry"]').onclick=()=>{
+  const retry=dialog.querySelector('[data-action="retry"]');
+  retry.hidden=!allowRetry;
+  retry.onclick=()=>{
+   if(!allowRetry)return;
    if(confirm("Resend this reflection prompt? A reply may already exist, so this could produce a duplicate."))finish("retry");
   };
   dialog.oncancel=e=>{e.preventDefault();finish("wait")};
@@ -702,7 +705,7 @@ function receivedReplyDialog(item){
  });
 }
 let resuming=false;
-async function resume(replaceRoom=false, runId=null){
+async function resume(replaceRoom=false, runId=null, receivedOnly=false){
  if(resuming)return;
  resuming=true;
  try{
@@ -712,12 +715,18 @@ async function resume(replaceRoom=false, runId=null){
 
    const generation=status.generation;
    const privateReplies=await call("private_reply_recovery");
+   if(receivedOnly&&!privateReplies.length)throw Error("No pending private reply to confirm.");
    const authorizedReplies=[];
    for(const item of privateReplies){
-     const answer=await receivedReplyDialog(item);
+     const answer=await receivedReplyDialog(item,!receivedOnly);
      if(answer.action==="wait"){el("state").textContent="Paused — waiting for your reply review.";return}
      if(answer.action==="received")await call("accept_received_reply",item.checkpoint,item.position,answer.text,generation);
      else authorizedReplies.push(item.position);
+   }
+   if(receivedOnly){
+     await call("continue_after_received_replies",runId,generation);
+     el("state").textContent="Continuing after the received reply…";
+     return;
    }
    status=await call("recovery_status");
    if(status.generation!==generation)throw Error("Checkpoint generation changed. Reopen Resume.");
@@ -771,6 +780,7 @@ else{
  const recommendation=[identity,recovery.recommendation,checkpointPosition(recovery)].filter(Boolean).join("\n");
  const actionText=el("recommendedActionText");
  if(actionText.textContent!==recommendation)actionText.textContent=recommendation;
+ el("continueReceivedReplyButton").disabled=s.running||recovery.reply_destination!=="private"||!recovery.ambiguous_replies?.length;
  el("pauseButton").disabled=!s.running||s.operation!=="upload"||s.pause_requested;
  if(s.running){el("recoverSendButton").disabled=true;el("recoverReplyButton").disabled=true}
 }

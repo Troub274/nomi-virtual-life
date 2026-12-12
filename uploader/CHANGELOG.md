@@ -7,6 +7,8 @@
 - A paused run can continue in a fresh room from its checkpoint. **Destination → Manage all account rooms** includes rooms whose Nomi was deleted. Room deletion warns about unfinished runs and offers an explicit override.
 - New uploads validate the queue before sending and apply the same export prompt and interval settings as Preview. Blank file intervals inherit Settings and zero disables repetition or replies.
 - Recovery stays tied to the selected run and checkpoint generation. A newer reply attempt requires its own result, and a fully confirmed run can finish saving its local output after interruption.
+- **Reply received — Continue** acknowledges a late private-chat reply and continues from the checkpoint without authorizing a retry. Advanced recovery accepts valid pass and message positions such as `1:499`.
+- The uploader guide documents the Knowledge-mode workaround for undated or inconsistently formatted transcripts.
 - The Recommended Action box updates only when its text changes. The workspace and history load even if API-key setup is canceled.
 
 ## 1.4i.7 — 2026-11-21
