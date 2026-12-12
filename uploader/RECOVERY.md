@@ -3,12 +3,14 @@
 **Quick lookup:** [Error → Recovery Command Quick Reference](ERROR_RECOVERY_QUICK_REFERENCE.md) — symptom-to-command table, checkpoint inspection, and tested incident examples.
 
 
-**Applies to:** Nomi Uploader v1.3, repository `Troub274/nomi-virtual-life`, `uploader/nomi-uploader.py` and `uploader/legacy_v085.py`  
+**Applies to:** Nomi Uploader 1.4i.8, repository `Troub274/nomi-virtual-life`, `uploader/nomi-uploader.py` and `uploader/legacy_v085.py`
+
 **Prepared:** October 13, 2026  
-**Updated:** November 2, 2026 — v1.3 normal resume, manual restart and current recovery guidance  
+**Updated:** December 12, 2026
+
 **Status:** Operational manual. The exact v1.0 uploader is preserved at `uploader/archive/nomi-uploader-v1.0.py`.
 
-## Protected rooms and checkpoint locks
+## CLI room protection and checkpoint locks
 
 The room utility marks a room `PROTECTED` when an unfinished checkpoint in the
 chosen checkpoint directory refers to it. Protection helps prevent deleting a
@@ -58,22 +60,29 @@ Unlinking it while another process holds it can defeat concurrent-run exclusion.
 There is currently no Unprotect action in the utility. This procedure changes
 which checkpoints the utility scans while preserving the upload's audit history.
 
-## v1.3 GUI recovery (current)
+## Desktop checkpoint recovery
 
-Use **Normal Resume** when the GUI recommends it. For an ambiguous
-send or reply, the GUI identifies the affected message and asks before
-authorizing a potentially duplicate retry. If the existing journal or source
-plan is no longer usable, choose **Manual Restart** and enter the pass and
-message index in the **newly regenerated plan**. That appends a hard
-`manual_restart` boundary to the same append-only journal; earlier records are
-retained as history. If the source grew from 100 to 110 planned messages, a
-restart at 23 now means 23 of 110. Manual Restart may resend already-delivered
-content. No manual JSONL editing is necessary for normal operation.
+Open **History**, load the run, and choose **Go to checkpoint**. Use the message
+and debug views to check the last confirmed position and any pending send or
+reply. Choose **Resume** to continue. If a cleanly paused run's room was deleted,
+choose **Resume in a new room** to create a replacement and continue from the
+same checkpoint.
 
-The raw CLI equivalent is:
+To replay part of the saved plan, select the message and choose **Manual Restart
+at selected message**. To change the plan first, choose **Modify**, edit the
+inputs and settings, and preview the revised plan before selecting the restart
+position. Restart appends a boundary to the same journal and can resend content.
+
+**Destination → Manage all account rooms** can delete a room after its Nomi has
+been deleted. The confirmation lists unfinished runs that use the room.
+**History → Delete Run** moves the selected run to `deleted-runs` and keeps the
+room. Pause an active run before deleting it.
+
+To resume a paused CLI run in a replacement room:
+
 ```sh
-python uploader/nomi-uploader.py --resume --manual-restart 1:23 \
-  --checkpoint PATH --completion COMPLETION_PATH --replies REPLIES_PATH revised.txt
+python uploader/nomi-uploader.py --resume --replace-room-on-resume \
+  --checkpoint upload.jsonl --completion completed.json --replies replies.txt
 ```
 
 The procedures below document historical incidents and advanced recovery

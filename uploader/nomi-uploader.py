@@ -558,6 +558,7 @@ def active_records(path):
     boundary=history[at]
     start=dict(boundary["start"])
     start["event"]="start"
+    start["generation"]=boundary.get("generation",at+1)
     first_pass=int(boundary["pass"])
     first_index=int(boundary["index"])
     count=int(start["messages_per_pass"])
@@ -728,13 +729,16 @@ def migration_room(events):
     return room
 
 
-def migrate_resume(cp, old, nomi, room):
+def migrate_resume(cp, old, nomi, room, fresh=False):
     """Migrate a pending-reply resume while preserving journal evidence."""
     intents=[e for e in old if e.get("event")=="room_migration_intent"]
     if intents:
         intent=intents[-1]
         if any(e.get("event")=="room_migrated" and e.get("migration_id")==intent["migration_id"] for e in old):
-            return room
+            if not fresh:
+                return room
+            intents = []
+    if intents:
         matches=[r for r in legacy.list_rooms() if r.get("name")==intent["room_name"]]
         if len(matches)!=1:
             raise RuntimeError("Migration creation outcome uncertain; inspect rooms for "+intent["room_name"]+"; no automatic create retry")
@@ -761,6 +765,18 @@ def migrate_resume(cp, old, nomi, room):
     return rid
 
 
+def latest_reply_results(events):
+    """Return results associated with the latest attempt at each position."""
+    results = {}
+    for event in events:
+        key = (event.get("pass"), event.get("index"))
+        if event.get("event") == "reply_attempt":
+            results.pop(key, None)
+        elif event.get("event") == "reply_uncertain":
+            results[key] = event
+    return results
+
+
 def checkpoint_summary(path, events=None):
     """Classify the active checkpoint generation for safe recovery decisions."""
     cp=Path(path)
@@ -776,9 +792,8 @@ def checkpoint_summary(path, events=None):
     reply_committed={(r.get("pass"),r.get("index")) for r in old if r.get("event")=="reply_committed"}
     abandoned={(r.get("pass"),r.get("index")) for r in old if r.get("event")=="reply_abandoned"}
     retryable={
-        (r.get("pass"),r.get("index")) for r in old
-        if r.get("event")=="reply_uncertain"
-        and r.get("http_status") is not None
+        (r.get("pass"),r.get("index")) for r in latest_reply_results(old).values()
+        if r.get("http_status") is not None
         and legacy.err_type(r.get("api_response")) in reply_wait_errors(init.get("reply_destination", "room"))
     }
     uncertain_sends=attempts-confirmed
@@ -805,10 +820,11 @@ def checkpoint_summary(path, events=None):
             if next_key: break
     return {
         "state":state,"checkpoint":str(cp),"nomi":init.get("nomi_name"),"nomi_uuid":init.get("nomi_uuid"),
-        "room_uuid":migration_room(old),"run_id":init.get("run_id"),
+        "room_uuid":migration_room(old),"run_id":init.get("run_id"),"generation":init.get("generation",1),
         "reply_destination":init.get("reply_destination", "room"),
-        "confirmed":len(confirmed),"expected":expected,
+        "confirmed":len(confirmed),"expected":expected,"passes":int(init.get("passes",1)),
         "last_confirmed":max(confirmed) if confirmed else None,
+        "paused":old[-1].get("event")=="paused",
         "last_entry":last_event.get("entry_label") if last_event else None,
         "last_part":last_event.get("part") if last_event else None,
         "last_parts":last_event.get("parts") if last_event else None,
@@ -816,6 +832,7 @@ def checkpoint_summary(path, events=None):
         "uncertain_sends":sorted(uncertain_sends),
         "ambiguous_replies":sorted(ambiguous_replies),
         "retryable_replies":sorted(pending_replies & retryable),
+        "unrequested_replies":sorted(prompts-reply_attempts-reply_committed-abandoned),
         "entry_range":init.get("entry_range"),
         "chunk_mode":init.get("chunk_mode","bytes"),
         "chunk_limit":init.get("chunk_limit",init.get("chunk_chars",init.get("chunk_bytes",750)))
@@ -983,6 +1000,9 @@ def _upload_locked(args):
         if not hasattr(args, name):
             setattr(args, name, default)
     migrating=getattr(args,"new_room_on_resume",False)
+    replace_room=getattr(args,"replace_room_on_resume",False)
+    if replace_room and (not args.resume or migrating or args.room or args.dry_run or getattr(args,"manual_restart",None)):
+        raise ValueError("Replacement room requires a normal resume")
     tokens=getattr(args,"abandon_reply",[]) or []
     if (migrating or tokens) and not args.resume: raise ValueError("migration flags require --resume")
     if bool(tokens)!=bool(migrating): raise ValueError("--new-room-on-resume and --abandon-reply must be used together")
@@ -1008,10 +1028,11 @@ def _upload_locked(args):
         year=init["year"]; order=init["order"]; room=migration_room(old)
         if args.room and args.room!=room: raise ValueError("--room cannot override checkpoint room")
         files=(args.files if manual and args.files else init["files"])
-        passes=(args.passes if manual else init["passes"])
-        if not manual:
+        revised=bool(manual and args.files)
+        passes=(args.passes if revised else init["passes"])
+        if not revised:
             args.user=init.get("user","")
-        if not manual:
+        if not revised:
             args.process_every=init.get("process_every",0)
             args.header_every=init.get("header_every",0)
             args.header_text=init.get("header_text","")
@@ -1022,8 +1043,8 @@ def _upload_locked(args):
         else:
             chunk_mode="bytes"
             chunk_limit=int(init.get("chunk_limit",init.get("chunk_bytes",750)))
-        entry_range=parse_entry_range(getattr(args,"entries",None) if manual else init.get("entry_range"))
-        if manual:
+        entry_range=parse_entry_range(getattr(args,"entries",None) if revised else init.get("entry_range"))
+        if revised:
             chunk_mode="chars"
             chunk_limit=int(getattr(args,"chunk_chars",None) or DEFAULT_CHUNK_CHARS)
     else:
@@ -1046,13 +1067,13 @@ def _upload_locked(args):
         else:
             chunk_mode="chars"; chunk_limit=int(char_limit or DEFAULT_CHUNK_CHARS)
     if not files: raise ValueError("Specify at least one document")
-    if old and not manual:
+    if old and not revised:
         export_options=init.get("export_options",{})
     else:
         export_options=json.loads(Path(args.export_options).read_text(encoding="utf-8")) if getattr(args,"export_options",None) else {}
     prompt_table = init.get("prompt_table") if old else load_prompt_table()
     include_prompt_dates=chunk_mode=="chars" and (
-        not old or bool(manual) or init.get("include_prompt_dates",False))
+        not old or bool(manual and revised) or init.get("include_prompt_dates",False))
     messages=plan_text(files,nomi["name"],args.user,order,year,chunk_limit,
                        args.process_every,entry_range,chunk_mode,export_options,
                        args.header_every,args.header_text,args.reply_prompt,prompt_table,
@@ -1075,7 +1096,7 @@ def _upload_locked(args):
             not m["text"] or len(m["text"]) > MAX_API_CHARS
             for m in messages if m["kind"] == "prompt"):
         raise ValueError("Private reflection prompts must contain 1–800 characters")
-    if old and not manual and manifest!=init["manifest"]:
+    if old and (not manual or not revised) and manifest!=init["manifest"]:
         raise ValueError("Manifest changed: resume requires identical content and options")
     if manual:
         if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*",manual):
@@ -1087,12 +1108,14 @@ def _upload_locked(args):
         new_start=dict(init)
         new_start.update({"event":"start","version":VERSION,"files":files,
             "passes":passes,"messages_per_pass":len(messages),"manifest":manifest,
-            "user":args.user,"process_every":args.process_every,
+            "room_uuid":room,"user":args.user,"process_every":args.process_every,
             "header_every":args.header_every,"header_text":args.header_text,
             "reply_prompt":args.reply_prompt,"export_options":export_options,"prompt_table":prompt_table,
             "include_prompt_dates":include_prompt_dates,
             "entry_range":entry_range_text(entry_range),"chunk_mode":chunk_mode,
             "chunk_limit":chunk_limit,"chunk_chars":chunk_limit})
+        if getattr(args,"project_snapshot",None):
+            new_start["project_snapshot"]=args.project_snapshot
         if start_chunk is not None or end_chunk is not None:
             new_start.update(start_chunk=start_chunk, end_chunk=end_chunk)
         prefix_prompts=[[p,i] for p in range(1,passes+1)
@@ -1107,6 +1130,18 @@ def _upload_locked(args):
         init=old[0]
     print("Nomi:",nomi["name"],"Date order:",order,"Year:",year,"Messages per pass:",len(messages),"Passes:",passes)
     print("Reply destination:", args.reply_destination)
+    if getattr(args, "plan_output", None):
+        batch = 1
+        for message in messages:
+            message["batch"] = batch
+            if message["kind"] == "prompt":
+                batch += 1
+        batch_count = messages[-1]["batch"]
+        snapshot = {"passes": passes, "messages": messages, "batches": batch_count}
+        target = Path(args.plan_output)
+        temporary = target.with_suffix(".tmp")
+        temporary.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
+        temporary.replace(target)
     if args.dry_run:
         for i,m in enumerate(messages,1): print("%4d %-8s %s / %s: %s"%(i,m["kind"],m["file"],m["section"],m["text"][:130].replace("\n"," | ")))
         return
@@ -1150,6 +1185,8 @@ def _upload_locked(args):
                      "header_every":args.header_every,"header_text":args.header_text,"reply_prompt":args.reply_prompt,
                      "chunk_mode":chunk_mode,"chunk_limit":chunk_limit,
                      "entry_range":entry_range_text(entry_range)}
+        if getattr(args,"project_snapshot",None):
+            start_event["project_snapshot"]=args.project_snapshot
         if start_chunk is not None or end_chunk is not None:
             start_event.update(start_chunk=start_chunk, end_chunk=end_chunk)
         if chunk_mode=="chars": start_event["chunk_chars"]=chunk_limit
@@ -1233,18 +1270,14 @@ def _upload_locked(args):
             raise ValueError("--recover-uncertain-reply expects PASS:INDEX, e.g. 1:559")
         if key not in confirmed or key not in reply_attempts or key in reply_committed or key in abandoned:
             raise ValueError("No pending confirmed reflection at %s"%token)
-        if not any(r.get("event")=="reply_uncertain" and
-                   (r.get("pass"),r.get("index"))==key for r in old):
-            raise ValueError("No recorded uncertain reply result at %s"%token)
         recovery.add(key)
         record(cp,{"event":"reply_operator_override","pass":key[0],"index":key[1],
                    "reason":"operator authorized retry after ambiguous reply outcome"})
     # Earlier versions incorrectly treated explicit Nomi readiness errors as
     # ambiguous. The recorded HTTP response proves the request was rejected.
     retryable_previous={
-        (r["pass"],r["index"]) for r in old
-        if r.get("event")=="reply_uncertain"
-        and r.get("http_status") is not None
+        (r["pass"],r["index"]) for r in latest_reply_results(old).values()
+        if r.get("http_status") is not None
         and legacy.err_type(r.get("api_response")) in reply_wait_errors(args.reply_destination)
     }
     recovery |= retryable_previous & reply_attempts & confirmed
@@ -1268,12 +1301,15 @@ def _upload_locked(args):
     uncertain=(uncertain_sends-send_retry_authorized)|(reply_attempts-reply_committed-recovery-abandoned)
     if uncertain:
         raise RuntimeError("Uncertain send/reply request(s) %s. Inspect the upload room and %s replies; use GUI recovery authorization or --manual-restart after reviewing duplication risk."%(sorted(uncertain), args.reply_destination))
-    if migrating or migration_pending: room=migrate_resume(cp,records(cp),nomi,room)
+    intents = [e for e in old if e.get("event")=="room_migration_intent"]
+    if intents and not any(e.get("event")=="room_migrated" and e.get("migration_id")==intents[-1]["migration_id"] for e in old):
+        migration_pending = True
+    if migrating or migration_pending or replace_room: room=migrate_resume(cp,old,nomi,room, fresh=replace_room)
     if any(e.get("event")=="room_migrated" for e in records(cp)): legacy.wait_for_room(room)
     for p,i in sorted(recovery):
         record(cp,{"event":"reply_recovery_authorized","pass":p,"index":i,
                    "reason":"explicit Nomi not-ready response or operator-verified NoReply"})
-        print("Resuming reflection after explicit Nomi not-ready response: pass %d message %d"%(p,i),flush=True)
+        print("Resuming reflection reply: pass %d message %d"%(p,i),flush=True)
     reply_timing=ReplyRetryTiming()
     for p in range(1,passes+1):
         for i,m in enumerate(messages,1):
@@ -1283,10 +1319,15 @@ def _upload_locked(args):
             if pause_marker.exists():
                 pause_marker.unlink()
                 record(cp,{"event":"paused","pass":p,"index":i})
-                print("Upload paused at checkpoint before pass %d message %d."%(p,i),flush=True)
+                print(f"{p}:{i} · paused before processing message {i}/{len(messages)}"+(f" · batch {m['batch']}/{batch_count}" if "batch" in m else ""),flush=True)
                 return
             key=(p,i)
+            batch = m.get("batch")
+            label = f"{p}:{i} · message {i}/{len(messages)}"
+            if batch is not None:
+                label += f" · batch {batch}/{batch_count}"
             if key not in confirmed:
+                print(f"{label} · sending {m['kind']}", flush=True)
                 if key in send_retry_authorized:
                     record(cp,{"event":"send_retry_authorized","pass":p,"index":i,
                                "kind":m["kind"],
@@ -1300,7 +1341,7 @@ def _upload_locked(args):
                 s,response=legacy.api_request("/rooms/"+room+"/chat","POST",
                                               {"messageText":m["text"]})
                 if not legacy.ok(s):
-                    raise RuntimeError("POST outcome uncertain: "+legacy.err_text("send",s,response))
+                    raise RuntimeError(label+" · POST outcome uncertain: "+legacy.err_text("send",s,response))
                 record(cp,{"event":"confirmed","pass":p,"index":i,
                            "kind":m["kind"],"api_response":response,
                            **transport})
@@ -1309,6 +1350,7 @@ def _upload_locked(args):
                     detail=" — entry %s"%m["entry_label"]
                     if m.get("part"): detail+=" part %s/%s"%(m["part"],m["parts"])
                 print("Pass %d/%d message %d/%d%s"%(p,passes,i,len(messages),detail))
+                print(f"{label} · confirmed{detail}", flush=True)
                 if args.delay: time.sleep(args.delay)
             if m["kind"]=="prompt" and key not in reply_committed and key not in abandoned:
                 # IMPORTANT: KEEP THE CONTENT-COMPLETION BOUNDARY.
@@ -1339,6 +1381,7 @@ def _upload_locked(args):
                       (p,i," ".join(m["text"].splitlines())),flush=True)
                 reply_options = ({"destination": "private", "prompt": m["text"]}
                                  if args.reply_destination == "private" else {})
+                print(f"{label} · requesting reflection reply", flush=True)
                 reply_started=time.monotonic()
                 s,response=request_reply_with_backoff(
                     room,nomi["uuid"],
@@ -1353,17 +1396,18 @@ def _upload_locked(args):
                         raise RuntimeError(
                             "Nomi is still not ready after the reply wait limit; "
                             "the checkpoint is safe to resume.")
-                    raise RuntimeError("Reply request outcome uncertain: "+
+                    raise RuntimeError(label+" · reply outcome uncertain: "+
                                        legacy.err_text("private-chat response" if args.reply_destination=="private" else "request reply",s,response))
                 reply=response.get("replyMessage") if isinstance(response,dict) else None
                 if not isinstance(reply,dict):
-                    raise RuntimeError("Reply request returned no replyMessage; inspect %s chat and checkpoint" % args.reply_destination)
+                    raise RuntimeError(label+" · reply returned no replyMessage; inspect %s chat and checkpoint" % args.reply_destination)
                 record(cp,{"event":"reply_committed","pass":p,"index":i,
                            "reply_destination":args.reply_destination,
                            "room_uuid":room,"nomi_uuid":nomi["uuid"],
                            "prompt":m["text"],"reply":reply,
                            "reply_api_response":response})
                 body=reply.get("messageText") or reply.get("text") or reply.get("content") or ""
+                print(f"{label} · reflection reply recorded", flush=True)
                 print("Reply at pass %d message %d: %s"%
                       (p,i," ".join(str(body).splitlines())),flush=True)
     final_events=active_records(cp)
@@ -1585,6 +1629,9 @@ def main(argv=None):
                         help="Seconds to wait through explicit Nomi not-ready replies before cleanly stopping; 0 = unlimited")
     parser.add_argument("--date-format",choices=["AUTO","US","EU"],default="AUTO")
     parser.add_argument("--delay",type=float,default=1)
+    parser.add_argument("--plan-output", help=argparse.SUPPRESS)
+    parser.add_argument("--project-snapshot", help=argparse.SUPPRESS)
+    parser.add_argument("--replace-room-on-resume", action="store_true", help="Create a replacement room for the remaining checkpoint messages")
     parser.add_argument("--checkpoint",default="nomi_uploader_checkpoint.jsonl")
     parser.add_argument("--completion",default="nomi_uploader_completed.json")
     parser.add_argument("--replies",default="nomi_uploader_replies.txt")
@@ -1635,7 +1682,7 @@ def main(argv=None):
         parser.error(str(exc))
     if (args.recover_noreply or args.recover_uncertain_reply or args.retry_uncertain_send) and not args.resume:
         parser.error("recovery flags require --resume")
-    if args.utility and (args.new_room_on_resume or args.abandon_reply):
+    if args.utility and (args.new_room_on_resume or args.abandon_reply or args.replace_room_on_resume):
         parser.error("migration cannot be combined with --utility")
     if (args.resume and not args.dry_run and not args.manual_restart
             and not args.new_room_on_resume and not args.utility

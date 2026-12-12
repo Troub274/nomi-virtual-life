@@ -9,6 +9,7 @@ import json
 import re
 import os
 import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -18,9 +19,10 @@ import uuid
 import urllib.error
 import urllib.request
 from collections import deque
+from functools import wraps
 from pathlib import Path
 
-GUI_VERSION = "1.4i.7"
+GUI_VERSION = "1.4i.8"
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
 UPLOADER = ROOT / "uploader" / "nomi-uploader.py"
@@ -29,9 +31,21 @@ DATA = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / ".local" / "share")
 DATA.mkdir(parents=True, exist_ok=True)
 CONFIG = DATA / "settings.json"
 
+def run_action(method):
+    """Serialize changes to the selected run and its uploader process."""
+    @wraps(method)
+    def locked(self, *args, **kwargs):
+        lock = self.__dict__.setdefault("_run_lock", threading.RLock())
+        with lock:
+            return method(self, *args, **kwargs)
+    return locked
+
+
 class API:
     def __init__(self):
         self.proc = None
+        self.operation = None
+        self.pause_requested = False
         self.lines = deque(maxlen=1000)
         self.lock = threading.Lock()
         self._checkpoint_lock = threading.Lock()
@@ -49,12 +63,15 @@ class API:
         if old_key:
             CONFIG.write_text(json.dumps(self.project,ensure_ascii=False,indent=2),encoding="utf-8")
 
+    @run_action
     def save(self, project):
         """Persist GUI project settings without overwriting active run identity."""
         if self.proc and self.proc.poll() is None: raise RuntimeError("Cannot modify a running upload.")
         # The active checkpoint belongs to the backend, not the browser's stale copy.
         active=self.project.get("active_run")
         self.project = dict(project)
+        self.project.pop("hidden_run_ids",None)
+        self.project["active_run"]=active
         self.project.pop("key",None)
         if active is not None:
             self.project["active_run"]=active
@@ -66,12 +83,14 @@ class API:
         import legacy_v085
         return legacy_v085.credential_status()
 
+    @run_action
     def auth_unlock(self, password=None):
         """Unlock the configured API key for this GUI process."""
         import legacy_v085
         legacy_v085.unlock_api_key(password)
         return True
 
+    @run_action
     def auth_save(self, key, encrypt=False, password=None):
         """Store a new API key and remove any legacy GUI key copy."""
         import legacy_v085
@@ -80,6 +99,7 @@ class API:
         CONFIG.write_text(json.dumps(self.project,ensure_ascii=False,indent=2),encoding="utf-8")
         return True
 
+    @run_action
     def list_nomis(self, key):
         """Fetch Nomis through the shared API client without logging the key."""
         sys.path.insert(0, str(UPLOADER.parent))
@@ -97,29 +117,34 @@ class API:
             if old is None: os.environ.pop("NOMI_API_KEY", None)
             else: os.environ["NOMI_API_KEY"] = old
 
-    def room_action(self, action, key, nomi_uuid="", room_uuid="", name="", note=""):
+    @run_action
+    def room_action(self, action, key, nomi_uuid="", room_uuid="", name="", note="", confirmed_runs=None):
         """Nomi room management; no automatic retries for writes."""
         import uuid
         sys.path.insert(0, str(UPLOADER.parent))
         import legacy_v085
-        from legacy_v085 import api_request, list_rooms, get_nomis, room_contains_nomi, ok, err_text
+        from legacy_v085 import api_request, list_rooms, room_contains_nomi, ok, err_text
         if self.proc and self.proc.poll() is None and action != "list":
             raise RuntimeError("Room modifications are disabled during an upload.")
         old = os.environ.get("NOMI_API_KEY")
         try:
             os.environ["NOMI_API_KEY"] = str(key or legacy_v085.resolved_api_key() or "").strip()
             if not os.environ["NOMI_API_KEY"]: raise ValueError("Enter an API key.")
-            if not nomi_uuid: raise ValueError("Select a Nomi first.")
-            uuid.UUID(str(nomi_uuid))
+            if action in ("create", "edit") and not nomi_uuid:
+                raise ValueError("Select a Nomi first.")
+            if nomi_uuid:
+                uuid.UUID(str(nomi_uuid))
             if action == "list":
                 return [{"uuid": str(r.get("uuid","")), "name": r.get("name",""),
                          "note": r.get("note",""), "status": r.get("status","")}
-                        for r in list_rooms() if room_contains_nomi(r, nomi_uuid)]
+                        for r in list_rooms() if not nomi_uuid or room_contains_nomi(r, nomi_uuid)]
             if action in ("edit", "delete"):
                 uuid.UUID(str(room_uuid))
                 rooms = list_rooms()
-                if not any(str(r.get("uuid"))==room_uuid and room_contains_nomi(r, nomi_uuid) for r in rooms):
-                    raise ValueError("Room not found for selected Nomi; refresh the room list.")
+                if not any(str(room.get("uuid")) == room_uuid
+                           and (not nomi_uuid or room_contains_nomi(room, nomi_uuid))
+                           for room in rooms):
+                    raise ValueError("Room not found. Refresh the room list.")
             if action == "create":
                 if not name.strip() or len(name)>100 or len(note)>1000:
                     raise ValueError("Room name required (max 100 characters), note max 1000 characters.")
@@ -130,15 +155,9 @@ class API:
                     raise ValueError("Room name required (max 100 characters), note max 1000 characters.")
                 path,method,body = "/rooms/"+room_uuid,"PUT",{"name":name.strip(),"note":note}
             elif action == "delete":
-                cp=self._active_dir()/"upload.jsonl"
-                if cp.exists():
-                    events=[]
-                    for line in cp.read_text(encoding="utf-8").splitlines():
-                        try: events.append(json.loads(line))
-                        except ValueError: pass
-                    starts=[r for r in events if r.get("event")=="start"]
-                    if starts and starts[-1].get("room_uuid")==room_uuid and not (self._active_dir()/"completed.json").exists():
-                        raise ValueError("Room belongs to an unfinished checkpoint. Resolve the upload before deleting it.")
+                affected = self.room_runs(room_uuid)
+                if sorted(confirmed_runs or []) != sorted(row["id"] for row in affected):
+                    return {"warning": affected}
                 path,method,body = "/rooms/"+room_uuid,"DELETE",None
             else: raise ValueError("Unknown room action")
             status,payload=api_request(path,method,body)
@@ -260,9 +279,9 @@ class API:
         if not fields.get("replyPrompt"):
             fields["replyPrompt"]=fields.get("periodic") if legacy_export else fields.get("prompts") or table["periodic"].get(key,"")
         if fields.get("process") in (None,""):
-            fields["process"]=self.project.get("process",5)
+            fields["process"]=""
         if fields.get("headerEvery") in (None,""):
-            fields["headerEvery"]=self.project.get("header_every",0)
+            fields["headerEvery"]=""
         info.update(header=fields,editable=True,sidecar=str(sidecar))
         return info
 
@@ -299,15 +318,17 @@ class API:
         for label,prop in (("Source","source"),("Date","date"),("Header Every","headerEvery"),("Process Every","process")):
             value=str(fields.get(prop,"")).strip()
             if prop in ("headerEvery","process"):
+                if not value:
+                    continue
                 if not value.isdecimal() or not 0<=int(value)<=1000:
                     raise ValueError(label+" must be a whole number from 0 to 1000")
             elif "\n" in value or "\r" in value:
                 raise ValueError(label+" must be a single line")
             lines.append(label+": "+value)
         lines.append("Nomi Mode: Replace")
-        if int(fields["process"]) and not str(fields.get("replyPrompt","")).strip():
+        if int(fields.get("process") or 0) and not str(fields.get("replyPrompt","")).strip():
             raise ValueError("Enter a reply prompt or set Reply every to 0")
-        if int(fields["headerEvery"]) and not str(fields.get("headerPrompt","")).strip():
+        if int(fields.get("headerEvery") or 0) and not str(fields.get("headerPrompt","")).strip():
             raise ValueError("Enter a header prompt or set Repeat every to 0")
         for label,prop in (("Header Prompt","headerPrompt"),("Reply Prompt","replyPrompt")):
             for line in str(fields.get(prop,"")).split("\n"):
@@ -419,7 +440,7 @@ class API:
                 lines[index] = line.replace("[", r"\[", 1)
         return "\n".join(explicit_header if explicit_header is not None else header) + "\n\n" + "".join(lines)
 
-    def _paths(self, run_dir, queue=None):
+    def _paths(self, run_dir, queue=None, snapshot=False):
         """Resolve checkpoint, completion and reply paths for a run directory."""
         out = []
         for i, item in enumerate(self.project.get("queue", []) if queue is None else queue):
@@ -439,6 +460,11 @@ class API:
                     raise ValueError("File already has structured headers; edit its original header rather than adding a second one: " + str(source))
                 generated.write_text(item["header"].strip()+"\n\n"+content, encoding="utf-8")
                 out.append(str(generated))
+            elif snapshot:
+                saved = run_dir / "inputs" / ("%04d" % i) / source.name
+                saved.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, saved)
+                out.append(str(saved))
             else:
                 out.append(str(source))
         if not out: raise ValueError("Select at least one file.")
@@ -490,14 +516,34 @@ class API:
             return {"error": message}
 
     def _preview_file(self, item, options):
-        """Generate the selected file's upload plan without credentials or API calls."""
+        return self._preview_queue([item], options)
+
+    def preview_queue(self, include_messages=False, run_id=None):
+        options = self.project
+        planner = {}
+        if run_id is not None:
+            self._require_selected(run_id)
+            self.recovery_status()
+            start = self._checkpoint_module.active_records(self._active_dir()/"upload.jsonl")[0]
+            options = {**self.project, "nomi": start["nomi_name"],
+                       "reply_destination": start.get("reply_destination", "room")}
+            planner = {"order": start["order"], "year": start["year"],
+                       "prompt_table": start.get("prompt_table"),
+                       "start_chunk": start.get("start_chunk"), "end_chunk": start.get("end_chunk"),
+                       "passes": start["passes"]}
+        return self._preview_queue(options.get("queue", []), options, summary=True,
+                                   include_messages=include_messages, planner=planner)
+
+    def _preview_queue(self, queue, options, summary=False, include_messages=False, planner=None):
+        """Generate the saved queue's plan without credentials or API calls."""
+        planner = planner or {}
         sys.path.insert(0, str(UPLOADER.parent))
         try:
             cli = runpy.run_path(str(UPLOADER))
         finally:
             sys.path.pop(0)
         with tempfile.TemporaryDirectory(prefix="nomi-preview-") as directory:
-            files = self._paths(Path(directory), [item])
+            files = self._paths(Path(directory), queue)
             user = str(options.get("user_name") or "").strip()
             for path in files:
                 if Path(path).suffix.lower() == ".txt" and not user:
@@ -506,13 +552,24 @@ class API:
                         raise ValueError("Enter your Nomi.ai user name to preview this file.")
             plan = cli["plan_text"](
                 files, options.get("nomi") or "Nomi", user,
-                cli["regional_order"](), cli["dt"].date.today().year,
+                planner.get("order") or cli["regional_order"](), planner.get("year") or cli["dt"].date.today().year,
                 cli["DEFAULT_CHUNK_CHARS"], int(options.get("process", 5)),
-                chunk_mode="chars", export_options=self._export_options([item]),
+                chunk_mode="chars", export_options=self._export_options(queue),
                 header_every=int(options.get("header_every", 0)),
                 header_text=options.get("header_text", ""),
                 reply_prompt=options.get("reply_prompt", ""),
-                prompt_table=cli["load_prompt_table"](DATA),include_prompt_dates=True)
+                prompt_table=planner.get("prompt_table") or cli["load_prompt_table"](DATA),include_prompt_dates=True)
+        plan = plan[(planner.get("start_chunk") or 1)-1:planner.get("end_chunk")]
+        if not plan:
+            raise ValueError("There are no messages in this upload plan.")
+        if options.get("reply_destination") == "private" and any(
+            not row["text"] or len(row["text"]) > cli["MAX_API_CHARS"]
+            for row in plan if row["kind"] == "prompt"
+        ):
+            raise ValueError("Private reflection prompts must contain 1–800 characters.")
+        if summary:
+            return {"count": len(plan), "files": len(queue), "passes": planner.get("passes", 1),
+                    "messages": plan if include_messages else []}
         return {"count": len(plan), "text": "\n\n".join(
             f"── Message {i} · {row['kind']} ──\n{row['text']}"
             for i, row in enumerate(plan, 1))}
@@ -525,6 +582,12 @@ class API:
         """Start the uploader subprocess while retaining its status output."""
         if self.proc and self.proc.poll() is None: raise RuntimeError("An upload is already running.")
         self.lines = deque(maxlen=1000)
+        checkpoint = Path(args[args.index("--checkpoint") + 1]) if "--checkpoint" in args else self._active_dir()/"upload.jsonl"
+        directory = checkpoint.parent
+        directory.mkdir(parents=True, exist_ok=True)
+        args = [*args, "--plan-output", str(directory / "plan.json")]
+        self.operation = "preview" if "--dry-run" in args else "upload"
+        self.pause_requested = False
         env = os.environ.copy()
         import legacy_v085
         env["NOMI_API_KEY"] = legacy_v085.resolved_api_key() or env.get("NOMI_API_KEY", "")
@@ -537,9 +600,18 @@ class API:
                      bufsize=1, cwd=str(DATA),
                      env={**env, "PYTHONUNBUFFERED":"1", "PYTHONIOENCODING":"utf-8:backslashreplace",
                           "PYTHONUTF8":"1"}, creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+        proc, lines = self.proc, self.lines
+
         def reader():
-            for line in self.proc.stdout:
-                with self.lock: self.lines.append(line.rstrip())
+            with (directory / "debug.log").open("a", encoding="utf-8", buffering=1) as log:
+                position = ""
+                for line in proc.stdout:
+                    tagged = re.match(r"(\d+:\d+ · message \d+/\d+(?: · batch \d+/\d+)?) · ", line)
+                    if tagged:
+                        position = tagged[1]
+                    log.write((position+" · " if position and not tagged else "") + line)
+                    with self.lock:
+                        lines.append(line.rstrip())
         threading.Thread(target=reader, daemon=True).start()
         return True
 
@@ -557,6 +629,7 @@ class API:
         cp=directory / "upload.jsonl"
         return cp.is_file() and cp.stat().st_size>0
 
+    @run_action
     def begin(self, dry=False, restart=None):
         """Start a new upload or dry run with the current GUI project options."""
         if self.proc and self.proc.poll() is None:
@@ -578,7 +651,8 @@ class API:
         else:
             directory.mkdir(parents=True,exist_ok=False)
             workdir=directory
-        paths=self._paths(workdir)
+        queue = self.project.get("queue", [])
+        paths=self._paths(workdir, queue, snapshot=True)
         # Persist an exact input manifest for inspection and incident recovery.
         manifest={"source_files":[x.get("path") for x in self.project.get("queue",[])],
                   "processed_files":paths,"nomi_uuid":self.project.get("nomi_uuid"),
@@ -596,13 +670,17 @@ class API:
             if any(c in user_name for c in "\r\n[]"):
                 raise ValueError("Invalid Nomi.ai user name.")
             args += ["--user", user_name]
+        if restart:
+            args += ["--passes", str(info["passes"])]
         if not dry and not restart:
             room = str(self.project.get("room_uuid") or "").strip()
             if not room: raise ValueError("Select or create an upload room first.")
             if not self.project.get("nomi_uuid"): raise ValueError("Load Nomis and choose a Nomi from the list before uploading.")
             args += ["--room", room, "--nomi-uuid", str(self.project["nomi_uuid"])]
-        if any(Path(x["path"]).suffix.lower() in (".zip",".json") and x.get("export_fields") for x in self.project.get("queue",[])):
-            settings=self._export_options(self.project["queue"])
+        original_options = self._export_options(queue)
+        settings = {path: original_options[item["path"]] for path, item in zip(paths, queue)
+                    if item["path"] in original_options}
+        if settings:
             opts=workdir/"export-options.json"
             opts.write_text(json.dumps(settings,ensure_ascii=False,indent=2),encoding="utf-8")
             args += ["--export-options",str(opts)]
@@ -617,6 +695,10 @@ class API:
                  "--completion", str(directory / "completed.json"),
                  "--replies", str(directory / "replies.txt")]
         args += paths
+        if not dry:
+            args += ["--project-snapshot", str(workdir/"project.json")]
+            saved_project = {k:v for k,v in self.project.items() if k not in ("active_run", "hidden_run_ids", "key")}
+            self._write_json(workdir/"project.json", saved_project)
         if restart:
             Path(str(directory/"upload.jsonl")+".pause").unlink(missing_ok=True)
             return self._run(args)
@@ -632,56 +714,209 @@ class API:
                 raise
         return self._run(args)
 
-    def manual_restart(self, pass_number, message_number):
+    @run_action
+    def manual_restart(self, pass_number, message_number, run_id=None):
         """Explicit operator override in the SAME append-only journal."""
+        if run_id is not None:
+            self._require_selected(run_id)
         p=int(pass_number); i=int(message_number)
         if p<1 or i<1: raise ValueError("Pass and message number must be positive.")
         return self.begin(False,f"{p}:{i}")
 
+    @run_action
+    def restart_saved(self, run_id, pass_number, message_number):
+        self._require_selected(run_id)
+        if self.proc and self.proc.poll() is None:
+            raise RuntimeError("Pause the current upload before restarting.")
+        directory = self._active_dir()
+        Path(str(directory/"upload.jsonl")+".pause").unlink(missing_ok=True)
+        return self._run(["--resume", "--manual-restart", f"{int(pass_number)}:{int(message_number)}",
+                          "--checkpoint", str(directory/"upload.jsonl"),
+                          "--completion", str(directory/"completed.json"),
+                          "--replies", str(directory/"replies.txt")])
+
+    @run_action
     def pause(self):
         """Stop the current uploader subprocess without discarding its checkpoint."""
-        if not self.proc or self.proc.poll() is not None:
+        if not self.proc or self.proc.poll() is not None or self.operation != "upload":
             raise RuntimeError("No running upload to pause.")
         marker=Path(str(self._active_dir()/"upload.jsonl")+".pause")
         marker.write_text("pause",encoding="utf-8")
+        self.pause_requested = True
         return "Pause requested; completing the current API operation."
 
-    def clear_history(self):
-        """Clear eligible saved history after checking for an active upload."""
-        if self.proc and self.proc.poll() is None:
-            raise RuntimeError("Cannot clear history while an upload is running.")
-        # Hide completed run history; never delete checkpoints or source data.
-        found=self.list_runs()
-        ids=[r["id"] for r in found if r["completed"]]
-        hidden=set(self.project.get("hidden_run_ids",[]))
-        hidden.update(ids)
-        self.project["hidden_run_ids"]=sorted(hidden)
-        CONFIG.write_text(json.dumps(self.project,ensure_ascii=False,indent=2),encoding="utf-8")
-        return len(ids)
+    def _run_roots(self):
+        runs = DATA / "runs"
+        return [("legacy", DATA)] + [
+            (path.name, path) for path in runs.glob("*")
+            if path.is_dir() and re.fullmatch(r"[0-9a-f]{32}", path.name)
+        ]
 
     def list_runs(self):
-        """Read-only history; legacy alpha checkpoint remains selectable."""
-        found=[]
-        roots=[("legacy",DATA)]
-        runs=DATA/"runs"
-        if runs.exists():
-            roots.extend((p.name,p) for p in runs.iterdir() if p.is_dir() and re.fullmatch(r"[0-9a-f]{32}",p.name))
-        for token,directory in roots:
-            cp=directory/"upload.jsonl"
-            if not cp.exists() or not cp.stat().st_size: continue
-            start=None
+        found = []
+        for token, directory in self._run_roots():
+            cp = directory / "upload.jsonl"
+            if not self._has_checkpoint(directory):
+                continue
             with cp.open(encoding="utf-8") as history:
-                for line in history:
-                    try: row=json.loads(line)
-                    except ValueError: continue
-                    if row.get("event")=="start": start=row; break
-            found.append({"id":token,"nomi":start.get("nomi_name","Unknown") if start else "Not started",
-                "room":start.get("room_uuid","") if start else "",
-                "completed":(directory/"completed.json").exists(),
-                "modified":cp.stat().st_mtime})
-        hidden=set(self.project.get("hidden_run_ids",[]))
-        return sorted((r for r in found if r["id"] not in hidden),key=lambda r:r["modified"],reverse=True)
+                try:
+                    start = json.loads(next(history, "{}"))
+                except ValueError:
+                    start = {}
+            marker = directory/"completed.json"
+            completed = marker.is_file() and marker.stat().st_mtime_ns >= cp.stat().st_mtime_ns
+            found.append({"id": token, "nomi": start.get("nomi_name", "Unknown"),
+                          "room": start.get("room_uuid", ""),
+                          "completed": completed,
+                          "modified": cp.stat().st_mtime})
+        return sorted(found, key=lambda run: run["modified"], reverse=True)
 
+    @staticmethod
+    def _history_rows(cp):
+        rows = []
+        with cp.open(encoding="utf-8") as history:
+            for line in history:
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:
+                    break
+        return rows
+
+    @staticmethod
+    def _run_completed(directory, rows):
+        try:
+            marker = json.loads((directory/"completed.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return False
+        starts = [row.get("start", row) for row in rows
+                  if row.get("event") in ("start", "manual_restart")]
+        return bool(starts and marker.get("manifest") == starts[-1].get("manifest")
+                    and (not rows or (directory/"completed.json").stat().st_mtime_ns
+                         >= (directory/"upload.jsonl").stat().st_mtime_ns))
+
+    def room_runs(self, room_uuid):
+        affected = []
+        for token, directory in self._run_roots():
+            if not self._has_checkpoint(directory):
+                continue
+            rows = self._history_rows(directory/"upload.jsonl")
+            rooms = {row.get("room_uuid") for row in rows if row.get("event") == "start"}
+            rooms.update(row.get("to_room_uuid") for row in rows if row.get("event") == "room_migrated")
+            if room_uuid in rooms and not self._run_completed(directory, rows):
+                start = next((row for row in rows if row.get("event") == "start"), {})
+                affected.append({"id": token, "nomi": start.get("nomi_name", "Unknown")})
+        return affected
+
+    @run_action
+    def delete_run(self, run_id):
+        if self.proc and self.proc.poll() is None:
+            raise RuntimeError("Pause the upload before deleting a run.")
+        directory = dict(self._run_roots()).get(run_id)
+        if directory is None or not self._has_checkpoint(directory):
+            raise ValueError("Run has no checkpoint.")
+        archive = DATA/"deleted-runs"/uuid.uuid4().hex
+        archive.parent.mkdir(exist_ok=True)
+        if run_id == "legacy":
+            archive.mkdir()
+            for name in ("upload.jsonl", "completed.json", "replies.txt", "debug.log", "plan.json",
+                         "upload.jsonl.pause", "project.json"):
+                path = directory/name
+                if path.is_file():
+                    path.replace(archive/name)
+        else:
+            directory.replace(archive)
+        if str(self._active_dir()) == str(directory):
+            self.project["active_run"] = None
+            self.save(self.project)
+            self.proc = None
+            self.lines = deque(maxlen=1000)
+        return True
+
+    def selected_run_project(self, run_id):
+        self._require_selected(run_id)
+        directory = self._active_dir()
+        status = self.recovery_status()
+        start = self._checkpoint_module.active_records(directory/"upload.jsonl")[0]
+        revision = next((Path(path).parent for path in start.get("files", [])
+                         if Path(path).parent.parent == directory/"revisions"), None)
+        snapshot = Path(start.get("project_snapshot") or (revision or directory)/"project.json")
+        if not snapshot.resolve().is_relative_to(directory.resolve()):
+            raise ValueError("Saved project path is outside this run.")
+        if snapshot.is_file():
+            saved = json.loads(snapshot.read_text(encoding="utf-8"))
+            saved["room_uuid"] = status["room_uuid"]
+            return saved
+        return {"queue": [{"path": path, "fields": self.inspect_file(path)["header"]} for path in start.get("files", [])],
+                "nomi": status["nomi"], "nomi_uuid": status["nomi_uuid"],
+                "room_uuid": status["room_uuid"], "reply_destination": status["reply_destination"],
+                "process": start.get("process_every", 5), "header_every": start.get("header_every", 0),
+                "header_text": start.get("header_text", ""), "reply_prompt": start.get("reply_prompt", ""),
+                "reply_wait": 900, "user_name": start.get("user", "")}
+
+    def _require_selected(self, run_id):
+        if run_id != (self.project.get("active_run") or "legacy"):
+            raise ValueError("The selected run changed. Reopen the action.")
+
+    def run_details(self, run_id, batch=1, pass_number=1, at_checkpoint=False):
+        self._require_selected(run_id)
+        directory = self._active_dir()
+        plan_file = directory/"plan.json"
+        cp = directory/"upload.jsonl"
+        rows = self._history_rows(cp)
+        if plan_file.is_file():
+            plan = json.loads(plan_file.read_text(encoding="utf-8"))
+        else:
+            plan = self._checkpoint_plan(cp)
+        recovery = self.recovery_status()
+        position = None
+        if at_checkpoint:
+            pending = recovery.get("uncertain_sends") or recovery.get("ambiguous_replies") or recovery.get("retryable_replies") or recovery.get("unrequested_replies")
+            position = pending[0] if pending else recovery.get("next") or recovery.get("last_confirmed")
+            if position and 1 <= position[1] <= len(plan["messages"]):
+                pass_number, index = position
+                batch = plan["messages"][index-1]["batch"]
+        messages = [dict(row, index=i) for i, row in enumerate(plan["messages"], 1)
+                    if row["batch"] == int(batch)]
+        positions = {row["index"] for row in messages}
+        debug = deque(maxlen=2000)
+        log = directory/"debug.log"
+        if log.is_file():
+            with log.open(encoding="utf-8", errors="replace") as stream:
+                for line in stream:
+                    match = re.match(r"(\d+):(\d+) · ", line)
+                    if match and int(match[1]) == int(pass_number) and int(match[2]) in positions:
+                        debug.append(line.rstrip())
+        if not debug:
+            for event in rows:
+                if event.get("pass") == int(pass_number) and event.get("index") in positions:
+                    debug.append(f"{pass_number}:{event['index']} · {event['event']}")
+        return {"messages": messages, "debug": list(debug), "batches": plan["batches"],
+                "passes": plan["passes"], "recovery": recovery, "batch": batch,
+                "pass_number": pass_number, "position": position}
+
+    def _checkpoint_plan(self, checkpoint):
+        self.recovery_status()
+        cli = self._checkpoint_module
+        start = cli.active_records(checkpoint)[0]
+        mode = start.get("chunk_mode", "bytes")
+        limit = start.get("chunk_limit", start.get("chunk_chars", start.get("chunk_bytes", 750)))
+        plan = cli.plan_text(start["files"], start["nomi_name"], start.get("user", ""),
+                            start["order"], start["year"], limit, start.get("process_every", 0),
+                            cli.parse_entry_range(start.get("entry_range")), mode,
+                            start.get("export_options"), start.get("header_every", 0),
+                            start.get("header_text", ""), start.get("reply_prompt", ""),
+                            start.get("prompt_table"), include_prompt_dates=start.get("include_prompt_dates", False))
+        plan = plan[(start.get("start_chunk") or 1)-1:start.get("end_chunk")]
+        if cli.digest(plan) != start["manifest"]:
+            raise ValueError("Saved source files no longer match this checkpoint's message plan.")
+        batch = 1
+        for row in plan:
+            row["batch"] = batch
+            if row["kind"] == "prompt":
+                batch += 1
+        return {"messages": plan, "batches": plan[-1]["batch"], "passes": start["passes"]}
+
+    @run_action
     def select_run(self, run_id):
         """Select a saved run for status or recovery without changing its journal."""
         if self.proc and self.proc.poll() is None:
@@ -693,7 +928,13 @@ class API:
         self.project["active_run"]=None if run_id=="legacy" else run_id
         self.save(self.project)
         self.lines=deque(maxlen=1000)
+        log = directory/"debug.log"
+        if log.is_file():
+            with log.open(encoding="utf-8", errors="replace") as stream:
+                self.lines.extend(line.rstrip() for line in stream)
         self.proc=None
+        self.operation=None
+        self.pause_requested=False
         return True
 
     def _checkpoint_view(self):
@@ -768,27 +1009,35 @@ class API:
                            "time":attempt.get("sent_at") or attempt.get("ts") or attempt.get("timestamp") or ""})
         return result
 
-    def accept_received_reply(self, checkpoint, position, text=""):
+    @run_action
+    def accept_received_reply(self, checkpoint, position, text="", generation=None):
         if self.proc and self.proc.poll() is None:
             raise RuntimeError("Stop the active upload before recovery.")
         cp=self._active_dir()/"upload.jsonl"
         if str(cp)!=checkpoint:
             raise ValueError("Selected run changed. Reopen Resume.")
-        self.recovery_status()
+        status = self.recovery_status()
+        if generation is not None and generation != status.get("generation"):
+            raise ValueError("The checkpoint generation changed. Reopen recovery.")
         return self._checkpoint_module.accept_private_reply(cp,position,text.strip(),allow_empty=True)
 
-    def recover_resume(self, send_tokens=None, reply_tokens=None):
+    @run_action
+    def recover_resume(self, send_tokens=None, reply_tokens=None, run_id=None, replace_room=False, generation=None):
         """Explicitly authorized recovery; preserve the checkpoint as the source of truth."""
         if self.proc and self.proc.poll() is None:
             raise RuntimeError("Upload already running.")
+        if run_id is not None:
+            self._require_selected(run_id)
         status=self.recovery_status()
+        if generation is not None and generation != status.get("generation"):
+            raise ValueError("The checkpoint generation changed. Reopen recovery.")
         sends={":".join(map(str,p)) for p in status.get("uncertain_sends",[])}
         replies={":".join(map(str,p)) for p in status.get("ambiguous_replies",[])}
         send_tokens=list(send_tokens or [])
         reply_tokens=list(reply_tokens or [])
         if set(send_tokens)-sends or set(reply_tokens)-replies:
             raise ValueError("Checkpoint changed. Refresh recovery status before authorizing.")
-        if status["state"]=="COMPLETE":
+        if status["state"]=="COMPLETE" and self._run_completed(self._active_dir(), self._history_rows(self._active_dir()/"upload.jsonl")):
             raise ValueError("This upload has already completed.")
         if status["state"]=="NO_CHECKPOINT":
             raise ValueError("No checkpoint exists for this run.")
@@ -796,6 +1045,8 @@ class API:
         args=["--resume","--checkpoint",str(directory/"upload.jsonl"),
               "--completion",str(directory/"completed.json"),
               "--replies",str(directory/"replies.txt")]
+        if replace_room and status["state"] != "COMPLETE":
+            args.append("--replace-room-on-resume")
         for token in send_tokens:
             args.extend(["--retry-uncertain-send",token])
         for token in reply_tokens:
@@ -803,12 +1054,15 @@ class API:
         Path(str(directory/"upload.jsonl")+".pause").unlink(missing_ok=True)
         return self._run(args)
 
-    def advanced_resume(self, operation, position):
+    @run_action
+    def advanced_resume(self, operation, position, run_id=None, generation=None):
         """Expose legacy reply recovery and room migration through validated CLI flags.
 
         The CLI checks checkpoint evidence and room protection; GUI does not
         synthesize journal events or override an ambiguous operation.
         """
+        if run_id is not None:
+            self._require_selected(run_id)
         flags={
             "noreply": ["--recover-noreply"],
             "migrate": ["--new-room-on-resume", "--abandon-reply"],
@@ -823,6 +1077,8 @@ class API:
         if not self._has_checkpoint(directory):
             raise ValueError("No selected checkpoint to recover.")
         status=self.recovery_status()
+        if generation is not None and generation != status.get("generation"):
+            raise ValueError("The checkpoint generation changed. Reopen recovery.")
         if status["state"] in ("COMPLETE", "NO_CHECKPOINT"):
             raise ValueError("The selected run cannot be resumed.")
         args=["--resume", "--checkpoint", str(directory/"upload.jsonl"),
@@ -836,6 +1092,7 @@ class API:
         Path(str(directory/"upload.jsonl")+".pause").unlink(missing_ok=True)
         return self._run(args)
 
+    @run_action
     def resume(self):
         """Resume the current selected run using backend recovery checks."""
         directory=self._active_dir()
@@ -853,11 +1110,15 @@ class API:
         with self.lock:
             recent=list(self.lines)[-250:]
         running=bool(self.proc and self.proc.poll() is None)
-        return {"running":running,"exit_code":None if running or not self.proc else self.proc.returncode,
+        return {"running":running,"operation":getattr(self,"operation",None),
+                "tracked":True, "pause_requested":getattr(self,"pause_requested",False),
+                "active_run":self.project.get("active_run") or ("legacy" if self._has_checkpoint(directory) else None),
+                "exit_code":None if running or not self.proc else self.proc.returncode,
                 "confirmed":view["confirmed"],"total":view["total"],"log":recent,
                 "replies":view["replies"],"project":self.project,
                 "can_resume":self._has_checkpoint(directory),
-                "completed":(directory/"completed.json").exists()}
+                "completed":view["recovery"]["state"]=="COMPLETE" and (directory/"completed.json").is_file()
+                and (directory/"completed.json").stat().st_mtime_ns >= (directory/"upload.jsonl").stat().st_mtime_ns}
 
 if __name__ == "__main__":
     if "--uploader-cli" in sys.argv:

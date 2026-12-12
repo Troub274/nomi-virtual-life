@@ -1,4 +1,4 @@
-# Nomi Uploader v1.4i.7
+# Nomi Uploader v1.4i.8
 
 See the [uploader changelog](CHANGELOG.md) for release history.
 
@@ -8,13 +8,13 @@ See the [uploader changelog](CHANGELOG.md) for release history.
 
 **For best results, use SOLSTICE. In our testing, Solstice is more "malleable" and "trusting" than Cambrian, and it integrates the uploaded life history more successfully.**
 
-**Current:** Nomi Uploader 1.4i.7 uses the v1.3 recovery and resume engine. `legacy_v085.py` remains an internal compatibility dependency for API access and export parsing. The exact pre-upgrade uploader is preserved at [archive/nomi-uploader-v1.0.py](archive/nomi-uploader-v1.0.py).
+**Current:** Nomi Uploader 1.4i.8 uses the v1.3 recovery and resume engine. `legacy_v085.py` remains an internal compatibility dependency for API access and export parsing. The exact pre-upgrade uploader is preserved at [archive/nomi-uploader-v1.0.py](archive/nomi-uploader-v1.0.py).
 
 Requires Python 3.10+; optional `python-docx` for DOCX. Configure the API key once with `python nomi-uploader.py --config`; environment variables are optional.
 
 ## Downloads and setup (all platforms)
 
-[Download Nomi Uploader 1.4i.7](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.7). The release includes Windows, Linux, Intel macOS, Apple Silicon macOS and Python-only CLI packages.
+[Download Nomi Uploader 1.4i.8](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.8). The release includes Windows, Linux, Intel macOS, Apple Silicon macOS and Python-only CLI packages.
 The Windows, Linux, Intel macOS, and Apple Silicon macOS packages each contain
 the GUI, Python API CLI, and instructions. A Python-only ZIP is also available
 as an asset on that **same release**.
@@ -84,20 +84,14 @@ python examples/run_package.py tammy --restart
 
 `--restart` is explicit. An unfinished checkpoint is still protected and will not be silently discarded.
 
-## Version 1.3i: Desktop Interface
+## Desktop uploads and recovery
 
-- Destination, Files, Upload, History and Settings navigation.
-- Nomi Dark, Nomi Light and system theme choices.
-- API-key management on Destination and in Settings; global upload defaults in Settings.
-- Selectable upload history, reply and status text with copy controls.
-- Normal Resume, Manual Restart, uncertain-send/reply recovery and advanced NoReply/room-migration controls. The CLI validates checkpoint eligibility.
-- Manual GitHub release update checking without automatic installation.
-
-## Version 1.3 engine: Better Recovery / Resume
-
-The GUI now presents **Normal Resume** and **Manual Restart**, and recommends a recovery path using the selected run's checkpoint status. Normal Resume keeps the existing deterministic manifest and never silently retries ambiguous sends.
-
-**Manual Restart** is an explicit operator action for edited files, new prompts, or damaged/inconsistent checkpoint state. Pause the upload, edit source files or GUI settings, select the original run, and choose **Manual Restart**. Enter the pass and the **message number in the newly recalculated plan**. The uploader appends a hard boundary to the **same checkpoint journal**, retaining earlier events as history and treating the revised plan as the authoritative active generation. A restart at message 23 can change an old 100-message plan into a new 110-message plan. Replays can duplicate content already delivered; the GUI requires confirmation.
+- In **Destination**, choose the receiving Nomi and upload room. Use **Manage all account rooms** to load rooms across the account, including rooms whose Nomi was deleted. If a room is tied to unfinished runs, its deletion prompt identifies them and lets you confirm.
+- In **Files**, prepare the queue and preview planned messages. A blank file interval inherits Settings. Enter zero to disable that interval. **Upload → Start NEW upload** validates the queue and shows the destination and planned message count before sending.
+- In **History**, load a saved run to see its checkpoint. Choose a pass and batch to load the messages and saved debug output, or use **Go to checkpoint** to jump to the relevant position. Older runs can reconstruct batch events from the checkpoint when their saved inputs still match. Full debug output is saved for new activity.
+- **Resume** continues the checkpoint. **Resume in a new room** creates a replacement for the rest of a paused run. Review any unresolved send or reply before continuing.
+- **Restart** replays the saved plan from its first message. **Manual Restart at selected message** previews the first message to replay and uses the selected `PASS:MESSAGE`. Use **Modify** to open the run's saved inputs and settings, then preview the revised plan and choose a restart position. A manual restart appends a new generation to the same journal and may resend previously confirmed content.
+- **Delete Run** moves a completed or unfinished run to the local `deleted-runs` folder and keeps its Nomi room. Pause an active run before deleting its history.
 
 CLI example using an existing checkpoint and revised source file:
 

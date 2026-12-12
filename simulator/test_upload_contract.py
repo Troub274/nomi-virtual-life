@@ -245,6 +245,17 @@ class UploadContractTests(unittest.TestCase):
         self.assertNotEqual(blocked.returncode, 0)
         self.assertEqual(len(self.server.events), before)
 
+    def test_gui_export_fields_reach_upload_with_zero_reply_interval(self):
+        self.start_server()
+        source = write_chatgpt(self.root / "chat.json")
+        fields = {"type": "Chat", "headerPrompt": "Custom opening", "replyPrompt": "",
+                  "process": 0, "headerEvery": 0}
+        self.api.project["queue"] = [{"path": str(source), "fields": fields}]
+        result = self.api.begin()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.chat_posts()[0]["body"]["messageText"], "Custom opening")
+        self.assertEqual(self.requests(), [])
+
     def test_pause_resume_keeps_saved_interval_and_sends_each_message_once(self):
         self.start_server()
         item = self.chat_item(write_chatgpt(self.root / "chat.json"))
@@ -266,6 +277,33 @@ class UploadContractTests(unittest.TestCase):
         resumed = self.api.resume()
         self.assertEqual(resumed.returncode, 0, resumed.stdout + resumed.stderr)
         self.assert_cadence(expected, 10)
+
+    def test_paused_run_resumes_in_replacement_room_without_replaying_prefix(self):
+        self.start_server()
+        item = self.chat_item(write_chatgpt(self.root / "chat.json"))
+        self.api.project["queue"] = [item]
+        dispatch = self.server.dispatch
+
+        def pause_after_second_send(method, path, body):
+            response = dispatch(method, path, body)
+            if method == "POST" and path.endswith("/chat") and self.server.counts[(method, path)] == 2:
+                Path(str(self.checkpoint()) + ".pause").touch()
+            return response
+
+        with patch.object(self.server, "dispatch", pause_after_second_send):
+            paused = self.api.begin()
+        self.assertEqual(paused.returncode, 0, paused.stdout + paused.stderr)
+        self.assertEqual(len(self.chat_posts()), 2)
+        del self.server.rooms[ROOM]
+        run_id = self.api.project["active_run"]
+        resumed = self.api.recover_resume(run_id=run_id, replace_room=True)
+        self.assertEqual(resumed.returncode, 0, resumed.stdout + resumed.stderr)
+        state = self.api.recovery_status()
+        self.assertEqual(state["state"], "COMPLETE")
+        self.assertNotEqual(state["room_uuid"], ROOM)
+        self.assertEqual(self.api.project["active_run"], run_id)
+        self.assertEqual(len(self.chat_posts()), state["expected"])
+        self.assertTrue(all(state["room_uuid"] in post["path"] for post in self.chat_posts()[2:]))
 
     def test_outage_does_not_repeat_rejected_content_without_authorization(self):
         self.start_server("outage")

@@ -30,10 +30,17 @@ class PackageTests(unittest.TestCase):
         with zipfile.ZipFile(beth/'BETH_UPLOADER.zip') as z, tempfile.TemporaryDirectory() as tmp:
             self.assertFalse(any(n.lower().endswith(('.py', '.bat', '.exe')) for n in z.namelist()))
             z.extractall(tmp)
-            paths = sorted((Path(tmp)/'input').glob('*.TXT'))
-            self.assertEqual(len(paths), 5)
-            for path in paths:
-                self.assertEqual(path.read_bytes(), (beth/'input'/path.name).read_bytes())
+            config = json.loads((beth/'package.json').read_text(encoding='utf-8'))
+            self.assertEqual(sorted(p.relative_to(tmp).as_posix() for p in (Path(tmp)/'input').glob('*.TXT')),
+                             sorted(config['inputs']))
+            for name in config['inputs']:
+                self.assertEqual((Path(tmp)/name).read_bytes(), (beth/name).read_bytes())
+            manifest = json.loads((beth/'input'/'manifest.json').read_text(encoding='utf-8'))
+            paths = [Path(tmp)/'input'/item['file'] for item in manifest['files']]
+            profile = Path(tmp)/config['inputs'][-1]
+            self.assertEqual(profile.name, 'BETH_PERSONAL_DETAILS.TXT')
+            self.assertTrue(any(message['kind'] == 'content' for message in
+                                u.plan_text([str(profile)], 'Beth Peterson', 'Tester', 'US', 2026, 750)))
             counts = [len(u.split_units(u.parse_sections(p.read_text(encoding='utf-8'), str(p))[0], 'US', 2026)) for p in paths]
             self.assertEqual(counts, [100, 100, 100, 100, 165])
             plan = u.plan_text([str(p) for p in paths], 'Beth Peterson', 'Tester', 'US', 2026, 750)

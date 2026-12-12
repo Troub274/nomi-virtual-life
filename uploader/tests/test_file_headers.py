@@ -100,9 +100,10 @@ class FileHeaderTests(unittest.TestCase):
         fields=self.api.inspect_file(str(self.source))["header"]
         self.assertEqual(fields["headerPrompt"],"File opening")
         self.assertEqual(fields["replyPrompt"],"File reply")
-        for value in (-1,1001,"1.5",""):
+        for value in (-1,1001,"1.5"):
             with self.assertRaises(ValueError):
                 self.api._header_text(self.source,dict(fields,process=value))
+        self.assertNotIn("Process Every:", self.api._header_text(self.source,dict(fields,process="")))
         with self.assertRaisesRegex(ValueError,"reply prompt"):
             self.api._header_text(self.source,dict(fields,process=1,replyPrompt=""))
         with self.assertRaisesRegex(ValueError,"header prompt"):

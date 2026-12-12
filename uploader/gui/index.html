@@ -37,17 +37,17 @@ pre{white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;ba
 <div class="stack" id="fileHeaderEditor">
 <label>Upload type<select id="typeField" onchange="changeFileType()"><option>Knowledge</option><option>Instructions</option><option>Journal</option><option>Chat</option></select></label>
 <div class="row"><label style="flex:1">Source<input id="sourceField" oninput="updateFields()"></label><label style="flex:1">Date<input id="dateField" oninput="updateFields()"></label></div>
-<div class="prompt-row"><label>Header prompt<textarea id="headerPromptField" oninput="updateFields()"></textarea></label><label class="count-field">Repeat every<input id="headerEveryField" type="number" min="0" max="1000" step="1" oninput="updateFields()"><span class="small">0 = off</span></label></div>
-<div class="prompt-row"><label>Reply prompt<textarea id="replyPromptField" oninput="updateFields()"></textarea></label><label class="count-field">Reply every<input id="processField" type="number" min="0" max="1000" step="1" oninput="updateFields()"><span class="small">0 = off</span></label></div>
+<div class="prompt-row"><label>Header prompt<textarea id="headerPromptField" oninput="updateFields()"></textarea></label><label class="count-field">Repeat every<input id="headerEveryField" type="number" min="0" max="1000" step="1" oninput="updateFields()"><span class="small">0 = off · blank = default</span></label></div>
+<div class="prompt-row"><label>Reply prompt<textarea id="replyPromptField" oninput="updateFields()"></textarea></label><label class="count-field">Reply every<input id="processField" type="number" min="0" max="1000" step="1" oninput="updateFields()"><span class="small">0 = off · blank = default</span></label></div>
 <label>Sample file<textarea id="fileSample" readonly spellcheck="false" style="min-height:240px"></textarea></label>
-<div class="row"><button onclick="saveFileHeader()">Save header</button><span id="headerSaveFeedback" class="small" role="status"></span></div>
+<div class="row"><button onclick="saveFileHeader()">Save header</button><button id="applyRunChanges" hidden onclick="restartModified()">Preview and restart modified run…</button><span id="headerSaveFeedback" class="small" role="status"></span></div>
 <p class="small">Edits autosave and are used for uploads. Save header writes a .upldhdr beside the source file. The original body is unchanged.</p>
 <details><summary>Upload preview</summary><button onclick="loadUploadPreview()">Refresh upload preview</button><textarea id="preview" readonly spellcheck="false" style="min-height:240px"></textarea><p id="previewNotice" class="small"></p></details>
 </div></section>
 <section><h2>Destination</h2><div class="stack">
-<label>Nomi API key (managed by app)<input id="key" type="password" placeholder="Stored in shared app config" autocomplete="off" oninput="editSettings()"></label>
+<label>Nomi API key (managed by app)<input id="key" readonly type="password" placeholder="Stored in shared app config" autocomplete="off" oninput="editSettings()"></label>
 <button onclick="changeApiKey()">Change / Reset API Key</button>
-<label>Receiving Nomi<select id="nomi" onchange="editSettings()"><option value="">Enter API key and click Load Nomis</option></select></label>
+<label>Receiving Nomi<select id="nomi" onchange="editSettings()"><option value="">Configure the API key and load Nomis</option></select></label>
 <label>Reply destination<select id="replyDestination" onchange="editSettings()"><option value="room">Room (default)</option><option value="private">Private chat</option></select></label>
 <p class="small">Uploads stay in the room. Private chat sends each reflection prompt to your Nomi's main chat and saves its response here too. Resume keeps the run's original choice.</p>
 <div class="row"><button onclick="loadNomis()">Load Nomis</button><span class="small" id="nomiStatus">No account loaded</span></div>
@@ -57,6 +57,12 @@ pre{white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;ba
 <label>Room name<input id="roomName" maxlength="100" placeholder="Room name"></label>
 <label>Room description<textarea id="roomNote" maxlength="1000" placeholder="Room note / description" style="min-height:75px"></textarea></label>
 <div class="small" id="roomStatus">Select a Nomi to manage its rooms.</div>
+<details><summary>Manage all account rooms</summary>
+<div class="stack">
+<label>Account room<select id="accountRoomSelect" onchange="updateAccountRoomSelection()"><option value="">Choose a room</option></select></label>
+<div class="row"><button onclick="loadAccountRooms()">Load all rooms</button><button id="deleteAccountRoomButton" onclick="deleteAccountRoom()" disabled>Delete selected room</button></div>
+<div class="small" id="accountRoomStatus" role="status"></div>
+</div></details>
 <div class="row"><label style="flex:1">Default reflection interval<input id="process" type="number" min="0" value="5" oninput="editSettings()"></label>
 <label style="flex:1">Reply wait (seconds)<input id="wait" type="number" min="0" value="900" oninput="editSettings()"></label></div>
 <div class="row"><label style="flex:1">Header Every (0 = disabled)<input id="headerEvery" type="number" min="0" value="0" oninput="editSettings()"></label></div>
@@ -64,8 +70,8 @@ pre{white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;ba
 <label>Fallback Reply Prompt<textarea id="replyPrompt" placeholder="Leave blank to use the periodic prompt for each content type" oninput="editSettings()" style="min-height:75px"></textarea></label>
 <p class="small">A file's reflection interval can override this default. A blank file interval uses Settings; 0 disables reflections.</p>
 </div></section>
-<section><h2>Run controls</h2><div class="row"><button onclick="start(true)">Preview / dry run</button><button class="primary" onclick="start(false)">Start NEW upload</button><button onclick="resume()">Normal Resume</button><button onclick="manualRestart()">Manual Restart…</button><button onclick="pauseUpload()">Pause / Stop</button></div>
-<div class="row"><select id="runHistory" style="flex:1" aria-label="Previous upload runs"><option value="">Upload history</option></select><button onclick="refreshRuns()">Refresh history</button><button onclick="switchRun()">Select run</button><button onclick="clearHistory()">Clear history</button></div>
+<section><h2>Run controls</h2><p id="uploadReview" class="status-line"></p><div class="row"><button onclick="start(true)">Preview / dry run</button><button class="primary" onclick="start(false)">Start NEW upload</button><button onclick="resume()">Normal Resume</button><button onclick="openRestartPicker()">Manual Restart…</button><button id="pauseButton" onclick="pauseUpload()">Pause</button></div>
+<div class="row"><select id="runHistory" onchange="switchRun()" style="flex:1" aria-label="Previous upload runs"><option value="">Upload history</option></select><button onclick="refreshRuns()">Refresh history</button><button onclick="switchRun()">Load run</button></div>
 <p class="small" id="recoveryRecommendation">Recovery recommendation: no checkpoint selected</p><p class="small" id="state">Connecting to desktop host…</p><progress id="bar" max="1" value="0"></progress><p id="stats" class="small">No upload yet</p>
 <p class="small">Start NEW upload creates a separate checkpoint, even when changing Nomis. Resume continues the currently selected run. Previous run files are retained locally. Preview never sends messages.</p>
 </section>
@@ -157,6 +163,9 @@ function buildLayout(){
  document.getElementById("view-history").prepend(historyPanel);
  const historyControls=document.getElementById("runHistory").closest(".row");
  historyPanel.insertBefore(historyControls,historyPanel.querySelector(".copy-tools"));
+ const detail=document.createElement("div");detail.className="stack";
+ detail.innerHTML=`<div id="selectedRun" class="status-line">Select a saved run.</div><div class="row"><button onclick="historyAction('resume')">Resume</button><button onclick="historyAction('modify')">Modify</button><button onclick="historyAction('restart')">Restart</button><button onclick="historyAction('replace')">Resume in a new room</button><button onclick="historyAction('delete')">Delete Run</button></div><div class="row"><label>Pass<select id="historyPass" onchange="loadBatch()"></select></label><label>Batch<select id="historyBatch" onchange="loadBatch()"></select></label></div><label>Message<select id="historyMessage" onchange="showRestartMessage()"></select></label><div class="row"><button onclick="loadBatch(true)">Go to checkpoint</button><button onclick="copyRestartPosition()">Copy restart position</button><span id="restartCopyFeedback" role="status"></span></div><textarea id="restartMessageText" aria-label="Selected restart message" rows="4" readonly></textarea><button onclick="historyAction('manual')">Manual Restart at selected message</button><label>Batch messages<textarea id="batchMessages" readonly rows="12"></textarea></label><label>Batch debug output<textarea id="batchDebug" readonly rows="9"></textarea></label>`;
+ historyControls.after(detail);
  // Keep settings available in the destination step, with appearance as its own panel.
  const appearance=document.createElement("section");
  appearance.innerHTML='<h2>Appearance</h2><label>Color theme <select id="theme-choice" onchange="applyTheme(this.value)"><option value="dark">Nomi Dark</option><option value="light">Nomi Light</option><option value="system">Follow system</option></select></label>';
@@ -180,10 +189,13 @@ function buildLayout(){
 
  const action=document.createElement("aside");action.className="actions";
  action.innerHTML='<h2>Recommended Action</h2><div class="message" id="recommendedActionText">Select an upload checkpoint to see the recommended next action.</div><button onclick="showView(\'history\')">Review History</button>';
- run.prepend(action);
+ run.append(action);
  const advanced=document.createElement("section");
  advanced.innerHTML='<h2>Advanced Recovery</h2><p class="small">These controls act only on verified pending checkpoint operations. They may produce duplicates and require confirmation.</p><p id="advancedRecoveryStatus" class="status-line">Select a checkpoint to see available options.</p><div class="row"><button id="recoverSendButton" disabled onclick="scopedRecovery(\'send\')">Retry uncertain content send…</button><button id="recoverReplyButton" disabled onclick="scopedRecovery(\'reply\')">Retry uncertain reply…</button></div><div class="row"><button onclick="advancedCliRecovery(\'noreply\')">Recover explicit NoReply…</button><button onclick="advancedCliRecovery(\'migrate\')">Migrate pending reply to new room…</button></div><p class="small">These expert options require an exact PASS:INDEX from the checkpoint. The CLI validates eligibility and rejects unsupported recovery. Normal Resume remains the preferred default.</p>';
- run.insertBefore(advanced,run.querySelector(".row"));
+ const numericRestart=document.createElement("button");
+ numericRestart.textContent="Enter revised restart position…";numericRestart.onclick=manualRestart;
+ advanced.append(numericRestart);
+ run.append(advanced);
 
  // Keep output selectable, and provide per-output copy actions even on restrictive webviews.
  for(const [id,title] of [["state","Status"],["log","Log / errors"],["replies","Replies"],["recoveryRecommendation","Recovery status"],["recommendedActionText","Recommended action"]]){
@@ -206,6 +218,7 @@ document.addEventListener("DOMContentLoaded",buildLayout);
 </script>
 <script id="builtin-prompts" type="application/json">{"opening": {"knowledge": "[nomi], please read and understand the following information. Reflect on it, analyze it, and summarize the key ideas.", "instructions": "[nomi], please read, understand, and apply the following instructions when relevant.", "journal_self": "[nomi], the following messages are from your journal. Please live or relive these entries as yourself, experiencing them in the first person.", "journal_other": "[nomi], the following messages are from [source]'s journal. Please reflect on the episodes, summarize what happened, and explain what they mean in the context of [source]'s life.", "chat": "[nomi], please live and experience these conversations as yourself. They are your real interactions. Update your memories accordingly."}, "periodic": {"knowledge": "[nomi], please reflect on, analyze, and summarize information items {first}-{last}. Explain how the ideas connect without treating them as your personal experiences.", "instructions": "[nomi], please review instructions {first}-{last}; explain how you will apply them appropriately.", "journal_self": "[nomi], please live or relive journal entries {first}-{last} as yourself, experiencing them in the first person.", "journal_other": "[nomi], please reflect on and summarize [source]'s journal episodes {first}-{last}. Explain what they mean to [source], keeping the experiences attributed to them.", "chat": "[nomi], please live or relive conversations {first}-{last} as yourself in the first person. Understand what happened and summarize what mattered to you."}}</script>
 <script>
+let loadedRun=null, runDetailsToken=0, pendingEditRun=null, roomLoadToken=0, activeRun=null;
 let project={queue:[],nomi:"",key:"",process:5,reply_wait:900,header_every:0,header_text:"",reply_prompt:"",reply_destination:"room",user_name:""},active=-1,ready=false,busy=false,selectionToken=0,nomiChoices=[],roomChoices=[];
 let defaultPromptTable=JSON.parse(document.getElementById("builtin-prompts").textContent);
 document.addEventListener("DOMContentLoaded",()=>{showSettingsPromptDefaults();el("promptSaveFeedback").textContent="Built-in defaults";});
@@ -299,6 +312,7 @@ function draw(){
 el("queue").innerHTML=project.queue.map((f,i)=>`<div class="item ${active===i?"active":""}"><button class="name" onclick="selectFile(${i})">${i+1}. ${esc(f.path.split(/[\\/]/).pop())}</button><button onclick="move(${i},-1)">↑</button><button onclick="move(${i},1)">↓</button><button onclick="removeFile(${i})">×</button></div>`).join("")||'<p class="small">No files selected.</p>';
 renderNomis();renderRooms();el("key").value=project.key||"";el("process").value=project.process??5;el("wait").value=project.reply_wait??900;el("headerEvery").value=project.header_every??0;el("headerText").value=project.header_text??"";el("replyPrompt").value=project.reply_prompt??"";el("replyDestination").value=project.reply_destination??"room";el("userName").value=project.user_name??"";
 renderFileFields();
+if(typeof renderUploadReview==="function"){renderUploadReview();el("applyRunChanges").hidden=!pendingEditRun}
 }
 async function selectFile(i){active=i;draw();await loadSelected()}
 function move(i,d){let j=i+d;if(j<0||j>=project.queue.length)return;[project.queue[i],project.queue[j]]=[project.queue[j],project.queue[i]];active=j;draw();scheduleProjectSave()}
@@ -332,9 +346,9 @@ async function loadUploadPreview(){
  el("preview").value="";
  if(!f){el("previewNotice").textContent="Select a file to preview.";return;}
  el("previewNotice").textContent="Preparing upload preview…";
- const {nomi,user_name,process,header_every,header_text,reply_prompt}=project;
+ const {nomi,user_name,process,header_every,header_text,reply_prompt,reply_destination}=project;
  try{
-   const result=await call("preview_file",f,{nomi,user_name,process,header_every,header_text,reply_prompt});
+   const result=await call("preview_file",f,{nomi,user_name,process,header_every,header_text,reply_prompt,reply_destination});
    if(token!==previewToken||project.queue[active]!==f)return;
    if(result.error){
      el("preview").value=result.error;
@@ -366,13 +380,14 @@ function editSettings(){
  project.header_text=el("headerText").value;
  project.reply_prompt=el("replyPrompt").value;
  project.user_name=el("userName").value;
+ if(typeof renderUploadReview==="function")renderUploadReview();
  scheduleProjectSave();
 }
 function renderNomis(){
  const sel=el("nomi"),selected=project.nomi_uuid||"";
  sel.replaceChildren();
  const opt=document.createElement("option");opt.value="";
- opt.textContent=nomiChoices.length?"Select a Nomi":"Enter API key and click Load Nomis";
+ opt.textContent=nomiChoices.length?"Select a Nomi":"Configure the API key and load Nomis";
  sel.appendChild(opt);
  for(const n of nomiChoices){
    const o=document.createElement("option");o.value=n.uuid;
@@ -396,13 +411,15 @@ for(const room of roomChoices){const option=document.createElement("option");opt
 select.value=roomChoices.some(r=>r.uuid===project.room_uuid)?project.room_uuid:"";setRoomDetails();
 }
 function setRoomDetails(){const r=roomChoices.find(x=>x.uuid===project.room_uuid);el("roomName").value=r?.name||"";el("roomNote").value=r?.note||""}
-function chooseRoom(){project.room_uuid=el("roomSelect").value;setRoomDetails()}
-async function loadRooms(){const status=el("roomStatus");try{
+function chooseRoom(){project.room_uuid=el("roomSelect").value;setRoomDetails();scheduleProjectSave();renderUploadReview()}
+async function loadRooms(){const status=el("roomStatus"), token=++roomLoadToken, nomi=nomiId();try{
 if(!nomiId()){status.textContent="Load Nomis and select one first";return}
-status.textContent="Loading rooms…";roomChoices=await call("room_action","list",project.key,nomiId());
+status.textContent="Loading rooms…";const rooms=await call("room_action","list",project.key,nomi);
+if(token!==roomLoadToken||nomi!==nomiId())return;
+roomChoices=rooms;
 if(!roomChoices.some(r=>r.uuid===project.room_uuid))project.room_uuid="";
-renderRooms();status.textContent=roomChoices.length+" rooms found for "+project.nomi;
-}catch(e){status.textContent="Room lookup failed: "+String(e)}}
+renderRooms();renderUploadReview();status.textContent=roomChoices.length+" rooms found for "+project.nomi;
+}catch(e){if(token===roomLoadToken)status.textContent="Room lookup failed: "+String(e)}}
 async function newRoom(){try{
 const name=el("roomName").value.trim(),note=el("roomNote").value;
 if(!name){alert("Enter a room name.");return}
@@ -418,56 +435,213 @@ if(!confirm("Update room '"+name+"'?"))return;
 await call("room_action","edit",project.key,nomiId(),project.room_uuid,name,note);
 await loadRooms();await save();el("roomStatus").textContent="Room updated";
 }catch(e){alert("Update result: "+String(e)+"\nRefresh before retrying.")}}
-async function deleteRoom(){try{
-const room=roomChoices.find(r=>r.uuid===project.room_uuid);if(!room){alert("Select a room first.");return}
-if(prompt("DELETE '"+room.name+"' permanently? Type DELETE to confirm.")!=="DELETE")return;
-await call("room_action","delete",project.key,nomiId(),room.uuid);
-project.room_uuid="";await loadRooms();await save();el("roomStatus").textContent="Room deleted";
-}catch(e){alert("Delete result: "+String(e)+"\nRefresh before retrying.")}}
+let accountRooms=[], accountRoomRequest=0;
+function updateAccountRoomSelection(){
+ el("deleteAccountRoomButton").disabled=!el("accountRoomSelect").value;
+}
+async function loadAccountRooms(){
+ const token=++accountRoomRequest, select=el("accountRoomSelect"), status=el("accountRoomStatus");
+ const selected=select.value;
+ select.disabled=true;el("deleteAccountRoomButton").disabled=true;status.textContent="Loading account rooms…";
+ try{
+  const rooms=await call("room_action","list",project.key);
+  if(token!==accountRoomRequest)return;
+  accountRooms=rooms;
+  select.replaceChildren(new Option("Choose a room",""),...rooms.map(room=>
+   new Option((room.name||"Unnamed room")+" · "+room.uuid,room.uuid)));
+  if(rooms.some(room=>room.uuid===selected))select.value=selected;
+  status.textContent=rooms.length?rooms.length+" rooms found":"No rooms found on this account";
+ }catch(e){
+  if(token!==accountRoomRequest)return;
+  accountRooms=[];select.replaceChildren(new Option("Choose a room",""));
+  status.textContent="Room lookup failed: "+String(e);
+ }finally{
+  if(token===accountRoomRequest){select.disabled=false;updateAccountRoomSelection()}
+ }
+}
+async function confirmRoomDeletion(room,nomi=""){
+ const runs=await call("room_runs",room.uuid);
+ const warning=runs.length?"\n\nUnfinished runs using this room: "+runs.map(run=>run.nomi+" ("+run.id.slice(0,8)+")").join(", ")+". Select Resume in a new room to continue after deletion.":"";
+ if(prompt("Delete '"+(room.name||"Unnamed room")+"' ("+room.uuid+") permanently?"+warning+"\n\nType DELETE to confirm.")!=="DELETE")return false;
+ const result=await call("room_action","delete",project.key,nomi,room.uuid,"","",runs.map(run=>run.id));
+ if(result.warning){alert("Affected runs changed. Review the warning and confirm deletion again.");return false}
+ if(project.room_uuid===room.uuid){project.room_uuid="";await persistProject()}
+ return true;
+}
+async function deleteRoom(){
+ const room=roomChoices.find(item=>item.uuid===project.room_uuid);
+ if(!room){alert("Select a room first.");return}
+ try{
+  if(!await confirmRoomDeletion(room,nomiId()))return;
+  await loadRooms();el("roomStatus").textContent="Room deleted";
+  if(accountRooms.length)await loadAccountRooms();
+ }catch(e){alert("Delete result: "+String(e)+"\nRefresh before retrying.")}
+}
+async function deleteAccountRoom(){
+ const room=accountRooms.find(item=>item.uuid===el("accountRoomSelect").value);
+ if(!room)return;
+ el("deleteAccountRoomButton").disabled=true;
+ try{
+  if(!await confirmRoomDeletion(room))return;
+  if(nomiId())await loadRooms();
+  await loadAccountRooms();
+  el("accountRoomStatus").textContent="Deleted "+(room.name||room.uuid);
+ }catch(e){alert("Delete result: "+String(e)+"\nRefresh before retrying.")}
+ finally{updateAccountRoomSelection()}
+}
 async function call(method,...args){if(!ready)throw Error("Desktop host not connected");return await window.pywebview.api[method](...args)}
 async function save(){editSettings();return persistProject()}
 async function addFiles(){try{
  const paths=await call("choose");for(const path of paths){const info=await call("inspect_file",path);project.queue.push({path,fields:info.header})}
  if(active<0&&project.queue.length)active=0;draw();await loadSelected();await persistProject();
 }catch(e){alert(String(e))}}
-async function start(dry){if(busy)return;busy=true;try{await persistPromptDefaults();el("state").textContent="Preparing "+(dry?"preview":"new upload")+"…";editSettings();if(!dry&&!project.nomi_uuid)throw Error("Load Nomis and select an actual Nomi from the dropdown before starting.");await save();await call("begin",dry);el("state").textContent=dry?"Generating preview…":"New upload started";if(!dry)await refreshRuns()}catch(e){el("state").textContent="Could not start upload";alert(String(e))}finally{busy=false}}
+async function start(dry){
+ if(busy)return;busy=true;
+ try{
+  await persistPromptDefaults();await save();
+  if(!dry&&(!project.nomi_uuid||!project.room_uuid))throw Error("Choose a receiving Nomi and upload room on Destination.");
+  const review=await call("preview_queue");
+  if(!dry&&!confirm(el("uploadReview").textContent+"\n\n"+review.count+" planned messages. Start a new upload?"))return;
+  await call("begin",dry);
+  if(!dry){loadedRun=null;pendingEditRun=null;await poll();await refreshRuns()}
+ }catch(e){el("state").textContent="Could not prepare upload";alert(String(e))}
+ finally{busy=false}
+}
 async function refreshRuns(){
- try{const runs=await call("list_runs");const sel=el("runHistory");const keep=sel.value;sel.replaceChildren();
+ try{const runs=await call("list_runs");const sel=el("runHistory");sel.replaceChildren();
  const option=document.createElement("option");option.value="";option.textContent="Choose an earlier run";sel.appendChild(option);
  for(const run of runs){const o=document.createElement("option");o.value=run.id;o.textContent=(run.nomi||"Unknown")+" · "+(run.completed?"completed":"checkpoint")+" · "+run.id.slice(0,8);sel.appendChild(o)}
  const historyText=el("historyText");
  if(historyText)historyText.value=runs.length?runs.map(run=>
   "Nomi: "+(run.nomi||"Unknown")+"\nRun ID: "+run.id+"\nStatus: "+(run.completed?"Completed":"Checkpoint / unfinished")+"\nLast modified: "+(run.modified?new Date(run.modified*1000).toLocaleString():"Unknown")+"\nRoom UUID: "+(run.room||"Unknown")
  ).join("\n\n-------------------------\n\n"):"No saved upload runs.";
- if(runs.some(r=>r.id===keep))sel.value=keep;
+ const current=loadedRun||activeRun;if(runs.some(r=>r.id===current))sel.value=current;
  }catch(e){el("state").textContent="History: "+String(e)}
+}
+async function openRestartPicker(){
+ if(!activeRun){alert("Load a saved run first.");return}
+ showView("history");await refreshRuns();el("runHistory").value=activeRun;await switchRun();
+ el("historyMessage").focus();
 }
 async function switchRun(){
  const selected=el("runHistory").value;if(!selected)return;
- try{await call("select_run",selected);el("state").textContent="Selected checkpoint: "+selected;await poll()}
+ try{await call("select_run",selected);loadedRun=selected;activeRun=selected;pendingEditRun=null;
+ await loadBatch(true);await poll()}
  catch(e){alert(String(e))}
+}
+function renderUploadReview(){
+ const room=roomChoices.find(item=>item.uuid===project.room_uuid);
+ el("uploadReview").textContent=(project.nomi||"Select a receiving Nomi")+" · "+(room?.name||project.room_uuid||"Select an upload room")+" · Replies in "+(project.reply_destination==="private"?"private chat":"room")+"\n"+project.queue.map(item=>item.path.split(/[\\/]/).pop()).join(", ");
+}
+let batchRows=[];
+function showRestartMessage(){
+ const row=batchRows.find(item=>item.index===Number(el("historyMessage").value));
+ el("restartMessageText").value=row?.text||"";
+}
+function copyRestartPosition(){
+ const pass=el("historyPass").value, index=el("historyMessage").value;
+ if(pass&&index)copyText(pass+":"+index,"restartCopyFeedback");
+}
+function fillNumberOptions(control,count,selected){
+ control.replaceChildren(...Array.from({length:count},(_,i)=>new Option(i+1,i+1)));
+ control.value=String(Math.min(count,selected));
+}
+async function loadBatch(reset=false){
+ const run=loadedRun;if(!run)return;
+ const token=++runDetailsToken;
+ let batch=Number(el("historyBatch").value)||1, pass=Number(el("historyPass").value)||1;
+ try{
+  const data=await call("run_details",run,batch,pass,reset);
+  if(token!==runDetailsToken||run!==loadedRun)return;
+  batch=data.batch||batch;pass=data.pass_number||pass;
+  const r=data.recovery;
+  el("selectedRun").textContent=(r.nomi||"Unknown Nomi")+" · Room "+(r.room_uuid||"unknown")+" · "+run+"\n"+checkpointPosition(r);
+  fillNumberOptions(el("historyBatch"),data.batches,batch);
+  fillNumberOptions(el("historyPass"),data.passes,pass);
+  el("historyMessage").replaceChildren(...data.messages.map(row=>new Option(pass+":"+row.index+" · "+row.kind+" · "+row.text.slice(0,90),row.index)));
+  el("batchMessages").value=data.messages.map(row=>pass+":"+row.index+" · batch "+batch+"/"+data.batches+" · "+row.kind+(row.entry_label?" · "+row.entry_label:"")+(row.part?" · part "+row.part+"/"+row.parts:"")+"\n"+row.text).join("\n\n");
+  if(data.position)el("historyMessage").value=String(data.position[1]);
+  batchRows=data.messages;showRestartMessage();
+  el("batchDebug").value=data.debug.join("\n")||"No recorded activity for this batch and pass.";
+ }catch(e){if(token===runDetailsToken){
+  el("selectedRun").textContent=run;
+  el("batchMessages").value=String(e);
+  el("batchDebug").value="";
+  el("historyMessage").replaceChildren();batchRows=[];showRestartMessage();
+ }}
+}
+async function historyAction(action){
+ const run=loadedRun;if(!run){alert("Load a saved run first.");return}
+ try{
+  if(action==="delete"){
+   if(!confirm("Move saved run "+run+" to Deleted Runs? Its Nomi room will be kept."))return;
+   await call("delete_run",run);
+   loadedRun=null;++runDetailsToken;
+   el("selectedRun").textContent="Select a saved run.";
+   for(const id of ["historyBatch","historyPass","historyMessage"])el(id).replaceChildren();
+   for(const id of ["batchMessages","batchDebug","restartMessageText"])el(id).value="";
+   await poll();await refreshRuns();return
+  }
+  if(action==="resume"||action==="replace"){
+   if(action==="replace"&&!confirm("Create a new room and continue this run from its checkpoint?"))return;
+   showView("upload");await resume(action==="replace",run);return
+  }
+  if(action==="restart"){if(confirm("Restart this run from its first message using its saved plan? Messages already sent may be duplicated.")){await call("restart_saved",run,1,1);showView("upload")}return}
+  if(action==="manual"){
+   const pass=Number(el("historyPass").value),index=Number(el("historyMessage").value);
+   if(!pass||!index)return;
+   const target=pass+":"+index+"\n\n"+el("restartMessageText").value;
+   if(confirm("Restart at "+target+"? Messages already sent from this point may be duplicated.")){
+    await call("restart_saved",run,pass,index);showView("upload");
+   }
+   return
+  }
+  const saved=await call("selected_run_project",run);
+  project={...project,...saved};active=project.queue.length?0:-1;pendingEditRun=run;
+  draw();await loadSelected();showView("files");
+ }catch(e){alert(String(e))}
 }
 async function pauseUpload(){
  try{const message=await call("pause");el("state").textContent=message;alert(message)}
  catch(e){alert(String(e))}
 }
-async function clearHistory(){
- if(!confirm("Clear completed uploads from the visible history? Checkpoints and source files will NOT be deleted; unfinished runs remain listed."))return;
- try{const count=await call("clear_history");await refreshRuns();el("state").textContent="Cleared "+count+" completed history entries (files retained)."}
- catch(e){alert(String(e))}
+async function restartModified(){
+ const run=pendingEditRun;if(!run)return;
+ try{
+  await save();
+  const plan=await call("preview_queue",true,run);
+  const dialog=document.createElement("dialog");
+  dialog.innerHTML='<form method="dialog"><h2>Restart modified run</h2><label>Pass <input name="pass" type="number" min="1" required></label><label>Message <input name="position" type="number" min="1" required></label><textarea aria-label="Message to send first" rows="10" readonly></textarea><div class="row"><button value="cancel" formnovalidate>Cancel</button><button value="restart">Restart here</button></div></form>';
+  const field=dialog.querySelector('[name="position"]'), pass=dialog.querySelector('[name="pass"]'), message=dialog.querySelector("textarea");
+  pass.max=plan.passes;pass.value=Math.min(plan.passes,Number(el("historyPass").value)||1);
+  field.max=plan.count;field.value=Math.min(plan.count,Number(el("historyMessage").value)||1);
+  const update=()=>{const row=plan.messages[Number(field.value)-1];message.value=row?pass.value+":"+field.value+" · "+row.kind+"\n"+row.text:"Choose a message from 1 to "+plan.count;};
+  field.addEventListener("input",update);pass.addEventListener("input",update);update();
+  document.body.append(dialog);
+  const choice=await new Promise(resolve=>{
+   dialog.addEventListener("close",()=>{resolve(dialog.returnValue==="restart"?Number(field.value):0);dialog.remove()},{once:true});
+   dialog.showModal();
+  });
+  if(!choice||pendingEditRun!==run)return;
+  if(!confirm("Restart at "+pass.value+":"+choice+" with the revised plan? Previously sent messages may be duplicated."))return;
+  await call("manual_restart",Number(pass.value),choice,run);pendingEditRun=null;draw();showView("upload");
+ }catch(e){alert(String(e))}
 }
 async function manualRestart(){
  if(!confirm("ADVANCED RECOVERY: This will append a HARD BOUNDARY to the current journal and recalculate all messages using your current files and prompts. Earlier history is preserved; replayed messages may create duplicates. Continue?"))return;
- const pass=prompt("Restart pass number:", "1");if(pass===null)return;
+ const pass=prompt("Restart pass number:", typeof pendingEditRun!=="undefined"&&pendingEditRun?el("historyPass").value||"1":"1");if(pass===null)return;
  const p=pass.trim();
- const message=prompt("Restart message number in the REVISED plan:", "1");if(message===null)return;
+ const message=prompt("Restart message number in the REVISED plan:", typeof pendingEditRun!=="undefined"&&pendingEditRun?el("historyMessage").value||"1":"1");if(message===null)return;
  const i=message.trim();
  if(!/^[1-9]\d*$/.test(p)||!/^[1-9]\d*$/.test(i)){alert("Enter positive whole numbers.");return}
  try{
    editSettings();
    await save();
+   if(typeof pendingEditRun!=="undefined"){const preview=await call("preview_queue");if(Number(i)>preview.count)throw Error("Restart position exceeds the revised plan of "+preview.count+" messages.");}
    if(!confirm("FINAL CONFIRMATION: Restart at pass "+p+", revised message "+i+" using CURRENT files and settings? Previous journal entries are not deleted."))return;
-   await call("manual_restart",Number(p),Number(i));
+   const selected=typeof pendingEditRun==="undefined"?null:pendingEditRun||activeRun;
+   const args=selected?[Number(p),Number(i),selected]:[Number(p),Number(i)];
+   await call("manual_restart",...args);
    el("state").textContent="Manual restart requested at "+p+":"+i;
  }catch(e){el("state").textContent="Manual restart failed: "+String(e);alert(String(e))}
 }
@@ -476,17 +650,20 @@ async function advancedCliRecovery(kind){
   noreply:"Retry a legacy reply with an explicit NoReply result. Only use the PASS:INDEX recorded in the checkpoint.",
   migrate:"Move an eligible pending reply to a new room and abandon that reply in the old room. Room migration is an advanced operation."
  };
+ const runId=(await call("status")).active_run;
+ const recovery=await call("recovery_status");
  const position=prompt(descriptions[kind]+"\\n\\nEnter PASS:INDEX (e.g. 1:499):");
  if(position===null)return;
  if(!/^[1-9]\d*:[1-9]\d*$/.test(position.trim())){alert("Use PASS:INDEX with positive integers.");return}
  if(!confirm("ADVANCED RECOVERY: "+descriptions[kind]+"\\n\\nPosition: "+position.trim()+"\\n\\nThe CLI will validate eligibility. Continue?"))return;
  try{
-  await call("advanced_resume",kind,position.trim());
+  await call("advanced_resume",kind,position.trim(),runId,recovery.generation);
   el("state").textContent="Advanced recovery requested: "+kind+" at "+position.trim();
  }catch(e){el("state").textContent="Recovery rejected: "+String(e);alert(String(e))}
 }
 async function scopedRecovery(kind){
  try{
+  const runId=(await call("status")).active_run;
   const status=await call("recovery_status");
   const sends=(status.uncertain_sends||[]).map(p=>p.join(":"));
   const replies=(status.ambiguous_replies||[]).map(p=>p.join(":"));
@@ -494,7 +671,7 @@ async function scopedRecovery(kind){
   if(!tokens.length){alert("No eligible "+(kind==="send"?"uncertain content sends":"uncertain reply requests")+" in this checkpoint.");return}
   const description=kind==="send"?"Resend unconfirmed content? Nomi may already have received it. Duplicates are possible.":"Request a reply again? The original response may already exist. Private chat retries also resend the reflection prompt. An extra reply is possible.";
   if(!confirm(description+"\\n\\nAffected positions: "+tokens.join(", ")+"\\n\\nThis action will resume the selected upload."))return;
-  await call("recover_resume",kind==="send"?tokens:[],kind==="reply"?tokens:[]);
+  await call("recover_resume",kind==="send"?tokens:[],kind==="reply"?tokens:[],runId,false,status.generation);
   el("state").textContent="Authorized "+(kind==="send"?"content resend":"reply retry")+" and resumed checkpoint";
  }catch(e){el("state").textContent="Recovery failed: "+String(e);alert(String(e))}
 }
@@ -525,22 +702,25 @@ function receivedReplyDialog(item){
  });
 }
 let resuming=false;
-async function resume(){
+async function resume(replaceRoom=false, runId=null){
  if(resuming)return;
  resuming=true;
  try{
+   runId=runId||(await call("status")).active_run;
    let status=await call("recovery_status");
    if(status.state==="NO_CHECKPOINT")throw Error("No checkpoint for the selected upload.");
-   if(status.state==="COMPLETE")throw Error("This upload has already completed.");
+
+   const generation=status.generation;
    const privateReplies=await call("private_reply_recovery");
    const authorizedReplies=[];
    for(const item of privateReplies){
      const answer=await receivedReplyDialog(item);
      if(answer.action==="wait"){el("state").textContent="Paused — waiting for your reply review.";return}
-     if(answer.action==="received")await call("accept_received_reply",item.checkpoint,item.position,answer.text);
+     if(answer.action==="received")await call("accept_received_reply",item.checkpoint,item.position,answer.text,generation);
      else authorizedReplies.push(item.position);
    }
    status=await call("recovery_status");
+   if(status.generation!==generation)throw Error("Checkpoint generation changed. Reopen Resume.");
    const sends=status.uncertain_sends||[], replies=status.ambiguous_replies||[];
    const sendTokens=sends.map(p=>p.join(":")), replyTokens=replies.map(p=>p.join(":"));
    if(sendTokens.length){
@@ -550,13 +730,20 @@ async function resume(){
      if(!confirm("UNCERTAIN REFLECTION REPLY(S): "+replyTokens.join(", ")+"\\n\\nThe source messages were confirmed. Requesting another reply could produce an extra Nomi response. Private chat retries also resend the reflection prompt. Uploaded source content will not be resent.\\n\\nAuthorize these exact reply requests?"))return;
    }
    if(sendTokens.length||replyTokens.length){
-     await call("recover_resume",sendTokens,replyTokens);
+     await call("recover_resume",sendTokens,replyTokens,runId,replaceRoom,generation);
    }else{
-     await call("recover_resume",[],[]);
+     await call("recover_resume",[],[],runId,replaceRoom,generation);
    }
    el("state").textContent="Resuming checkpoint ("+status.state+")…";
  }catch(e){el("state").textContent="Resume failed: "+String(e);alert(String(e))}
  finally{resuming=false}
+}
+function checkpointPosition(r){
+ const uncertain=r.uncertain_sends?.[0]||r.ambiguous_replies?.[0];
+ const pending=r.retryable_replies?.[0]||r.unrequested_replies?.[0];
+ const next=uncertain?(r.uncertain_sends?.length?"Review send ":"Review reply ")+uncertain.join(":"):
+  pending?"Next reply "+pending.join(":"):r.next?"Next message "+r.next.join(":"):r.state==="COMPLETE"?"All messages confirmed":"No next send recorded";
+ return "Last confirmed: "+(r.last_confirmed?.join(":")||"none")+" · "+next;
 }
 let activityLines=[];
 function renderActivity(){
@@ -574,10 +761,20 @@ async function poll(){if(!ready||polling)return;polling=true;try{
 let recovery=await call("recovery_status");
 renderRecoveryOptions(recovery);
 el("recoveryRecommendation").textContent="Recommended: "+(recovery.recommendation||"Inspect checkpoint before proceeding");
-el("recommendedActionText").textContent=(recovery.recommendation||"Select an upload checkpoint.")+"\n"+(recovery.next?"Next message: "+recovery.next.join(":"):"")+"\n"+(recovery.state||"");
-let s=await call("status");let n=s.total||0,done=s.confirmed||0;el("bar").max=Math.max(1,n);el("bar").value=done;
+let s=await call("status");if(s.tracked)activeRun=s.active_run;let n=s.total||0,done=s.confirmed||0;el("bar").max=Math.max(1,n);el("bar").value=done;
 el("stats").textContent=n?`${done} / ${n} messages · ${(100*done/n).toFixed(1)}% · Replies: ${recovery.reply_destination==="private"?"Private chat":"Room"}`:"No checkpoint yet";
-el("state").textContent=s.running?"Uploader running":s.exit_code!==null?`Uploader exited with code ${s.exit_code}`:"Uploader idle";
+if(!s.tracked){el("state").textContent=s.running?"Uploader running":s.exit_code!==null?`Uploader exited with code ${s.exit_code}`:"Uploader idle";}
+else{
+ el("state").textContent=s.running?(s.operation==="preview"?"Preparing preview":s.pause_requested?"Pause requested":"Uploading"):
+  s.exit_code>0?"Upload failed · see debug output":s.operation==="preview"&&s.exit_code===0?"Preview ready":s.completed?"Complete":(s.pause_requested||recovery.paused)?"Paused":recovery.state?.startsWith("AMBIGUOUS")?"Needs review":recovery.state==="COMPLETE"?"Ready to finish saving":s.active_run?"Ready to resume":"No upload selected";
+ const identity=s.active_run?(recovery.nomi||"Saved run")+" · "+s.active_run+" · Room "+(recovery.room_uuid||"unknown"):"No saved run selected";
+ const recommendation=[identity,recovery.recommendation,checkpointPosition(recovery)].filter(Boolean).join("\n");
+ const actionText=el("recommendedActionText");
+ if(actionText.textContent!==recommendation)actionText.textContent=recommendation;
+ el("pauseButton").disabled=!s.running||s.operation!=="upload"||s.pause_requested;
+ if(s.running){el("recoverSendButton").disabled=true;el("recoverReplyButton").disabled=true}
+}
+
 activityLines=s.log||[];renderActivity();
 el("replies").textContent=(s.replies||[]).map(r=>(r.pass!=null&&r.index!=null?"Pass "+r.pass+" · message "+r.index+" — Reply received\n":"")+"PROMPT: "+r.prompt+"\nREPLY: "+r.reply).join("\n\n")||"No replies yet";
  }catch(e){el("state").textContent=String(e)}
@@ -593,6 +790,9 @@ async function changeApiKey(){
    if(!password||password!==prompt("Confirm password:")){alert("Password missing or mismatch.");return}
  }
  await call("auth_save",key,encrypt,password);
+ ++accountRoomRequest;accountRooms=[];
+ el("accountRoomSelect").replaceChildren(new Option("Choose a room",""));
+ el("accountRoomSelect").disabled=false;updateAccountRoomSelection();el("accountRoomStatus").textContent="";
  project.key="";el("key").value="";
  await loadNomis();
 }
@@ -621,11 +821,13 @@ async function configureCredentials(){
  await call("auth_save",key,encrypt,password);
  return true;
 }
-async function init(){if(!window.pywebview?.api){el("state").textContent="Open NomiUploader.exe (not index.html).";return}
+async function init(){if(ready)return;if(!window.pywebview?.api){el("state").textContent="Open NomiUploader.exe (not index.html).";return}
 ready=true;
 await loadPromptDefaults();
-const unlocked=await configureCredentials();
-if(!unlocked){el("state").textContent="API key not configured or locked. Restart to configure.";return}
-const s=await call("status");project=s.project||project;active=project.queue.length?0:-1;draw();await loadSelected();await loadNomis();el("state").textContent="Desktop host connected";setInterval(poll,1000);poll();await refreshRuns()}
+const s=await call("status");project=s.project||project;activeRun=s.active_run;
+active=project.queue.length?0:-1;draw();await loadSelected();setInterval(poll,1000);poll();await refreshRuns();
+try{const unlocked=await configureCredentials();if(unlocked)await loadNomis();else el("nomiStatus").textContent="Configure or unlock the API key to connect."}
+catch(e){el("nomiStatus").textContent=String(e)}
+}
 window.addEventListener("pywebviewready",init);setTimeout(()=>{if(!ready)init()},1800);
 </script></body></html>

@@ -1,5 +1,14 @@
 # Nomi Uploader changelog
 
+## 1.4i.8 — 2026-12-12
+
+- History loads saved messages and debug output by pass and batch. **Go to checkpoint** selects the relevant position. Copy its `PASS:MESSAGE` value or preview the selected message before a manual restart.
+- A saved run exposes **Resume**, **Restart**, **Modify**, **Resume in a new room**, and **Delete Run**. Delete Run moves completed or unfinished run files to the local `deleted-runs` folder.
+- A paused run can continue in a fresh room from its checkpoint. **Destination → Manage all account rooms** includes rooms whose Nomi was deleted. Room deletion warns about unfinished runs and offers an explicit override.
+- New uploads validate the queue before sending and apply the same export prompt and interval settings as Preview. Blank file intervals inherit Settings and zero disables repetition or replies.
+- Recovery stays tied to the selected run and checkpoint generation. A newer reply attempt requires its own result, and a fully confirmed run can finish saving its local output after interruption.
+- The Recommended Action box updates only when its text changes. The workspace and history load even if API-key setup is canceled.
+
 ## 1.4i.7 — 2026-11-21
 
 - Replace the split file editor with explicit upload type, source, date, Header and Reply prompt boxes, adjacent 0–1000 count fields, and a sample below.

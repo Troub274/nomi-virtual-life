@@ -91,16 +91,20 @@ const fs=require("fs"),vm=require("vm"),assert=require("assert");
 const html=fs.readFileSync(process.argv[2],"utf8");
 const source=html.slice(html.indexOf("async function poll()"),html.indexOf("async function changeApiKey()"));
 (async()=>{
- const controls={},calls=[];
+ const controls={},calls=[],recommendationWrites=[];
+ controls.recommendedActionText={
+  get textContent(){return recommendationWrites.at(-1)},
+  set textContent(value){recommendationWrites.push(value)}
+ };
  let finish;
  const pending=new Promise(resolve=>finish=resolve);
  const recovery={state:"COMPLETE"};
- const status={total:31000,confirmed:31000,running:false,exit_code:0,replies:[],log:[]};
+ const status={tracked:true,active_run:"saved-run",completed:true,total:31000,confirmed:31000,running:false,exit_code:0,replies:[],log:[]};
  const context={ready:true,activityLines:[],el:id=>(controls[id]??={}),
-  renderRecoveryOptions:()=>{},renderActivity:()=>{},
+  renderRecoveryOptions:()=>{},renderActivity:()=>{},checkpointPosition:r=>r.state,
   call:async name=>{calls.push(name);return name==="recovery_status"?pending:status;}};
  vm.createContext(context);
- vm.runInContext("let polling=false;"+source,context);
+ vm.runInContext("let polling=false,activeRun=null;"+source,context);
  const first=context.poll();
  const extra=Array.from({length:1000},()=>context.poll());
  assert.deepStrictEqual(calls,["recovery_status"]);
@@ -110,12 +114,18 @@ const source=html.slice(html.indexOf("async function poll()"),html.indexOf("asyn
  context.call=async name=>{calls.push(name);return name==="recovery_status"?recovery:status;};
  await context.poll();
  assert.equal(calls.length,4);
+ assert.deepStrictEqual(recommendationWrites,["Saved run · saved-run · Room unknown\nCOMPLETE"]);
+ recovery.recommendation="No resume needed";
+ await context.poll();
+ assert.equal(recommendationWrites.length,2);
+ assert(recommendationWrites[1].includes("No resume needed"));
  context.call=async()=>{throw Error("temporary failure")};
  await context.poll();
  assert(controls.state.textContent.includes("temporary failure"));
  context.call=async name=>name==="recovery_status"?recovery:status;
  await context.poll();
- assert.equal(controls.state.textContent,"Uploader exited with code 0");
+ assert.equal(controls.state.textContent,"Complete");
+ assert.equal(recommendationWrites.length,2);
 })().catch(error=>{console.error(error);process.exit(1)});
 """
         result = subprocess.run([node, "-", str(html)], input=script, text=True,

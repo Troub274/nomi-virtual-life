@@ -1,13 +1,11 @@
-# Nomi Uploader 1.4i.7
+# Nomi Uploader 1.4i.8
 
-- Files now has one explicit editor for upload type, source, date, Header prompt, and Reply prompt. Each prompt has a small adjacent count field from 0 to 1000; 0 disables repetition or replies.
-- Changing upload type loads that type's default prompts. The prompt boxes can be edited or pasted over. This version replaces the displayed prompts when you change type, including custom wording.
-- The sample below the fields shows the edited header and source body. An expandable upload preview shows the actual planned messages.
-- Virtual header edits autosave with the project and apply to new uploads without a separate file save. Save header writes a readable sidecar such as journal.txt.upldhdr beside the original file; the original body is unchanged.
-- Loading a source file populates the fields from its saved project settings, matching sidecar, or embedded header. Missing values come from Settings. Old empty project placeholders no longer override an existing file header.
-- Settings exposes editable Header and Reply defaults separately for Knowledge, Instructions, Chat, and both journal variants. Changes persist automatically. Return to defaults restores the application's built-in prompts.
-- Prompt boxes appear immediately, even before API-key setup. The desktop app loads personalized defaults before authentication. Opening the HTML directly allows inspection; saving requires the desktop app.
-- TXT, DOCX, Nomi exports, and ChatGPT JSON/ZIP exports use the same file controls. Existing checkpoints retain their saved plans during Normal Resume; file edits apply to new uploads or Manual Restart.
+- History loads saved messages and debug output by pass and batch. **Go to checkpoint** selects the relevant position. Copy its `PASS:MESSAGE` value or preview the selected message before a manual restart.
+- A saved run exposes **Resume**, **Restart**, **Modify**, **Resume in a new room**, and **Delete Run**. Delete Run moves completed or unfinished run files to the local `deleted-runs` folder.
+- A paused run can continue in a fresh room from its checkpoint. **Destination → Manage all account rooms** includes rooms whose Nomi was deleted. Room deletion warns about unfinished runs and offers an explicit override.
+- New uploads validate the queue before sending and apply the same export prompt and interval settings as Preview. Blank file intervals inherit Settings and zero disables repetition or replies.
+- Recovery stays tied to the selected run and checkpoint generation. A newer reply attempt requires its own result, and a fully confirmed run can finish saving its local output after interruption.
+- The Recommended Action box updates only when its text changes. The workspace and history load even if API-key setup is canceled.
 
 ## Downloads
 

@@ -9,6 +9,7 @@ import tempfile
 import threading
 from types import SimpleNamespace
 import unittest
+import uuid
 from unittest.mock import patch
 
 from test_uploader import u
@@ -96,6 +97,69 @@ class StatusPollingTests(unittest.TestCase):
         self.assertEqual(len(self.api.lines), 1000)
         self.assertEqual(self.api.lines[-1], "line 4999")
 
+
+    def test_saved_batch_loads_messages_and_debug_from_selected_pass(self):
+        self.write_checkpoint(2)
+        (self.gui.DATA/"plan.json").write_text(json.dumps({"passes": 2, "batches": 2, "messages": [
+            {"text": "first", "batch": 1}, {"text": "second", "batch": 2}]}), encoding="utf-8")
+        (self.gui.DATA/"debug.log").write_text(
+            "1:2 · message 2/2 · batch 2/2 · confirmed\n"
+            "2:2 · message 2/2 · batch 2/2 · sending content\n", encoding="utf-8")
+        details = self.api.run_details("legacy", batch=2, pass_number=2)
+        self.assertEqual(details["messages"], [{"text": "second", "batch": 2, "index": 2}])
+        self.assertEqual(details["debug"], ["2:2 · message 2/2 · batch 2/2 · sending content"])
+
+    def test_warning_covers_unselected_room_and_accepts_override(self):
+        other = uuid.uuid4().hex
+        room, nomi = str(uuid.uuid4()), str(uuid.uuid4())
+        directory = self.gui.DATA/"runs"/other
+        directory.mkdir(parents=True)
+        (directory/"upload.jsonl").write_text(json.dumps({
+            "event": "start", "room_uuid": room, "nomi_uuid": nomi, "nomi_name": "Saved Nomi"})+"\n",
+            encoding="utf-8")
+        with patch.object(u.legacy, "list_rooms", return_value=[{"uuid": room}]), \
+             patch.object(u.legacy, "room_contains_nomi", return_value=True), \
+             patch.object(u.legacy, "api_request", return_value=(200, {})) as transport:
+            warning = self.api.room_action("delete", "offline", nomi, room)
+            self.assertEqual(warning, {"warning": [{"id": other, "nomi": "Saved Nomi"}]})
+            transport.assert_not_called()
+            self.assertTrue(self.api.room_action("delete", "offline", nomi, room, confirmed_runs=[other])["ok"])
+            transport.assert_called_once_with("/rooms/"+room, "DELETE", None)
+        self.assertTrue(self.api.delete_run(other))
+        self.assertFalse(directory.exists())
+        self.assertFalse(self.api.room_runs(room))
+
+    def test_account_room_can_be_deleted_without_a_receiving_nomi(self):
+        room = str(uuid.uuid4())
+        orphan = {"uuid": room, "name": "Former Nomi's room", "nomiUuids": []}
+        with patch.object(u.legacy, "list_rooms", return_value=[orphan]), \
+             patch.object(u.legacy, "api_request", return_value=(200, {})) as transport:
+            listed = self.api.room_action("list", "offline")
+            self.assertEqual([item["uuid"] for item in listed], [room])
+            self.assertEqual(self.api.room_action("list", "offline", str(uuid.uuid4())), [])
+            self.assertTrue(self.api.room_action("delete", "offline", room_uuid=room)["ok"])
+            transport.assert_called_once_with("/rooms/"+room, "DELETE", None)
+
+    def test_completed_journal_without_marker_can_finalize(self):
+        self.write_checkpoint(2)
+        self.assertEqual(self.api.recovery_status()["state"], "COMPLETE")
+        with patch.object(self.api, "_run", return_value=True) as run:
+            self.assertTrue(self.api.recover_resume(run_id="legacy", generation=1))
+        self.assertIn("--resume", run.call_args.args[0])
+        with self.assertRaisesRegex(ValueError, "generation changed"):
+            self.api.recover_resume(run_id="legacy", generation=2)
+
+    def test_new_reply_attempt_does_not_inherit_old_rejection(self):
+        events = [
+            {"event": "start", "room_uuid": "room", "passes": 1, "messages_per_pass": 1},
+            {"event": "confirmed", "pass": 1, "index": 1, "kind": "prompt"},
+            {"event": "reply_attempt", "pass": 1, "index": 1},
+            {"event": "reply_uncertain", "pass": 1, "index": 1, "http_status": 409,
+             "api_response": {"type": "RoomNomiNotReadyForMessage"}},
+        ]
+        self.assertEqual(u.checkpoint_summary(self.cp, events)["state"], "SAFE_TO_RESUME")
+        events.append({"event": "reply_attempt", "pass": 1, "index": 1})
+        self.assertEqual(u.checkpoint_summary(self.cp, events)["state"], "AMBIGUOUS_REPLY")
 
     def test_history_reads_only_the_start_of_large_checkpoint(self):
         self.write_checkpoint(31000)
