@@ -1,13 +1,10 @@
-# Nomi Uploader 1.4i.8
+# Nomi Uploader 1.4i.9
 
-- History loads saved messages and debug output by pass and batch. **Go to checkpoint** selects the relevant position. Copy its `PASS:MESSAGE` value or preview the selected message before a manual restart.
-- A saved run exposes **Resume**, **Restart**, **Modify**, **Resume in a new room**, and **Delete Run**. Delete Run moves completed or unfinished run files to the local `deleted-runs` folder.
-- A paused run can continue in a fresh room from its checkpoint. **Destination → Manage all account rooms** includes rooms whose Nomi was deleted. Room deletion warns about unfinished runs and offers an explicit override.
-- New uploads validate the queue before sending and apply the same export prompt and interval settings as Preview. Blank file intervals inherit Settings and zero disables repetition or replies.
-- Recovery stays tied to the selected run and checkpoint generation. A newer reply attempt requires its own result, and a fully confirmed run can finish saving its local output after interruption.
-- **Reply received — Continue** acknowledges a late private-chat reply and continues from the checkpoint without authorizing a retry. Advanced recovery accepts valid pass and message positions such as `1:499`.
-- The uploader guide documents the Knowledge-mode workaround for undated or inconsistently formatted transcripts.
-- The Recommended Action box updates only when its text changes. The workspace and history load even if API-key setup is canceled.
+- **Destination → Upload to → Private chat** sends file content directly to the selected Nomi’s main chat. The uploader saves returned replies and omits separate opening and reflection messages in this mode.
+- The private-chat message budget is 790 characters total, including any framing, for paid Nomi accounts. Preview applies the same limit. Resume uses the checkpoint’s saved plan.
+- After `NoReply` or a timeout, the uploader records an unverified delivery if it has no delivery receipt and moves to the next message. Resume skips those recorded positions. The completion report lists unverified deliveries.
+- Temporary readiness errors and rate limiting retry within the configured wait period. Documented rejections such as quota exhaustion or an ongoing voice call stop at the unsent message. Unexpected errors with unknown delivery stop for review.
+- The CLI exposes the same mode through `--upload-destination private`.
 
 ## Downloads
 

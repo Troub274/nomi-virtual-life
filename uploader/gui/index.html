@@ -48,8 +48,10 @@ pre{white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;ba
 <label>Nomi API key (managed by app)<input id="key" readonly type="password" placeholder="Stored in shared app config" autocomplete="off" oninput="editSettings()"></label>
 <button onclick="changeApiKey()">Change / Reset API Key</button>
 <label>Receiving Nomi<select id="nomi" onchange="editSettings()"><option value="">Configure the API key and load Nomis</option></select></label>
+<label>Upload to<select id="uploadDestination" onchange="editSettings()"><option value="room">Upload room</option><option value="private">Private chat</option></select></label>
+<p id="privateUploadNote" class="small" hidden>Private chat sends each content chunk as a chat message and saves any reply. The uploader continues after NoReply or a timeout and flags delivery for review.</p>
 <label>Reply destination<select id="replyDestination" onchange="editSettings()"><option value="room">Room (default)</option><option value="private">Private chat</option></select></label>
-<p class="small">Uploads stay in the room. Private chat sends each reflection prompt to your Nomi's main chat and saves its response here too. Resume keeps the run's original choice.</p>
+<p id="roomReplyNote" class="small">With a room upload, content stays in the room. Private chat sends each reflection prompt to your Nomi's main chat and saves its response here too. Resume keeps the run's original choice.</p>
 <div class="row"><button onclick="loadNomis()">Load Nomis</button><span class="small" id="nomiStatus">No account loaded</span></div>
 <label>Nomi.ai user name (required when a file contains [username])<input id="userName" placeholder="Your display name in Nomi.ai" oninput="editSettings()"></label>
 <label>Upload room<select id="roomSelect" onchange="chooseRoom()"><option value="">Select a Nomi and load rooms</option></select></label>
@@ -310,7 +312,7 @@ async function saveFileHeader(){
 }
 function draw(){
 el("queue").innerHTML=project.queue.map((f,i)=>`<div class="item ${active===i?"active":""}"><button class="name" onclick="selectFile(${i})">${i+1}. ${esc(f.path.split(/[\\/]/).pop())}</button><button onclick="move(${i},-1)">↑</button><button onclick="move(${i},1)">↓</button><button onclick="removeFile(${i})">×</button></div>`).join("")||'<p class="small">No files selected.</p>';
-renderNomis();renderRooms();el("key").value=project.key||"";el("process").value=project.process??5;el("wait").value=project.reply_wait??900;el("headerEvery").value=project.header_every??0;el("headerText").value=project.header_text??"";el("replyPrompt").value=project.reply_prompt??"";el("replyDestination").value=project.reply_destination??"room";el("userName").value=project.user_name??"";
+renderNomis();renderRooms();el("key").value=project.key||"";el("process").value=project.process??5;el("wait").value=project.reply_wait??900;el("headerEvery").value=project.header_every??0;el("headerText").value=project.header_text??"";el("replyPrompt").value=project.reply_prompt??"";el("replyDestination").value=project.reply_destination??"room";el("uploadDestination").value=project.upload_destination??"room";el("userName").value=project.user_name??"";
 renderFileFields();
 if(typeof renderUploadReview==="function"){renderUploadReview();el("applyRunChanges").hidden=!pendingEditRun}
 }
@@ -346,9 +348,9 @@ async function loadUploadPreview(){
  el("preview").value="";
  if(!f){el("previewNotice").textContent="Select a file to preview.";return;}
  el("previewNotice").textContent="Preparing upload preview…";
- const {nomi,user_name,process,header_every,header_text,reply_prompt,reply_destination}=project;
+ const {nomi,user_name,process,header_every,header_text,reply_prompt,reply_destination,upload_destination}=project;
  try{
-   const result=await call("preview_file",f,{nomi,user_name,process,header_every,header_text,reply_prompt,reply_destination});
+   const result=await call("preview_file",f,{nomi,user_name,process,header_every,header_text,reply_prompt,reply_destination,upload_destination});
    if(token!==previewToken||project.queue[active]!==f)return;
    if(result.error){
      el("preview").value=result.error;
@@ -376,6 +378,7 @@ function editSettings(){
  project.process=el("process").value.trim()===""?5:Number(el("process").value);
  project.reply_wait=Number(el("wait").value);
  project.reply_destination=el("replyDestination").value;
+ project.upload_destination=el("uploadDestination").value||"room";
  project.header_every=Number(el("headerEvery").value);
  project.header_text=el("headerText").value;
  project.reply_prompt=el("replyPrompt").value;
@@ -499,7 +502,8 @@ async function start(dry){
  if(busy)return;busy=true;
  try{
   await persistPromptDefaults();await save();
-  if(!dry&&(!project.nomi_uuid||!project.room_uuid))throw Error("Choose a receiving Nomi and upload room on Destination.");
+  if(!dry&&!project.nomi_uuid)throw Error("Choose a receiving Nomi on Destination.");
+  if(!dry&&project.upload_destination!=="private"&&!project.room_uuid)throw Error("Choose an upload room on Destination.");
   const review=await call("preview_queue");
   if(!dry&&!confirm(el("uploadReview").textContent+"\n\n"+review.count+" planned messages. Start a new upload?"))return;
   await call("begin",dry);
@@ -531,7 +535,13 @@ async function switchRun(){
 }
 function renderUploadReview(){
  const room=roomChoices.find(item=>item.uuid===project.room_uuid);
- el("uploadReview").textContent=(project.nomi||"Select a receiving Nomi")+" · "+(room?.name||project.room_uuid||"Select an upload room")+" · Replies in "+(project.reply_destination==="private"?"private chat":"room")+"\n"+project.queue.map(item=>item.path.split(/[\\/]/).pop()).join(", ");
+ const privateUpload=project.upload_destination==="private";
+ el("roomSelect").disabled=privateUpload;
+ el("replyDestination").disabled=privateUpload;
+ el("privateUploadNote").hidden=!privateUpload;
+ el("roomReplyNote").hidden=privateUpload;
+ const destination=privateUpload?"Private chat":(room?.name||project.room_uuid||"Select an upload room")+" · Replies in "+(project.reply_destination==="private"?"private chat":"room");
+ el("uploadReview").textContent=(project.nomi||"Select a receiving Nomi")+" · "+destination+"\n"+project.queue.map(item=>item.path.split(/[\\/]/).pop()).join(", ");
 }
 let batchRows=[];
 function showRestartMessage(){
@@ -555,7 +565,7 @@ async function loadBatch(reset=false){
   if(token!==runDetailsToken||run!==loadedRun)return;
   batch=data.batch||batch;pass=data.pass_number||pass;
   const r=data.recovery;
-  el("selectedRun").textContent=(r.nomi||"Unknown Nomi")+" · Room "+(r.room_uuid||"unknown")+" · "+run+"\n"+checkpointPosition(r);
+  el("selectedRun").textContent=(r.nomi||"Unknown Nomi")+(r.upload_destination==="private"?" · Private chat":" · Room "+(r.room_uuid||"unknown"))+" · "+run+"\n"+checkpointPosition(r);
   fillNumberOptions(el("historyBatch"),data.batches,batch);
   fillNumberOptions(el("historyPass"),data.passes,pass);
   el("historyMessage").replaceChildren(...data.messages.map(row=>new Option(pass+":"+row.index+" · "+row.kind+" · "+row.text.slice(0,90),row.index)));
@@ -750,9 +760,10 @@ async function resume(replaceRoom=false, runId=null, receivedOnly=false){
 function checkpointPosition(r){
  const uncertain=r.uncertain_sends?.[0]||r.ambiguous_replies?.[0];
  const pending=r.retryable_replies?.[0]||r.unrequested_replies?.[0];
+ const unverified=r.unverified?.length?" · Unverified delivery: "+r.unverified.length:"";
  const next=uncertain?(r.uncertain_sends?.length?"Review send ":"Review reply ")+uncertain.join(":"):
-  pending?"Next reply "+pending.join(":"):r.next?"Next message "+r.next.join(":"):r.state==="COMPLETE"?"All messages confirmed":"No next send recorded";
- return "Last confirmed: "+(r.last_confirmed?.join(":")||"none")+" · "+next;
+  pending?"Next reply "+pending.join(":"):r.next?"Next message "+r.next.join(":"):r.state==="COMPLETE"?"All messages processed":"No next send recorded";
+ return "Last confirmed: "+(r.last_confirmed?.join(":")||"none")+" · "+next+unverified;
 }
 let activityLines=[];
 function renderActivity(){
@@ -771,12 +782,12 @@ let recovery=await call("recovery_status");
 renderRecoveryOptions(recovery);
 el("recoveryRecommendation").textContent="Recommended: "+(recovery.recommendation||"Inspect checkpoint before proceeding");
 let s=await call("status");if(s.tracked)activeRun=s.active_run;let n=s.total||0,done=s.confirmed||0;el("bar").max=Math.max(1,n);el("bar").value=done;
-el("stats").textContent=n?`${done} / ${n} messages · ${(100*done/n).toFixed(1)}% · Replies: ${recovery.reply_destination==="private"?"Private chat":"Room"}`:"No checkpoint yet";
+el("stats").textContent=n?`${done} / ${n} messages · ${(100*done/n).toFixed(1)}% · ${recovery.upload_destination==="private"?"Private chat upload":"Replies: "+(recovery.reply_destination==="private"?"Private chat":"Room")}`:"No checkpoint yet";
 if(!s.tracked){el("state").textContent=s.running?"Uploader running":s.exit_code!==null?`Uploader exited with code ${s.exit_code}`:"Uploader idle";}
 else{
  el("state").textContent=s.running?(s.operation==="preview"?"Preparing preview":s.pause_requested?"Pause requested":"Uploading"):
-  s.exit_code>0?"Upload failed · see debug output":s.operation==="preview"&&s.exit_code===0?"Preview ready":s.completed?"Complete":(s.pause_requested||recovery.paused)?"Paused":recovery.state?.startsWith("AMBIGUOUS")?"Needs review":recovery.state==="COMPLETE"?"Ready to finish saving":s.active_run?"Ready to resume":"No upload selected";
- const identity=s.active_run?(recovery.nomi||"Saved run")+" · "+s.active_run+" · Room "+(recovery.room_uuid||"unknown"):"No saved run selected";
+  s.exit_code>0?"Upload failed · see debug output":s.operation==="preview"&&s.exit_code===0?"Preview ready":s.completed?(recovery.unverified?.length?"Finished · "+recovery.unverified.length+" unverified deliveries":"Complete"):(s.pause_requested||recovery.paused)?"Paused":recovery.state?.startsWith("AMBIGUOUS")?"Needs review":recovery.state==="COMPLETE"?"Ready to finish saving":s.active_run?"Ready to resume":"No upload selected";
+ const identity=s.active_run?(recovery.nomi||"Saved run")+" · "+s.active_run+(recovery.upload_destination==="private"?" · Private chat":" · Room "+(recovery.room_uuid||"unknown")):"No saved run selected";
  const recommendation=[identity,recovery.recommendation,checkpointPosition(recovery)].filter(Boolean).join("\n");
  const actionText=el("recommendedActionText");
  if(actionText.textContent!==recommendation)actionText.textContent=recommendation;

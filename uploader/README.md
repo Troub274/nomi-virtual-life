@@ -1,4 +1,4 @@
-# Nomi Uploader v1.4i.8
+# Nomi Uploader v1.4i.9
 
 See the [uploader changelog](CHANGELOG.md) for release history.
 
@@ -8,13 +8,13 @@ See the [uploader changelog](CHANGELOG.md) for release history.
 
 **For best results, use SOLSTICE. In our testing, Solstice is more "malleable" and "trusting" than Cambrian, and it integrates the uploaded life history more successfully.**
 
-**Current:** Nomi Uploader 1.4i.8 uses the v1.3 recovery and resume engine. `legacy_v085.py` remains an internal compatibility dependency for API access and export parsing. The exact pre-upgrade uploader is preserved at [archive/nomi-uploader-v1.0.py](archive/nomi-uploader-v1.0.py).
+**Current:** Nomi Uploader 1.4i.9 uses the v1.3 recovery and resume engine. `legacy_v085.py` remains an internal compatibility dependency for API access and export parsing. The exact pre-upgrade uploader is preserved at [archive/nomi-uploader-v1.0.py](archive/nomi-uploader-v1.0.py).
 
 Requires Python 3.10+; optional `python-docx` for DOCX. Configure the API key once with `python nomi-uploader.py --config`; environment variables are optional.
 
 ## Downloads and setup (all platforms)
 
-[Download Nomi Uploader 1.4i.8](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.8). The release includes Windows, Linux, Intel macOS, Apple Silicon macOS and Python-only CLI packages.
+[Download Nomi Uploader 1.4i.9](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.9). The release includes Windows, Linux, Intel macOS, Apple Silicon macOS and Python-only CLI packages.
 The Windows, Linux, Intel macOS, and Apple Silicon macOS packages each contain
 the GUI, Python API CLI, and instructions. A Python-only ZIP is also available
 as an asset on that **same release**.
@@ -87,6 +87,7 @@ python examples/run_package.py tammy --restart
 ## Desktop uploads and recovery
 
 - In **Destination**, choose the receiving Nomi and upload room. Use **Manage all account rooms** to load rooms across the account, including rooms whose Nomi was deleted. If a room is tied to unfinished runs, its deletion prompt identifies them and lets you confirm.
+- To send file content into the receiving Nomi’s main conversation, select **Destination → Upload to → Private chat**. Preview shows the content chunks that will be sent, with a 790-character total limit per message for paid accounts. The uploader saves returned replies and skips separate opening and reflection messages. After a timeout or `NoReply` without a delivery receipt, it flags the message as unverified and continues. See [private-chat recovery](RECOVERY.md#private-chat-content-uploads).
 - In **Files**, prepare the queue and preview planned messages. A blank file interval inherits Settings. Enter zero to disable that interval. **Upload → Start NEW upload** validates the queue and shows the destination and planned message count before sending.
 - In **History**, load a saved run to see its checkpoint. Choose a pass and batch to load the messages and saved debug output, or use **Go to checkpoint** to jump to the relevant position. Older runs can reconstruct batch events from the checkpoint when their saved inputs still match. Full debug output is saved for new activity.
 - **Resume** continues the checkpoint. **Resume in a new room** creates a replacement for the rest of a paused run. Review any unresolved send or reply before continuing.

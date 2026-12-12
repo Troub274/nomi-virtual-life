@@ -168,6 +168,21 @@ class StatusPollingTests(unittest.TestCase):
             self.assertTrue(self.api.advanced_resume("noreply", " 1:499 "))
             self.assertIn("1:499", run.call_args.args[0])
 
+    def test_private_chat_documented_errors_have_distinct_send_outcomes(self):
+        for error in ("NomiNotFound", "InvalidRouteParams", "InvalidContentType",
+                      "NomiStillResponding", "NomiNotReady", "OngoingVoiceCallDetected",
+                      "MessageLengthLimitExceeded", "LimitExceeded", "InvalidBody"):
+            with self.subTest(error=error):
+                self.assertEqual(u.private_send_outcome(400, {"type": error}), "rejected")
+        self.assertEqual(u.private_send_outcome(503, {"type": "NoReply"}), "unverified")
+        self.assertEqual(u.private_send_outcome(None, {"error": {"type": "TimeoutError"}}), "unverified")
+        self.assertEqual(u.private_send_outcome(None, {"error": {"type": "URLError", "message": "timed out"}}),
+                         "unverified")
+        self.assertEqual(u.private_send_outcome(200, {"sentMessage": {"uuid": "confirmed"}}), "confirmed")
+        self.assertEqual(u.private_send_outcome(503, {"type": "NoReply", "sentMessage": {"uuid": "confirmed"}}),
+                         "confirmed")
+        self.assertEqual(u.private_send_outcome(503, {"type": "Unavailable"}), "unknown")
+
     def test_new_reply_attempt_does_not_inherit_old_rejection(self):
         events = [
             {"event": "start", "room_uuid": "room", "passes": 1, "messages_per_pass": 1},

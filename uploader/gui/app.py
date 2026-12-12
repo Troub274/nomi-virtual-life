@@ -22,7 +22,7 @@ from collections import deque
 from functools import wraps
 from pathlib import Path
 
-GUI_VERSION = "1.4i.8"
+GUI_VERSION = "1.4i.9"
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
 UPLOADER = ROOT / "uploader" / "nomi-uploader.py"
@@ -526,7 +526,8 @@ class API:
             self.recovery_status()
             start = self._checkpoint_module.active_records(self._active_dir()/"upload.jsonl")[0]
             options = {**self.project, "nomi": start["nomi_name"],
-                       "reply_destination": start.get("reply_destination", "room")}
+                       "reply_destination": start.get("reply_destination", "room"),
+                       "upload_destination": start.get("upload_destination", "room")}
             planner = {"order": start["order"], "year": start["year"],
                        "prompt_table": start.get("prompt_table"),
                        "start_chunk": start.get("start_chunk"), "end_chunk": start.get("end_chunk"),
@@ -542,6 +543,7 @@ class API:
             cli = runpy.run_path(str(UPLOADER))
         finally:
             sys.path.pop(0)
+        private_upload = options.get("upload_destination") == "private"
         with tempfile.TemporaryDirectory(prefix="nomi-preview-") as directory:
             files = self._paths(Path(directory), queue)
             user = str(options.get("user_name") or "").strip()
@@ -553,12 +555,15 @@ class API:
             plan = cli["plan_text"](
                 files, options.get("nomi") or "Nomi", user,
                 planner.get("order") or cli["regional_order"](), planner.get("year") or cli["dt"].date.today().year,
-                cli["DEFAULT_CHUNK_CHARS"], int(options.get("process", 5)),
+                cli["PRIVATE_UPLOAD_LIMIT"] if private_upload else cli["DEFAULT_CHUNK_CHARS"],
+                int(options.get("process", 5)),
                 chunk_mode="chars", export_options=self._export_options(queue),
                 header_every=int(options.get("header_every", 0)),
                 header_text=options.get("header_text", ""),
                 reply_prompt=options.get("reply_prompt", ""),
                 prompt_table=planner.get("prompt_table") or cli["load_prompt_table"](DATA),include_prompt_dates=True)
+        if private_upload:
+            plan = cli["private_upload_plan"](plan)
         plan = plan[(planner.get("start_chunk") or 1)-1:planner.get("end_chunk")]
         if not plan:
             raise ValueError("There are no messages in this upload plan.")
@@ -672,11 +677,14 @@ class API:
             args += ["--user", user_name]
         if restart:
             args += ["--passes", str(info["passes"])]
+        upload_destination = self.project.get("upload_destination", "room")
         if not dry and not restart:
             room = str(self.project.get("room_uuid") or "").strip()
-            if not room: raise ValueError("Select or create an upload room first.")
+            if upload_destination == "room" and not room: raise ValueError("Select or create an upload room first.")
             if not self.project.get("nomi_uuid"): raise ValueError("Load Nomis and choose a Nomi from the list before uploading.")
-            args += ["--room", room, "--nomi-uuid", str(self.project["nomi_uuid"])]
+            args += ["--nomi-uuid", str(self.project["nomi_uuid"])]
+            if upload_destination == "room":
+                args += ["--room", room]
         original_options = self._export_options(queue)
         settings = {path: original_options[item["path"]] for path, item in zip(paths, queue)
                     if item["path"] in original_options}
@@ -690,7 +698,7 @@ class API:
         args += ["--process-every", str(int(self.project.get("process", 5))),
                  "--reply-max-wait", str(float(self.project.get("reply_wait", 900)))]
         if not restart:
-            args += ["--reply-destination", destination]
+            args += ["--reply-destination", destination, "--upload-destination", upload_destination]
         args += ["--checkpoint", str(directory / "upload.jsonl"),
                  "--completion", str(directory / "completed.json"),
                  "--replies", str(directory / "replies.txt")]
@@ -849,6 +857,7 @@ class API:
         return {"queue": [{"path": path, "fields": self.inspect_file(path)["header"]} for path in start.get("files", [])],
                 "nomi": status["nomi"], "nomi_uuid": status["nomi_uuid"],
                 "room_uuid": status["room_uuid"], "reply_destination": status["reply_destination"],
+                "upload_destination": status.get("upload_destination", "room"),
                 "process": start.get("process_every", 5), "header_every": start.get("header_every", 0),
                 "header_text": start.get("header_text", ""), "reply_prompt": start.get("reply_prompt", ""),
                 "reply_wait": 900, "user_name": start.get("user", "")}
@@ -906,6 +915,8 @@ class API:
                             start.get("export_options"), start.get("header_every", 0),
                             start.get("header_text", ""), start.get("reply_prompt", ""),
                             start.get("prompt_table"), include_prompt_dates=start.get("include_prompt_dates", False))
+        if start.get("upload_destination") == "private":
+            plan = cli.private_upload_plan(plan)
         plan = plan[(start.get("start_chunk") or 1)-1:start.get("end_chunk")]
         if cli.digest(plan) != start["manifest"]:
             raise ValueError("Saved source files no longer match this checkpoint's message plan.")
@@ -972,13 +983,13 @@ class API:
                     else "Manual Restart if you intentionally changed the plan")
                 replies=deque(maxlen=50)
                 for row in events:
-                    if row.get("event")=="reply_committed" and not row.get("synthetic"):
+                    if (row.get("event")=="reply_committed" or row.get("event")=="confirmed" and "reply" in row) and not row.get("synthetic"):
                         reply=row.get("reply") or {}
                         body=reply.get("messageText") or reply.get("text") or reply.get("content")
                         replies.append({"pass":row.get("pass"),"index":row.get("index"),
                                         "prompt":row.get("prompt",""),
                                         "reply":body or "No reply text was recorded."})
-                view={"confirmed":recovery.get("confirmed",0),"total":recovery.get("expected",0),
+                view={"confirmed":recovery.get("processed",0),"total":recovery.get("expected",0),
                       "replies":list(replies),"recovery":recovery}
             self._checkpoint_cache=(signature,view)
             return view
@@ -1055,6 +1066,8 @@ class API:
         args=["--resume","--checkpoint",str(directory/"upload.jsonl"),
               "--completion",str(directory/"completed.json"),
               "--replies",str(directory/"replies.txt")]
+        if replace_room and status.get("upload_destination") == "private":
+            raise ValueError("Private-chat uploads do not use a room.")
         if replace_room and status["state"] != "COMPLETE":
             args.append("--replace-room-on-resume")
         for token in send_tokens:

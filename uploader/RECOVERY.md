@@ -3,7 +3,7 @@
 **Quick lookup:** [Error → Recovery Command Quick Reference](ERROR_RECOVERY_QUICK_REFERENCE.md) — symptom-to-command table, checkpoint inspection, and tested incident examples.
 
 
-**Applies to:** Nomi Uploader 1.4i.8, repository `Troub274/nomi-virtual-life`, `uploader/nomi-uploader.py` and `uploader/legacy_v085.py`
+**Applies to:** Nomi Uploader 1.4i.9, repository `Troub274/nomi-virtual-life`, `uploader/nomi-uploader.py` and `uploader/legacy_v085.py`
 
 **Prepared:** October 13, 2026  
 **Updated:** December 12, 2026
@@ -93,6 +93,27 @@ python uploader/nomi-uploader.py --resume --replace-room-on-resume \
 
 The procedures below document historical incidents and advanced recovery
 flags. Prefer the GUI controls for ordinary use.
+
+## Private-chat content uploads
+
+Select **Destination → Upload to → Private chat** in the desktop app or pass
+`--upload-destination private` when starting a new CLI run. This mode uses the
+Nomi’s main conversation and sets a 790-character total message limit for paid
+accounts. The checkpoint saves the destination and chunk boundaries.
+
+- **NoReply or timeout.** Without a delivery receipt, the uploader records the
+  position as unverified and moves to the next message. Resuming skips that
+  position. Check the chat before replaying it manually.
+- **Nomi is still responding, Nomi is temporarily unready, or rate limiting.**
+  The uploader retries within the configured reply wait period. If the wait
+  expires, resolve the cause and resume at the same message.
+- **Quota, a voice call, or another documented rejection.** The uploader stops
+  at the unsent message. Resolve the API error, then resume.
+- **Unexpected transport or server error with unknown delivery.** The uploader
+  stops for review. Check the private chat before authorizing a retry.
+
+The final status and completion file report the positions with unverified
+delivery. Returned replies are saved with the run.
 
 ## v1.1 normal-user recovery
 

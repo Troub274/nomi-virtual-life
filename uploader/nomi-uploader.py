@@ -598,7 +598,7 @@ def reply_wait_errors(destination="room"):
 
 
 def request_reply_with_backoff(room, nomi_uuid, attempts=None, base_delay=2.0,
-                               max_wait=0, timing=None, destination="room", prompt=None):
+                               max_wait=0, timing=None, destination="room", prompt=None, operation="reflection"):
     """Wait through explicit Nomi not-ready responses; stop on ambiguous errors.
 
     max_wait is seconds; 0 means unlimited. Reaching max_wait returns the last
@@ -618,7 +618,7 @@ def request_reply_with_backoff(room, nomi_uuid, attempts=None, base_delay=2.0,
     while True:
         n+=1
         if destination=="private":
-            print("Sending private-chat reflection and waiting for its returned response.",
+            print(f"Sending private-chat {operation} and waiting for its returned response.",
                   file=sys.stderr,flush=True)
         attempt_started=time.monotonic()
         status,payload=legacy.api_request(path,"POST",body)
@@ -630,7 +630,8 @@ def request_reply_with_backoff(room, nomi_uuid, attempts=None, base_delay=2.0,
                 timing.observe(time.monotonic() - started)
             return status,payload
         error=legacy.err_text("private-chat response" if destination=="private" else "request reply",status,payload)
-        if status is not None and legacy.err_type(payload) in reply_wait_errors(destination):
+        if status is not None and (legacy.err_type(payload) in reply_wait_errors(destination)
+                                   or destination=="private" and status==429 and not legacy.err_type(payload)):
             elapsed=time.monotonic()-started
             if attempts is not None and n>=attempts:
                 print("Nomi API error: %s; test retry limit reached"%error,
@@ -777,6 +778,48 @@ def latest_reply_results(events):
     return results
 
 
+PRIVATE_UPLOAD_LIMIT = 790
+
+
+def private_upload_plan(messages):
+    return [message for message in messages if message["kind"] == "content"]
+
+
+PRIVATE_CHAT_REJECTIONS = {
+    "NomiNotFound", "InvalidRouteParams", "InvalidContentType", "NomiStillResponding",
+    "NomiNotReady", "OngoingVoiceCallDetected", "MessageLengthLimitExceeded",
+    "LimitExceeded", "InvalidBody", "TooManyRequests", "Unauthorized", "InvalidAPIKey",
+    "ConfigurationError",
+}
+
+
+def private_send_outcome(status, payload):
+    """Classify the outcome after private-chat readiness retries finish."""
+    error = legacy.err_type(payload)
+    sent = payload.get("sentMessage") if isinstance(payload, dict) else None
+    if (legacy.ok(status) or error == "NoReply") and isinstance(sent, dict) and sent.get("uuid"):
+        return "confirmed"
+    if error == "NoReply" or legacy.ok(status):
+        return "unverified"
+    if status is None and (error in ("TimeoutError", "RemoteDisconnected")
+                           or error == "URLError" and "timed out" in str(payload).lower()):
+        return "unverified"
+    if error in PRIVATE_CHAT_REJECTIONS or status in (400, 401, 403, 404, 413, 415, 422, 429):
+        return "rejected"
+    return "unknown"
+
+
+def private_pending_attempts(events):
+    pending = set()
+    for event in events:
+        key = (event.get("pass"), event.get("index"))
+        if event.get("event") == "attempt":
+            pending.add(key)
+        elif event.get("event") in ("confirmed", "send_unverified", "send_rejected"):
+            pending.discard(key)
+    return pending
+
+
 def checkpoint_summary(path, events=None):
     """Classify the active checkpoint generation for safe recovery decisions."""
     cp=Path(path)
@@ -796,13 +839,16 @@ def checkpoint_summary(path, events=None):
         if r.get("http_status") is not None
         and legacy.err_type(r.get("api_response")) in reply_wait_errors(init.get("reply_destination", "room"))
     }
-    uncertain_sends=attempts-confirmed
+    unverified={(r.get("pass"),r.get("index")) for r in old if r.get("event")=="send_unverified"}
+    processed=confirmed|unverified
+    uncertain_sends=(private_pending_attempts(old) if init.get("upload_destination")=="private"
+                     else attempts-processed)
     pending_replies=reply_attempts-reply_committed-abandoned
     ambiguous_replies=pending_replies-retryable
     expected=int(init.get("passes",1))*int(init.get("messages_per_pass",0))
     prompts={(r.get("pass"),r.get("index")) for r in old
              if r.get("event")=="confirmed" and r.get("kind")=="prompt"}
-    complete=bool(expected) and len(confirmed)==expected and prompts <= (reply_committed|abandoned)
+    complete=bool(expected) and len(processed)==expected and prompts <= (reply_committed|abandoned)
     if uncertain_sends: state="AMBIGUOUS_SEND"
     elif ambiguous_replies: state="AMBIGUOUS_REPLY"
     elif complete: state="COMPLETE"
@@ -815,14 +861,15 @@ def checkpoint_summary(path, events=None):
     if expected:
         for p in range(1,int(init.get("passes",1))+1):
             for i in range(1,int(init.get("messages_per_pass",0))+1):
-                if (p,i) not in confirmed:
+                if (p,i) not in processed:
                     next_key=(p,i); break
             if next_key: break
     return {
         "state":state,"checkpoint":str(cp),"nomi":init.get("nomi_name"),"nomi_uuid":init.get("nomi_uuid"),
         "room_uuid":migration_room(old),"run_id":init.get("run_id"),"generation":init.get("generation",1),
         "reply_destination":init.get("reply_destination", "room"),
-        "confirmed":len(confirmed),"expected":expected,"passes":int(init.get("passes",1)),
+        "confirmed":len(confirmed),"processed":len(processed),"unverified":sorted(unverified-confirmed),
+        "upload_destination":init.get("upload_destination","room"),"expected":expected,"passes":int(init.get("passes",1)),
         "last_confirmed":max(confirmed) if confirmed else None,
         "paused":old[-1].get("event")=="paused",
         "last_entry":last_event.get("entry_label") if last_event else None,
@@ -848,7 +895,9 @@ def print_checkpoint_status(path):
     print("="*(len(info.get("nomi") or "Nomi")+7))
     print("State:      ",info["state"])
     print("Replies:    ",info["reply_destination"])
-    print("Progress:   %d / %d messages"%(info["confirmed"],info["expected"]))
+    print("Progress:   %d / %d messages processed"%(info["processed"],info["expected"]))
+    if info["unverified"]:
+        print("Unverified delivery:", ", ".join(f"{p}:{i}" for p,i in info["unverified"]))
     if info.get("entry_range"): print("Entries:    ",info["entry_range"])
     if info.get("last_confirmed"):
         line="Last safe:   pass %d message %d"%tuple(info["last_confirmed"])
@@ -1013,6 +1062,14 @@ def _upload_locked(args):
     if manual and not args.resume: raise ValueError("--manual-restart requires --resume")
     old=active_records(cp) if args.resume else []
     if args.resume and not old: raise ValueError("No checkpoint to resume")
+    destination = getattr(args,"upload_destination",None)
+    if old and destination and destination != old[0].get("upload_destination","room"):
+        raise ValueError("Upload destination cannot override the checkpoint.")
+    upload_destination = old[0].get("upload_destination","room") if old else destination or "room"
+    private_upload = upload_destination == "private"
+    default_chunk_limit = PRIVATE_UPLOAD_LIMIT if private_upload else DEFAULT_CHUNK_CHARS
+    if private_upload and (args.room or migrating or replace_room):
+        raise ValueError("Private-chat uploads do not use a room.")
     saved_destination = old[0].get("reply_destination", "room") if old else None
     if old and args.reply_destination is not None and args.reply_destination != saved_destination:
         raise ValueError("Reply destination cannot override checkpoint; start a new upload to change it")
@@ -1046,7 +1103,7 @@ def _upload_locked(args):
         entry_range=parse_entry_range(getattr(args,"entries",None) if revised else init.get("entry_range"))
         if revised:
             chunk_mode="chars"
-            chunk_limit=int(getattr(args,"chunk_chars",None) or DEFAULT_CHUNK_CHARS)
+            chunk_limit=int(getattr(args,"chunk_chars",None) or default_chunk_limit)
     else:
         if args.dry_run:
             nomi={"name":args.nomi or "Nomi","uuid":"DRYRUN"}
@@ -1065,7 +1122,7 @@ def _upload_locked(args):
         if legacy_bytes is not None:
             chunk_mode="bytes"; chunk_limit=int(legacy_bytes)
         else:
-            chunk_mode="chars"; chunk_limit=int(char_limit or DEFAULT_CHUNK_CHARS)
+            chunk_mode="chars"; chunk_limit=int(char_limit or default_chunk_limit)
     if not files: raise ValueError("Specify at least one document")
     if old and not revised:
         export_options=init.get("export_options",{})
@@ -1074,10 +1131,16 @@ def _upload_locked(args):
     prompt_table = init.get("prompt_table") if old else load_prompt_table()
     include_prompt_dates=chunk_mode=="chars" and (
         not old or bool(manual and revised) or init.get("include_prompt_dates",False))
+    if private_upload:
+        chunk_limit = min(chunk_limit, PRIVATE_UPLOAD_LIMIT)
     messages=plan_text(files,nomi["name"],args.user,order,year,chunk_limit,
                        args.process_every,entry_range,chunk_mode,export_options,
                        args.header_every,args.header_text,args.reply_prompt,prompt_table,
                        include_prompt_dates=include_prompt_dates)
+    if private_upload:
+        messages=private_upload_plan(messages)
+        if not messages:
+            raise ValueError("Private-chat upload needs at least one content message.")
     requested_start = getattr(args, "start_chunk", None)
     requested_end = getattr(args, "end_chunk", None)
     if old and not manual and (requested_start is not None or requested_end is not None):
@@ -1129,7 +1192,9 @@ def _upload_locked(args):
         old=active_records(cp)
         init=old[0]
     print("Nomi:",nomi["name"],"Date order:",order,"Year:",year,"Messages per pass:",len(messages),"Passes:",passes)
-    print("Reply destination:", args.reply_destination)
+    print("Upload destination:", upload_destination)
+    if not private_upload:
+        print("Reply destination:", args.reply_destination)
     if getattr(args, "plan_output", None):
         batch = 1
         for message in messages:
@@ -1149,17 +1214,21 @@ def _upload_locked(args):
         if cp.exists() and cp.stat().st_size:
             previous=records(cp)
             prevstart=previous[0] if previous else {}
-            confirmed_count=sum(1 for r in previous if r.get("event")=="confirmed")
-            expected=prevstart.get("passes",0)*prevstart.get("messages_per_pass",len(messages))
-            reply_expected=sum(1 for r in previous if r.get("event")=="confirmed" and
-                               r.get("kind")=="prompt")
-            reply_count=sum(1 for r in previous if r.get("event") in ("reply_committed","reply_abandoned"))
-            if not prevstart or confirmed_count!=expected or reply_count<reply_expected or \
-               any(r.get("event") in ("attempt","reply_attempt") and
-                   (r.get("pass"),r.get("index")) not in
-                   {(x.get("pass"),x.get("index")) for x in previous if x.get("event") in (("confirmed",) if r.get("event")=="attempt" else ("reply_committed","reply_abandoned"))}
-                   for r in previous):
-                raise ValueError("Unfinished checkpoint exists; use --resume or a different --checkpoint")
+            if prevstart.get("upload_destination")=="private":
+                if checkpoint_summary(cp)["state"]!="COMPLETE" or not Path(args.completion).is_file():
+                    raise ValueError("Unfinished checkpoint exists; use --resume or a different --checkpoint")
+            else:
+                confirmed_count=sum(1 for r in previous if r.get("event")=="confirmed")
+                expected=prevstart.get("passes",0)*prevstart.get("messages_per_pass",len(messages))
+                reply_expected=sum(1 for r in previous if r.get("event")=="confirmed" and
+                                   r.get("kind")=="prompt")
+                reply_count=sum(1 for r in previous if r.get("event") in ("reply_committed","reply_abandoned"))
+                if not prevstart or confirmed_count!=expected or reply_count<reply_expected or \
+                   any(r.get("event") in ("attempt","reply_attempt") and
+                       (r.get("pass"),r.get("index")) not in
+                       {(x.get("pass"),x.get("index")) for x in previous if x.get("event") in (("confirmed",) if r.get("event")=="attempt" else ("reply_committed","reply_abandoned"))}
+                       for r in previous):
+                    raise ValueError("Unfinished checkpoint exists; use --resume or a different --checkpoint")
             stamp=dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
             cp.rename(cp.with_name(cp.name+"."+stamp+".archive"))
             done=Path(args.completion)
@@ -1168,7 +1237,9 @@ def _upload_locked(args):
             replies=Path(args.replies)
             if replies.exists():
                 replies.rename(replies.with_name(replies.name+"."+stamp+".archive"))
-        if args.room:
+        if private_upload:
+            room=None
+        elif args.room:
             room=args.room
             r=legacy.get_room(room)
             if not legacy.room_contains_nomi(r,nomi["uuid"]):
@@ -1176,7 +1247,7 @@ def _upload_locked(args):
         else: room=select_or_create_room(nomi, cp.parent)
         start_event={"event":"start","version":VERSION,"run_id":str(uuid.uuid4()),
                      "nomi_uuid":nomi["uuid"],"nomi_name":nomi["name"],
-                     "room_uuid":room,"year":year,"order":order,"files":files,
+                     "room_uuid":room,"upload_destination":upload_destination,"year":year,"order":order,"files":files,
                      "reply_destination":args.reply_destination,
                      "passes":passes,"messages_per_pass":len(messages),
                      "manifest":manifest,"user":args.user,
@@ -1232,7 +1303,8 @@ def _upload_locked(args):
             raise ValueError("Finish authorizing all pending replies before interrupted migration; no room created")
     # A send with a failed/ambiguous POST cannot be retried automatically.
     # The operator must explicitly authorize each unconfirmed message by pass/index.
-    uncertain_sends=attempts-confirmed
+    unverified={(r["pass"],r["index"]) for r in old if r.get("event")=="send_unverified"}
+    uncertain_sends=private_pending_attempts(old) if private_upload else attempts-confirmed
     send_retry_authorized=set()
     for token in getattr(args,"retry_uncertain_send",[]) or []:
         try:
@@ -1326,6 +1398,8 @@ def _upload_locked(args):
             label = f"{p}:{i} · message {i}/{len(messages)}"
             if batch is not None:
                 label += f" · batch {batch}/{batch_count}"
+            if key in unverified:
+                continue
             if key not in confirmed:
                 print(f"{label} · sending {m['kind']}", flush=True)
                 if key in send_retry_authorized:
@@ -1338,19 +1412,41 @@ def _upload_locked(args):
                 record(cp,{"event":"attempt","pass":p,"index":i,
                            "sha256":hashlib.sha256(m["text"].encode()).hexdigest(),
                            **transport})
-                s,response=legacy.api_request("/rooms/"+room+"/chat","POST",
-                                              {"messageText":m["text"]})
-                if not legacy.ok(s):
+                private_receipt = {}
+                if private_upload:
+                    s,response=request_reply_with_backoff(
+                        None,nomi["uuid"],max_wait=getattr(args,"reply_max_wait",900),timing=reply_timing,
+                        destination="private",prompt=m["text"],operation="upload message")
+                    outcome=private_send_outcome(s,response)
+                    if outcome=="rejected":
+                        record(cp,{"event":"send_rejected","pass":p,"index":i,
+                                   "http_status":s,"api_response":response})
+                        raise RuntimeError(label+" · message rejected; fix the error and resume. "+
+                                           legacy.err_text("private chat",s,response))
+                    if outcome=="unverified":
+                        record(cp,{"event":"send_unverified","pass":p,"index":i,
+                                   "http_status":s,"api_response":response})
+                        unverified.add(key)
+                        reason=legacy.err_type(response) or "missing receipt"
+                        print(f"{label} · delivery unverified ({reason}); continuing",flush=True)
+                        continue
+                    if outcome=="confirmed" and isinstance(response.get("replyMessage"),dict):
+                        private_receipt={"reply":response["replyMessage"],"prompt":m["text"]}
+                else:
+                    s,response=legacy.api_request("/rooms/"+room+"/chat","POST",{"messageText":m["text"]})
+                if (private_upload and outcome=="unknown") or (not private_upload and not legacy.ok(s)):
                     raise RuntimeError(label+" · POST outcome uncertain: "+legacy.err_text("send",s,response))
                 record(cp,{"event":"confirmed","pass":p,"index":i,
                            "kind":m["kind"],"api_response":response,
-                           **transport})
+                           **transport,**private_receipt})
                 detail=""
                 if m.get("entry_label"):
                     detail=" — entry %s"%m["entry_label"]
                     if m.get("part"): detail+=" part %s/%s"%(m["part"],m["parts"])
                 print("Pass %d/%d message %d/%d%s"%(p,passes,i,len(messages),detail))
                 print(f"{label} · confirmed{detail}", flush=True)
+                if private_receipt:
+                    print(f"{label} · reply recorded", flush=True)
                 if args.delay: time.sleep(args.delay)
             if m["kind"]=="prompt" and key not in reply_committed and key not in abandoned:
                 # IMPORTANT: KEEP THE CONTENT-COMPLETION BOUNDARY.
@@ -1411,7 +1507,7 @@ def _upload_locked(args):
                 print("Reply at pass %d message %d: %s"%
                       (p,i," ".join(str(body).splitlines())),flush=True)
     final_events=active_records(cp)
-    reply_rows=[r for r in final_events if r.get("event")=="reply_committed" and not r.get("synthetic")]
+    reply_rows=[r for r in final_events if (r.get("event")=="reply_committed" or r.get("event")=="confirmed" and "reply" in r) and not r.get("synthetic")]
     transcript=Path(args.replies)
     transcript.parent.mkdir(parents=True,exist_ok=True)
     # Derived transcript: durable source of truth remains the append-only checkpoint.
@@ -1424,7 +1520,8 @@ def _upload_locked(args):
             out.write("REPLY: "+str(body)+"\n\n")
     Path(args.completion).parent.mkdir(parents=True,exist_ok=True)
     Path(args.completion).write_text(json.dumps({
-        "version":VERSION,"room_uuid":room,
+        "version":VERSION,"room_uuid":room,"upload_destination":upload_destination,
+        "unverified_sends":[list(key) for key in sorted(unverified-confirmed)],
         "reply_destination":args.reply_destination,
         "abandoned_replies":[list(k) for k in sorted(abandoned)],
         "nomi":nomi["name"],"passes":passes,
@@ -1433,7 +1530,10 @@ def _upload_locked(args):
         "chunk_mode":chunk_mode,"chunk_limit":chunk_limit,
         "completed_at":dt.datetime.now(dt.timezone.utc).isoformat()
     },indent=2),encoding="utf-8")
-    print("Complete. Room retained:",room)
+    if private_upload:
+        print(f"Private-chat upload finished. Unverified deliveries: {len(unverified)}.")
+    else:
+        print("Complete. Room retained:",room)
 
 def active_room_ids(checkpoint_dir="."):
     """Find rooms protected by unfinished checkpoint journals."""
@@ -1453,6 +1553,8 @@ def active_room_ids(checkpoint_dir="."):
                     break
             if not events or events[0].get("event")!="start": continue
             start=events[0]
+            if start.get("upload_destination")=="private":
+                continue
             # Release only runs with a matching completion marker AND a fully
             # confirmed checkpoint. Other runs using the same room stay protected.
             confirmed = {(e.get("pass"), e.get("index")) for e in events
@@ -1629,6 +1731,8 @@ def main(argv=None):
                         help="Seconds to wait through explicit Nomi not-ready replies before cleanly stopping; 0 = unlimited")
     parser.add_argument("--date-format",choices=["AUTO","US","EU"],default="AUTO")
     parser.add_argument("--delay",type=float,default=1)
+    parser.add_argument("--upload-destination", choices=["room","private"],
+                        help="Private sends content to the main chat and continues after unverified timeouts")
     parser.add_argument("--plan-output", help=argparse.SUPPRESS)
     parser.add_argument("--project-snapshot", help=argparse.SUPPRESS)
     parser.add_argument("--replace-room-on-resume", action="store_true", help="Create a replacement room for the remaining checkpoint messages")

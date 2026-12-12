@@ -49,6 +49,52 @@ class UploadContractTests(unittest.TestCase):
         self.assertEqual(reply["reply_destination"], "private")
         self.assertIn("Private reply", reply["reply"]["text"])
 
+    def test_private_upload_continues_after_no_reply_and_resumes_after_quota_rejection(self):
+        self.start_server()
+        source = self.root / "facts.txt"
+        source.write_text("[Facts]\nType: Knowledge\nProcess Every: 1\n\n"
+                          +"First fact.\n\n"+"x"*1700, encoding="utf-8")
+        self.api.project.update(queue=[{"path": str(source)}], upload_destination="private", room_uuid="")
+        expected = self.api.preview_queue(include_messages=True)["messages"]
+        self.assertGreaterEqual(len(expected), 3)
+        self.assertTrue(all(row["kind"] == "content" and len(row["text"]) <= 790 for row in expected))
+        self.assertGreater(max(len(row["text"]) for row in expected), 750)
+        dispatch = self.server.dispatch
+        private_path = "/nomis/" + NOMI + "/chat"
+        planned_errors = iter([(503, {"type": "NoReply"}, False), (429, {"type": "LimitExceeded"}, False)])
+
+        def reject_first_two_requests(method, path, body):
+            if method == "POST" and path == private_path:
+                rejection = next(planned_errors, None)
+                if rejection is not None:
+                    return rejection
+            return dispatch(method, path, body)
+
+        with patch.object(self.server, "dispatch", reject_first_two_requests):
+            stopped = self.api.begin()
+        self.assertNotEqual(stopped.returncode, 0)
+        self.assertIn("LimitExceeded", stopped.stderr)
+        state = self.api.recovery_status()
+        self.assertEqual(state["unverified"], [(1, 1)])
+        self.assertEqual(state["next"], (1, 2))
+        self.assertEqual(state["state"], "SAFE_TO_RESUME")
+        self.assertEqual(state["confirmed"], 0)
+
+        self.api.project["upload_destination"] = "room"
+        resumed = self.api.recover_resume()
+        self.assertEqual(resumed.returncode, 0, resumed.stdout + resumed.stderr)
+        posts = self.chat_posts()
+        self.assertTrue(all(event["path"] == "/v1"+private_path for event in posts))
+        self.assertEqual([event["body"]["messageText"] for event in posts],
+                         [expected[0]["text"], expected[1]["text"]]+[row["text"] for row in expected[1:]])
+        self.assertFalse(any("/rooms" in event["path"] for event in self.server.events))
+        final = self.api.recovery_status()
+        self.assertEqual(final["processed"], len(expected))
+        self.assertEqual(final["confirmed"], len(expected)-1)
+        self.assertEqual(final["unverified"], [(1, 1)])
+        self.assertEqual(final["state"], "COMPLETE")
+        self.assertIn("Private reply", self.checkpoint().with_name("replies.txt").read_text(encoding="utf-8"))
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
