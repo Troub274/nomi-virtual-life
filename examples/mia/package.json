@@ -1,0 +1,12 @@
+{
+  "nomi": "Mia",
+  "date_format": "US",
+  "inputs": [
+    "input/MIA_CANON.txt",
+    "input/MIA_JOURNAL_0001_0500.txt",
+    "input/MIA_JOURNAL_0501_1000.txt",
+    "input/MIA_JOURNAL_1001_1500.txt",
+    "input/MIA_JOURNAL_1501_2000.txt",
+    "input/MIA_PERSONAL_RECORDS.txt"
+  ]
+}

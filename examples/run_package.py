@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_upload_inputs import check
 
 
-PACKAGES = ['beth', 'chris', 'mary', 'tammy', 'gwen']
+PACKAGES = ['beth', 'chris', 'mary', 'tammy', 'gwen', 'nicole', 'mia']
 
 
 def state_paths(root, package):
@@ -61,7 +61,7 @@ def main():
     parser = argparse.ArgumentParser(
         description='Run a packaged Nomi diary. Plain PACKAGE starts or safely resumes it.')
     parser.add_argument('package', choices=PACKAGES)
-    parser.add_argument('--user', default=None, help='Nomi.ai display name of the person uploading (required for Gwen)')
+    parser.add_argument('--user', default=None, help='Nomi.ai display name of the person uploading (required for Gwen and Nicole)')
     parser.add_argument('--delay', type=float, default=None,
                         help='Delay in seconds between requests; defaults to uploader setting')
     parser.add_argument('--reply-destination', choices=('room', 'private'), default=None,
@@ -114,10 +114,10 @@ def main():
     selected_user = args.user
     # The saved checkpoint retains the original name on resume. No re-prompt.
     resuming = args.resume or (not args.dry_run and not args.restart and checkpoint.exists() and checkpoint.stat().st_size > 0)
-    if args.package == 'gwen' and not args.status and not resuming:
+    if args.package in ('gwen', 'nicole') and not args.status and not resuming:
         if not selected_user:
             if not sys.stdin.isatty():
-                parser.error('Gwen requires --user "Nomi.ai Display Name" in noninteractive mode')
+                parser.error('This package requires --user "Nomi.ai Display Name" in noninteractive mode')
             selected_user = input('What is your user name in Nomi.ai? ').strip()
         if not selected_user or any(c in selected_user for c in (chr(10), chr(13), '[', ']')):
             parser.error('A valid Nomi.ai user name is required')

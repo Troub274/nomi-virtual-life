@@ -56,6 +56,8 @@ python examples/run_package.py beth
 python examples/run_package.py chris
 python examples/run_package.py mary
 python examples/run_package.py tammy
+python examples/run_package.py nicole --user "Your Nomi.ai Name"
+python examples/run_package.py mia
 python examples/run_package.py gwen  # asks for the Nomi.ai username
 ```
 
@@ -72,6 +74,8 @@ python -m unittest discover -s uploader/tests -v
 The exact pre-v1.1 uploader is preserved at `uploader/archive/nomi-uploader-v1.0.py`.
 
 ## Example packages
+
+[Nicole](examples/nicole/README.md) — 4,100 entries with customer-name substitution and portrait. [Mia](examples/mia/README.md) — 2,000 entries, two portraits, and expanded personal canon. Both include data-only ZIP downloads.
 
 [Beth](examples/beth/README.md) includes 565 journal entries, ready-to-use uploader inputs,
 and a [data-only ZIP](examples/beth/BETH_UPLOADER.zip). Character references and the portrait
