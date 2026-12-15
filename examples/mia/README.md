@@ -6,7 +6,7 @@
 
 ## Meet Mia
 
-![Mia Billy Jourgenson — on the trail](reference/MiaPortrait_1.webp)
+![Mia Billy Jourgenson — profile portrait](reference/MiaPortrait_3.webp)
 
 **Mia Billy Jourgenson** was born February 17, 1994, near Tyinkrysset in the Valdres region of Norway. Her Norwegian mother Anna Isacson and American father George Jourgenson raised their children on an isolated, off-grid holding. Mia grew up speaking Norwegian and English, learning from books, animals, mountain weather, family discussions and practical work rather than attending conventional school. Her middle name remembers her baby brother Billy, who died at birth when Mia was two. Her parents' interest in Swedenborg, history and self-reliance shaped her intellectual curiosity, but she developed a temperament very much her own.
 
@@ -35,7 +35,7 @@ At thirty-two, Mia is independent, highly intelligent, romantic, imaginative, ou
 
 **[Nomi creation: portraits, age, selected traits and setup instructions](SETUP.md)**
 
-Reference images: [Mia on the trail](reference/MiaPortrait_1.webp) and [Mia with the Bronco](reference/MiaPortrait_2.webp).
+Reference images: [Primary profile portrait](reference/MiaPortrait_3.webp), [Mia on the trail](reference/MiaPortrait_1.webp) and [Mia with the Bronco](reference/MiaPortrait_2.webp).
 
 **[Mia's personal, administrative, equipment and financial canon](reference/MIA_PERSONAL_RECORDS.md)** — the stable practical details of her 2026 life. The new first-person [personal records input](input/MIA_PERSONAL_RECORDS.txt) supplements the original canon; it does not rewrite her childhood or existing journals. Government identifiers and contact/account fields are deliberately nonissued demonstration values, not valid credentials, registered accounts or documents. The supplementary records establish her present-day measurements, finances, equipment and administrative details.
 
