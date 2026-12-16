@@ -92,7 +92,7 @@ class V11Tests(unittest.TestCase):
         payload = api_request.call_args.args[2]
         self.assertEqual(
             payload["note"],
-            "Nomi Uploader v%s — persistent processing room" % u.VERSION)
+            "Nomi Uploader v%s — persistent processing room" % u.RELEASE_VERSION)
 
     def test_checkpoint_status_classifies_safe_resume_and_ambiguity(self):
         with tempfile.TemporaryDirectory() as tmp:
