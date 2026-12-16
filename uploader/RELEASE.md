@@ -1,10 +1,8 @@
-# Nomi Uploader 1.4i.9
+# Nomi Uploader 1.4i.10
 
-- **Destination → Upload to → Private chat** sends file content directly to the selected Nomi’s main chat. The uploader saves returned replies and omits separate opening and reflection messages in this mode.
-- The private-chat message budget is 790 characters total, including any framing, for paid Nomi accounts. Preview applies the same limit. Resume uses the checkpoint’s saved plan.
-- After `NoReply` or a timeout, the uploader records an unverified delivery if it has no delivery receipt and moves to the next message. Resume skips those recorded positions. The completion report lists unverified deliveries.
-- Temporary readiness errors and rate limiting retry within the configured wait period. Documented rejections such as quota exhaustion or an ongoing voice call stop at the unsent message. Unexpected errors with unknown delivery stop for review.
-- The CLI exposes the same mode through `--upload-destination private`.
+- **History → Restart by date and time** finds the first dated export message at or after the selected time. Choose local time or UTC and preview the sender, timestamp, message number and first chunk before restarting.
+- For a revised export, choose **Modify** and then **Restart modified run by date**. The uploader checks the preview before changing the checkpoint.
+- The CLI accepts `--resume --manual-restart 1:@2025-05-01T00:00:00Z`. Numeric restarts remain available.
 
 ## Downloads
 

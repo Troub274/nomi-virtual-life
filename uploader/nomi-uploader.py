@@ -19,7 +19,8 @@ try:
 except ImportError:
     import legacy_v085 as legacy
 
-VERSION = "1.3"
+RELEASE_VERSION = "1.4i.10"
+VERSION = "1.3"  # Checkpoint format, independent of the public release.
 MAX_API_CHARS = 800
 DEFAULT_CHUNK_CHARS = 750
 KNOWN_WAIT_ERRORS = {"NoReply","RoomNomiNotReadyForMessage","RoomStillCreating","TooManyRequests"}
@@ -690,7 +691,7 @@ def request_reply_with_backoff(room, nomi_uuid, attempts=None, base_delay=2.0,
 def create_upload_room(nomi):
     """Create a destination room without blindly retrying uncertain POSTs."""
     name="UPLOADER::%s::%s"%(nomi["name"],dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
-    s,p=legacy.api_request("/rooms","POST",{"name":name,"note":"Nomi Uploader v%s — persistent processing room"%VERSION,"backchannelingEnabled":True,"nomiUuids":[nomi["uuid"]]})
+    s,p=legacy.api_request("/rooms","POST",{"name":name,"note":"Nomi Uploader v%s — persistent processing room"%RELEASE_VERSION,"backchannelingEnabled":True,"nomiUuids":[nomi["uuid"]]})
     if not legacy.ok(s): raise RuntimeError("Room creation outcome uncertain; inspect room list before retry: "+legacy.err_text("create room",s,p))
     rid=p.get("uuid") or p.get("room",{}).get("uuid")
     if not rid: raise RuntimeError("Room creation returned no UUID; inspect room list before retry")
@@ -1702,7 +1703,7 @@ def utilities():
 def interactive_menu():
     """Present the CLI's interactive entry point."""
     while True:
-        print("\nNomi Uploader %s\n 1 Upload files\n 2 Resume checkpoint\n 3 Dry-run\n 4 Manage rooms\n 5 Quit"%VERSION)
+        print("\nNomi Uploader %s\n 1 Upload files\n 2 Resume checkpoint\n 3 Dry-run\n 4 Manage rooms\n 5 Quit"%RELEASE_VERSION)
         action=input("Select: ").strip()
         if action in ("5","q","Q",""): return
         if action=="4": utilities(); continue
@@ -1730,9 +1731,9 @@ def main(argv=None):
     """Parse CLI commands, validate incompatible flags and resolve credentials."""
     legacy.configure_text_output()
     argv=list(sys.argv[1:] if argv is None else argv)
-    parser=argparse.ArgumentParser(description="Nomi Uploader v1.3")
+    parser=argparse.ArgumentParser(description=f"Nomi Uploader v{RELEASE_VERSION}")
     parser.add_argument("files",nargs="*")
-    parser.add_argument("--version",action="version",version=VERSION)
+    parser.add_argument("--version",action="version",version=RELEASE_VERSION)
     parser.add_argument("--utility",action="store_true")
     parser.add_argument("--config",action="store_true",help="Set, replace, or reset the locally saved Nomi API key")
     parser.add_argument("--status",action="store_true",

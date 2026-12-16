@@ -1,5 +1,11 @@
 # Nomi Uploader changelog
 
+## 1.4i.10 — 2026-12-16
+
+- **History → Restart by date and time** finds the first dated export message at or after the selected time. Choose local time or UTC and preview the sender, timestamp, message number and first chunk before restarting.
+- For a revised export, choose **Modify** and then **Restart modified run by date**. The uploader checks the preview before changing the checkpoint.
+- The CLI accepts `--resume --manual-restart 1:@2025-05-01T00:00:00Z`. Numeric restarts remain available.
+
 ## 1.4i.9 — 2026-12-12
 
 - **Destination → Upload to → Private chat** sends file content directly to the selected Nomi’s main chat. The uploader saves returned replies and omits separate opening and reflection messages in this mode.

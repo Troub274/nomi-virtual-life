@@ -7,7 +7,21 @@ try {
   if (Test-Path 'uploader/assets/icon.ico') { $iconArgs = @('--icon','uploader/assets/icon.ico') }
   else { Write-Warning 'uploader/assets/icon.ico missing: Windows will use a default executable icon.' }
   # runpy executes the bundled script at runtime, so include it in import analysis explicitly.
-  python -m PyInstaller --noconfirm --clean --onefile --windowed --name NomiUploader @iconArgs `
+  $version = python uploader/nomi-uploader.py --version
+  if ($version -notmatch '^(\d+)\.(\d+)[a-z]\.(\d+)$') { throw "Unexpected release version $version" }
+  $parts = "($($Matches[1]), $($Matches[2]), 0, $($Matches[3]))"
+  New-Item -ItemType Directory -Force -Path build | Out-Null
+  @"
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=$parts, prodvers=$parts),
+  kids=[StringFileInfo([StringTable('040904B0', [
+    StringStruct('ProductName', 'Nomi Uploader'),
+    StringStruct('FileDescription', 'Nomi Uploader'),
+    StringStruct('ProductVersion', '$version'),
+    StringStruct('FileVersion', '$version')
+  ])]), VarFileInfo([VarStruct('Translation', [1033, 1200])])])
+"@ | Set-Content -Encoding ascii build/uploader-version.txt
+  python -m PyInstaller --version-file build/uploader-version.txt --noconfirm --clean --onefile --windowed --name NomiUploader @iconArgs `
      --paths uploader `
      --hidden-import nomi-uploader `
      --hidden-import legacy_v085 `
