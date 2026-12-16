@@ -79,6 +79,24 @@ at selected message**. To change the plan first, choose **Modify**, edit the
 inputs and settings, and preview the revised plan before selecting the restart
 position. Restart appends a boundary to the same journal and can resend content.
 
+### Restart at a source timestamp
+
+In **History**, load the saved run and choose **Restart by date and time**.
+To use a corrected export, choose **Modify**, update the queue, then choose
+**Restart modified run by date**. Select a pass, enter local time or UTC,
+and preview the sender, timestamp, first chunk and calculated message number.
+Check the preview before confirming. A changed target requires another preview.
+
+The CLI accepts `--resume --manual-restart 1:@2025-05-05T12:17:28Z`.
+Use an explicit offset such as `-04:00` for ambiguous local times. A date
+without a time means local midnight. Numeric `1:123` restarts still work.
+
+Lookup uses the first dated JSON or ZIP conversation turn in upload order
+at or after the requested time, within the selected chunk range. It skips
+undated turns, text and DOCX inputs, prompts and continuation chunks when
+finding the start. Subsequent messages follow the plan in order, even if
+their timestamps are earlier. A missing match leaves the checkpoint unchanged.
+
 **Destination → Manage all account rooms** can delete a room after its Nomi has
 been deleted. The confirmation lists unfinished runs that use the room.
 **History → Delete Run** moves the selected run to `deleted-runs` and keeps the

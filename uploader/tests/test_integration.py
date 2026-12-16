@@ -158,6 +158,40 @@ class StateMachineTests(unittest.TestCase):
              contextlib.redirect_stdout(io.StringIO()):
             u.upload(args)
 
+    def test_restart_by_date_in_revised_export_and_saved_plan(self):
+        self.run_upload(FakeNomi(), self.args())
+        export = self.root / "revised.json"
+        rows = [{"date": date, "sender": "Beth", "message": body} for date, body in [
+            ("", "undated"), ("2025-05-04T23:59:59Z", "earlier"),
+            ("2025-05-05T12:17:28.450Z", "first part " + "x"*1800),
+            ("2025-05-05T12:17:28.450Z", "same time")]]
+        export.write_text(json.dumps({"nomi": {"name": "Beth", "chat": rows}}))
+        args = self.args(resume=True)
+        args.files = [str(export)]
+        args.process_every = 1
+        args.manual_restart = "1:@2025-05-05T08:17:28.450-04:00"
+        before = self.checkpoint.read_bytes()
+        args.restart_preview = "stale"
+        with self.assertRaisesRegex(ValueError, "changed since preview"):
+            self.run_upload(FakeNomi(), args)
+        self.assertEqual(before, self.checkpoint.read_bytes())
+        args.restart_preview = None
+        fake = FakeNomi()
+        self.run_upload(fake, args)
+        self.assertIn("first part", fake.calls_to("/chat")[0][2]["messageText"])
+        saved = self.args(resume=True)
+        saved.files = []
+        saved.manual_restart = "1:@2025-05-05T12:17:28Z"
+        fake = FakeNomi()
+        self.run_upload(fake, saved)
+        self.assertIn("first part", fake.calls_to("/chat")[0][2]["messageText"])
+        before = self.checkpoint.read_bytes()
+        for invalid in ("2025-02-30", "2099-01-01", "bad"):
+            saved.manual_restart = "1:@" + invalid
+            with self.assertRaises(ValueError):
+                self.run_upload(FakeNomi(), saved)
+            self.assertEqual(before, self.checkpoint.read_bytes())
+
     def test_source_dates_persist_for_new_character_plans(self):
         args=self.args()
         args.chunk_bytes=None

@@ -40,7 +40,7 @@ pre{white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;ba
 <div class="prompt-row"><label>Header prompt<textarea id="headerPromptField" oninput="updateFields()"></textarea></label><label class="count-field">Repeat every<input id="headerEveryField" type="number" min="0" max="1000" step="1" oninput="updateFields()"><span class="small">0 = off · blank = default</span></label></div>
 <div class="prompt-row"><label>Reply prompt<textarea id="replyPromptField" oninput="updateFields()"></textarea></label><label class="count-field">Reply every<input id="processField" type="number" min="0" max="1000" step="1" oninput="updateFields()"><span class="small">0 = off · blank = default</span></label></div>
 <label>Sample file<textarea id="fileSample" readonly spellcheck="false" style="min-height:240px"></textarea></label>
-<div class="row"><button onclick="saveFileHeader()">Save header</button><button id="applyRunChanges" hidden onclick="restartModified()">Preview and restart modified run…</button><span id="headerSaveFeedback" class="small" role="status"></span></div>
+<div class="row"><button onclick="saveFileHeader()">Save header</button><button id="applyRunChanges" hidden onclick="restartModified()">Preview and restart modified run…</button><button id="dateRunChanges" hidden onclick="dateRestart(true)">Restart modified run by date…</button><span id="headerSaveFeedback" class="small" role="status"></span></div>
 <p class="small">Edits autosave and are used for uploads. Save header writes a .upldhdr beside the source file. The original body is unchanged.</p>
 <details><summary>Upload preview</summary><button onclick="loadUploadPreview()">Refresh upload preview</button><textarea id="preview" readonly spellcheck="false" style="min-height:240px"></textarea><p id="previewNotice" class="small"></p></details>
 </div></section>
@@ -166,7 +166,7 @@ function buildLayout(){
  const historyControls=document.getElementById("runHistory").closest(".row");
  historyPanel.insertBefore(historyControls,historyPanel.querySelector(".copy-tools"));
  const detail=document.createElement("div");detail.className="stack";
- detail.innerHTML=`<div id="selectedRun" class="status-line">Select a saved run.</div><div class="row"><button onclick="historyAction('resume')">Resume</button><button onclick="historyAction('modify')">Modify</button><button onclick="historyAction('restart')">Restart</button><button onclick="historyAction('replace')">Resume in a new room</button><button onclick="historyAction('delete')">Delete Run</button></div><div class="row"><label>Pass<input id="historyPass" type="number" min="1" step="1" value="1" onkeydown="if(event.key==='Enter')loadBatch()"></label><label>Batch<input id="historyBatch" type="number" min="1" step="1" value="1" onkeydown="if(event.key==='Enter')loadBatch()"></label><button onclick="loadBatch()">Load batch</button></div><div class="row"><label>Message number<input id="historyMessageJump" type="number" min="1" step="1" onkeydown="if(event.key==='Enter')jumpToHistoryMessage()"></label><button onclick="jumpToHistoryMessage()">Go to message</button></div><div class="row"><button id="previousBatchPage" disabled onclick="loadBatch(false,batchPage-1)">Previous page</button><span id="batchPageStatus" role="status"></span><button id="nextBatchPage" disabled onclick="loadBatch(false,batchPage+1)">Next page</button></div><label>Message<select id="historyMessage" onchange="showRestartMessage()"></select></label><div class="row"><button onclick="loadBatch(true)">Go to checkpoint</button><button onclick="copyRestartPosition()">Copy restart position</button><span id="restartCopyFeedback" role="status"></span></div><textarea id="restartMessageText" aria-label="Selected restart message" rows="4" readonly></textarea><button onclick="historyAction('manual')">Manual Restart at selected message</button><label>Batch messages<textarea id="batchMessages" readonly rows="12"></textarea></label><label>Batch debug output<textarea id="batchDebug" readonly rows="9"></textarea></label>`;
+ detail.innerHTML=`<div id="selectedRun" class="status-line">Select a saved run.</div><div class="row"><button onclick="historyAction('resume')">Resume</button><button onclick="historyAction('modify')">Modify</button><button onclick="historyAction('restart')">Restart</button><button onclick="historyAction('replace')">Resume in a new room</button><button onclick="historyAction('delete')">Delete Run</button></div><div class="row"><label>Pass<input id="historyPass" type="number" min="1" step="1" value="1" onkeydown="if(event.key==='Enter')loadBatch()"></label><label>Batch<input id="historyBatch" type="number" min="1" step="1" value="1" onkeydown="if(event.key==='Enter')loadBatch()"></label><button onclick="loadBatch()">Load batch</button></div><div class="row"><label>Message number<input id="historyMessageJump" type="number" min="1" step="1" onkeydown="if(event.key==='Enter')jumpToHistoryMessage()"></label><button onclick="jumpToHistoryMessage()">Go to message</button></div><div class="row"><button id="previousBatchPage" disabled onclick="loadBatch(false,batchPage-1)">Previous page</button><span id="batchPageStatus" role="status"></span><button id="nextBatchPage" disabled onclick="loadBatch(false,batchPage+1)">Next page</button></div><label>Message<select id="historyMessage" onchange="showRestartMessage()"></select></label><div class="row"><button onclick="loadBatch(true)">Go to checkpoint</button><button onclick="copyRestartPosition()">Copy restart position</button><span id="restartCopyFeedback" role="status"></span></div><textarea id="restartMessageText" aria-label="Selected restart message" rows="4" readonly></textarea><button onclick="historyAction('manual')">Manual Restart at selected message</button><button onclick="dateRestart(false)">Restart by date and time…</button><label>Batch messages<textarea id="batchMessages" readonly rows="12"></textarea></label><label>Batch debug output<textarea id="batchDebug" readonly rows="9"></textarea></label>`;
  historyControls.after(detail);
  // Keep settings available in the destination step, with appearance as its own panel.
  const appearance=document.createElement("section");
@@ -314,7 +314,7 @@ function draw(){
 el("queue").innerHTML=project.queue.map((f,i)=>`<div class="item ${active===i?"active":""}"><button class="name" onclick="selectFile(${i})">${i+1}. ${esc(f.path.split(/[\\/]/).pop())}</button><button onclick="move(${i},-1)">↑</button><button onclick="move(${i},1)">↓</button><button onclick="removeFile(${i})">×</button></div>`).join("")||'<p class="small">No files selected.</p>';
 renderNomis();renderRooms();el("key").value=project.key||"";el("process").value=project.process??5;el("wait").value=project.reply_wait??900;el("headerEvery").value=project.header_every??0;el("headerText").value=project.header_text??"";el("replyPrompt").value=project.reply_prompt??"";el("replyDestination").value=project.reply_destination??"room";el("uploadDestination").value=project.upload_destination??"room";el("userName").value=project.user_name??"";
 renderFileFields();
-if(typeof renderUploadReview==="function"){renderUploadReview();el("applyRunChanges").hidden=!pendingEditRun}
+if(typeof renderUploadReview==="function"){renderUploadReview();el("applyRunChanges").hidden=el("dateRunChanges").hidden=!pendingEditRun}
 }
 async function selectFile(i){active=i;draw();await loadSelected()}
 function move(i,d){let j=i+d;if(j<0||j>=project.queue.length)return;[project.queue[i],project.queue[j]]=[project.queue[j],project.queue[i]];active=j;draw();scheduleProjectSave()}
@@ -640,6 +640,52 @@ async function historyAction(action){
 async function pauseUpload(){
  try{const message=await call("pause");el("state").textContent=message;alert(message)}
  catch(e){alert(String(e))}
+}
+async function dateRestart(revised){
+ const run=revised?pendingEditRun:loadedRun;
+ if(!run){alert("Load a saved run first.");return}
+ const dialog=document.createElement("dialog");
+ dialog.innerHTML=`<form>
+  <h2>Restart by date and time</h2>
+  <p>Find the first export message at or after this time in the ${revised?"modified":"saved"} plan.</p>
+  <div class="row"><label>Pass<input name="pass" type="number" min="1" required></label>
+  <label>Date and time<input name="when" type="datetime-local" step="1" required></label>
+  <label>Time zone<select name="zone"><option value="">Local</option><option value="Z">UTC</option></select></label></div>
+  <p role="status"></p><textarea aria-label="First upload message" readonly rows="8"></textarea>
+  <div class="row"><button type="button">Cancel</button><button type="submit">Preview</button></div>
+ </form>`;
+ const form=dialog.querySelector("form"), fields=form.elements, status=form.querySelector("p[role]");
+ const submit=form.querySelector('[type="submit"]'), preview=form.querySelector("textarea");
+ fields.pass.value=el("historyPass").value||1;
+ fields.zone.options[0].textContent="Local ("+Intl.DateTimeFormat().resolvedOptions().timeZone+")";
+ let match=null;
+ form.oninput=()=>{match=null;preview.value="";status.textContent="";submit.textContent="Preview"};
+ form.querySelector('[type="button"]').onclick=()=>dialog.close();
+ dialog.onclose=()=>dialog.remove();
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  const pass=Number(fields.pass.value), stamp=fields.when.value+fields.zone.value;
+  submit.disabled=true;
+  try{
+   if(!match){
+    status.textContent="Searching the upload plan…";
+    if(revised)await save();
+    const result=await call("preview_date_restart",run,revised,stamp);
+    if(!dialog.open||stamp!==fields.when.value+fields.zone.value||pass!==Number(fields.pass.value))return;
+    match=result;
+    status.textContent="Pass "+pass+" · Message "+match.index+" · "+match.sender+" · "+match.date+" (source) · "+match.utc+" (UTC)";
+    preview.value=match.text;
+    submit.textContent="Restart here";
+    return;
+   }
+   if(!confirm("Restart at "+pass+":"+match.index+"? This appends a restart boundary and may duplicate previously sent messages."))return;
+   if(revised){await call("manual_restart",pass,match.index,run,stamp,match.preview);pendingEditRun=null;draw()}
+   else await call("restart_saved",run,pass,match.index,stamp,match.preview);
+   dialog.close();showView("upload");
+  }catch(e){status.textContent=String(e)}
+  finally{submit.disabled=false}
+ };
+ document.body.append(dialog);dialog.showModal();
 }
 async function restartModified(){
  const run=pendingEditRun;if(!run)return;

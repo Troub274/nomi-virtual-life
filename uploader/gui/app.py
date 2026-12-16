@@ -518,7 +518,7 @@ class API:
     def _preview_file(self, item, options):
         return self._preview_queue([item], options)
 
-    def preview_queue(self, include_messages=False, run_id=None):
+    def preview_queue(self, include_messages=False, run_id=None, restart_date=None):
         options = self.project
         planner = {}
         if run_id is not None:
@@ -528,7 +528,7 @@ class API:
             options = {**self.project, "nomi": start["nomi_name"],
                        "reply_destination": start.get("reply_destination", "room"),
                        "upload_destination": start.get("upload_destination", "room")}
-            planner = {"order": start["order"], "year": start["year"],
+            planner = {"restart_date": restart_date, "order": start["order"], "year": start["year"],
                        "prompt_table": start.get("prompt_table"),
                        "start_chunk": start.get("start_chunk"), "end_chunk": start.get("end_chunk"),
                        "passes": start["passes"]}
@@ -543,6 +543,7 @@ class API:
             cli = runpy.run_path(str(UPLOADER))
         finally:
             sys.path.pop(0)
+        sources = {} if planner.get("restart_date") else None
         private_upload = options.get("upload_destination") == "private"
         with tempfile.TemporaryDirectory(prefix="nomi-preview-") as directory:
             files = self._paths(Path(directory), queue)
@@ -561,7 +562,7 @@ class API:
                 header_every=int(options.get("header_every", 0)),
                 header_text=options.get("header_text", ""),
                 reply_prompt=options.get("reply_prompt", ""),
-                prompt_table=planner.get("prompt_table") or cli["load_prompt_table"](DATA),include_prompt_dates=True)
+                prompt_table=planner.get("prompt_table") or cli["load_prompt_table"](DATA),include_prompt_dates=True, restart_sources=sources)
         if private_upload:
             plan = cli["private_upload_plan"](plan)
         plan = plan[(planner.get("start_chunk") or 1)-1:planner.get("end_chunk")]
@@ -572,6 +573,8 @@ class API:
             for row in plan if row["kind"] == "prompt"
         ):
             raise ValueError("Private reflection prompts must contain 1–800 characters.")
+        if sources is not None:
+            return cli["restart_match"](plan, sources, planner["restart_date"])
         if summary:
             return {"count": len(plan), "files": len(queue), "passes": planner.get("passes", 1),
                     "messages": plan if include_messages else []}
@@ -635,7 +638,7 @@ class API:
         return cp.is_file() and cp.stat().st_size>0
 
     @run_action
-    def begin(self, dry=False, restart=None):
+    def begin(self, dry=False, restart=None, restart_preview=None):
         """Start a new upload or dry run with the current GUI project options."""
         if self.proc and self.proc.poll() is None:
             raise RuntimeError("Upload already running")
@@ -677,6 +680,8 @@ class API:
             args += ["--user", user_name]
         if restart:
             args += ["--passes", str(info["passes"])]
+            if restart_preview:
+                args += ["--restart-preview", restart_preview]
         upload_destination = self.project.get("upload_destination", "room")
         if not dry and not restart:
             room = str(self.project.get("room_uuid") or "").strip()
@@ -723,22 +728,26 @@ class API:
         return self._run(args)
 
     @run_action
-    def manual_restart(self, pass_number, message_number, run_id=None):
+    def manual_restart(self, pass_number, message_number, run_id=None, timestamp=None, preview=None):
         """Explicit operator override in the SAME append-only journal."""
         if run_id is not None:
             self._require_selected(run_id)
         p=int(pass_number); i=int(message_number)
         if p<1 or i<1: raise ValueError("Pass and message number must be positive.")
-        return self.begin(False,f"{p}:{i}")
+        if timestamp:
+            return self.begin(False, f"{p}:@{timestamp}", preview)
+        return self.begin(False, f"{p}:{i}")
 
     @run_action
-    def restart_saved(self, run_id, pass_number, message_number):
+    def restart_saved(self, run_id, pass_number, message_number, timestamp=None, preview=None):
         self._require_selected(run_id)
         if self.proc and self.proc.poll() is None:
             raise RuntimeError("Pause the current upload before restarting.")
         directory = self._active_dir()
         Path(str(directory/"upload.jsonl")+".pause").unlink(missing_ok=True)
-        return self._run(["--resume", "--manual-restart", f"{int(pass_number)}:{int(message_number)}",
+        position = f"@{timestamp}" if timestamp else str(int(message_number))
+        return self._run(["--resume", "--manual-restart", f"{int(pass_number)}:{position}",
+                          *(["--restart-preview", preview] if preview else []),
                           "--checkpoint", str(directory/"upload.jsonl"),
                           "--completion", str(directory/"completed.json"),
                           "--replies", str(directory/"replies.txt")])
@@ -940,7 +949,17 @@ class API:
                 "pass_number": pass_number, "position": position, "page": page,
                 "pages": pages, "total_messages": len(plan["messages"])}
 
-    def _checkpoint_plan(self, checkpoint):
+    def preview_date_restart(self, run_id, revised, timestamp):
+        self._require_selected(run_id)
+        if not timestamp:
+            raise ValueError("Choose a date and time.")
+        if revised:
+            return self.preview_queue(False, run_id, timestamp)
+        sources = {}
+        plan = self._checkpoint_plan(self._active_dir()/"upload.jsonl", sources)
+        return self._checkpoint_module.restart_match(plan["messages"], sources, timestamp)
+
+    def _checkpoint_plan(self, checkpoint, restart_sources=None):
         self.recovery_status()
         cli = self._checkpoint_module
         start = cli.active_records(checkpoint)[0]
@@ -951,7 +970,8 @@ class API:
                             cli.parse_entry_range(start.get("entry_range")), mode,
                             start.get("export_options"), start.get("header_every", 0),
                             start.get("header_text", ""), start.get("reply_prompt", ""),
-                            start.get("prompt_table"), include_prompt_dates=start.get("include_prompt_dates", False))
+                            start.get("prompt_table"), include_prompt_dates=start.get("include_prompt_dates", False),
+                            restart_sources=restart_sources)
         if start.get("upload_destination") == "private":
             plan = cli.private_upload_plan(plan)
         plan = plan[(start.get("start_chunk") or 1)-1:start.get("end_chunk")]

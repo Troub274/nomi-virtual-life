@@ -345,7 +345,7 @@ def render_prompt(prompt, nomi, user, source):
 def plan_text(files, nomi, user, order, year, chunk_limit, process_every=0,
               entry_range=None, chunk_mode="bytes", export_options=None,
               header_every=0, header_text="", reply_prompt="", prompt_table=None,
-              include_prompt_dates=False):
+              include_prompt_dates=False, restart_sources=None):
     """Create the deterministic message plan.
 
     chunk_mode='bytes' reproduces v1.0 planning for old checkpoints and direct
@@ -423,6 +423,9 @@ def plan_text(files, nomi, user, order, year, chunk_limit, process_every=0,
                 content_count+=1
                 add({"text":framing(row["text"],content_count,he,ht),"kind":"content","file":filename,
                      "section":section_name,"entry":idx})
+                # Keep lookup metadata outside the hashed plan for old checkpoints.
+                if restart_sources is not None and row["episode_part_index"] == 1:
+                    restart_sources[id(messages[-1])] = (row["source_date"], row["source_sender"])
                 if interval and (idx%interval==0 or idx==len(rows)):
                     first=((idx-1)//interval)*interval+1
                     template=str(opts.get("periodic") or reply_prompt or periodic_defaults[default_key])
@@ -527,6 +530,35 @@ def plan_text(files, nomi, user, order, year, chunk_limit, process_every=0,
                     add({"text":render_prompt(prompt,nomi,user,source),"kind":"prompt",
                          "file":filename,"section":section["title"]})
     return messages
+
+
+def restart_time(value):
+    """Unzoned source dates and user input use the host's local timezone."""
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d{1,6})?)?(?:Z|[+-]\d\d:\d\d)?)?", value):
+        raise ValueError("Use YYYY-MM-DD or YYYY-MM-DDTHH:MM[:SS] with optional Z or UTC offset.")
+    instant = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    utc = instant.astimezone(dt.timezone.utc)
+    if instant.tzinfo is None and utc.astimezone().replace(tzinfo=None) != instant:
+        raise ValueError("That local time does not exist. Specify a UTC time instead.")
+    return utc
+
+
+def restart_match(messages, sources, requested):
+    """First complete dated export turn in the effective pass, in send order."""
+    target = restart_time(requested)
+    for index, message in enumerate(messages, 1):
+        source = sources.get(id(message))
+        if not source or not source[0]:
+            continue
+        date, sender = source
+        try:
+            instant = restart_time(date)
+        except ValueError as exc:
+            raise ValueError(f"Invalid source date at message {index}: {date}") from exc
+        if instant >= target:
+            return dict(index=index, date=date, sender=sender, text=message["text"],
+                        utc=instant.isoformat(), preview=digest([index, date, sender, message["text"]]))
+    raise ValueError("No dated export message starts at or after this time in the selected range.")
 
 
 def digest(messages):
@@ -1133,10 +1165,12 @@ def _upload_locked(args):
         not old or bool(manual and revised) or init.get("include_prompt_dates",False))
     if private_upload:
         chunk_limit = min(chunk_limit, PRIVATE_UPLOAD_LIMIT)
+    date_restart = re.fullmatch(r"([1-9][0-9]*):@(.+)", manual or "")
+    restart_sources = {} if date_restart else None
     messages=plan_text(files,nomi["name"],args.user,order,year,chunk_limit,
                        args.process_every,entry_range,chunk_mode,export_options,
                        args.header_every,args.header_text,args.reply_prompt,prompt_table,
-                       include_prompt_dates=include_prompt_dates)
+                       include_prompt_dates=include_prompt_dates, restart_sources=restart_sources)
     if private_upload:
         messages=private_upload_plan(messages)
         if not messages:
@@ -1162,8 +1196,15 @@ def _upload_locked(args):
     if old and (not manual or not revised) and manifest!=init["manifest"]:
         raise ValueError("Manifest changed: resume requires identical content and options")
     if manual:
+        if date_restart:
+            match = restart_match(messages, restart_sources, date_restart[2])
+            expected = getattr(args, "restart_preview", None)
+            if expected and match["preview"] != expected:
+                raise ValueError("Date restart target changed since preview. Preview the plan again.")
+            manual = "{}:{}".format(date_restart[1], match["index"])
+            print("Date restart:", manual, match["date"], match["sender"])
         if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*",manual):
-            raise ValueError("--manual-restart expects PASS:INDEX")
+            raise ValueError("--manual-restart expects PASS:INDEX or PASS:@TIMESTAMP")
         p0,i0=map(int,manual.split(":"))
         if p0>passes or i0>len(messages):
             raise ValueError("Manual restart position exceeds the recalculated plan")
@@ -1697,8 +1738,9 @@ def main(argv=None):
     parser.add_argument("--status",action="store_true",
                         help="Read-only checkpoint status; makes no Nomi API calls")
     parser.add_argument("--resume",action="store_true")
-    parser.add_argument("--manual-restart",metavar="PASS:INDEX",
-                        help="Explicit restart at message in newly planned content; requires --resume; appends a hard journal boundary")
+    parser.add_argument("--restart-preview", help=argparse.SUPPRESS)
+    parser.add_argument("--manual-restart",metavar="PASS:INDEX|PASS:@TIMESTAMP",
+                        help="Restart by number or first export message at/after ISO time (local unless offset or Z). Requires --resume and appends a hard journal boundary")
     parser.add_argument("--easy",action="store_true",
                         help="Friendly recovery prompts for genuinely ambiguous checkpoint states")
     parser.add_argument("--new-room-on-resume",action="store_true",help="Move a stuck-reply run to a fresh room; requires --abandon-reply")

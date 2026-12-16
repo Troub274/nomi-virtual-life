@@ -35,6 +35,29 @@ class StatusPollingTests(unittest.TestCase):
         self.api._checkpoint_module = u
         self.cp = self.gui.DATA / "upload.jsonl"
 
+    def test_date_preview_saved_and_revised_private_plans(self):
+        def export(name, body):
+            path = self.root / name
+            rows = [{"date": "2025-05-04", "sender": "A", "message": "early"},
+                    {"date": "2025-05-05", "sender": "B", "message": body}]
+            path.write_text(json.dumps({"nomi": {"name": "Simulator", "chat": rows}}))
+            return str(path)
+
+        files = [export("saved.json", "original")]
+        plan = u.private_upload_plan(u.plan_text(files, "Simulator", "", "US", 2025,
+                                                u.PRIVATE_UPLOAD_LIMIT, chunk_mode="chars"))
+        u.record(self.cp, dict(event="start", files=files, nomi_name="Simulator",
+                 nomi_uuid="nomi", room_uuid="room", passes=1, messages_per_pass=len(plan),
+                 manifest=u.digest(plan), order="US", year=2025, chunk_mode="chars",
+                 chunk_limit=u.PRIVATE_UPLOAD_LIMIT, upload_destination="private"))
+        self.api.project["queue"] = [{"path": export("new.json", "revised")}]
+        before = self.cp.read_bytes()
+        for revised, body in [(False, "original"), (True, "revised")]:
+            match = self.api.preview_date_restart("legacy", revised, "2025-05-05T00:00")
+            self.assertEqual((match["index"], match["sender"]), (2, "B"))
+            self.assertIn(body, match["text"])
+        self.assertEqual(before, self.cp.read_bytes())
+
     def write_checkpoint(self, count):
         events = [{"event": "start", "nomi_name": "Simulator", "nomi_uuid": "nomi",
                    "room_uuid": "room", "passes": 1, "messages_per_pass": count}]
