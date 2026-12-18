@@ -10,7 +10,7 @@ The bridge starts ordinary Edge and connects through its local debugging interfa
 
 Stop prevents additional sends. Play resumes. Reset starts again from the selected first speaker's latest reply and may repeat it. Keep the app's Edge windows open and the computer awake. Closing the controls or an account window shuts down the app. If delivery is uncertain, check both chats before Reset. Never run two copies at the same time.
 
-Replies sent to Nomi are capped at 750 characters. Long ChatGPT replies sent to Nomi trigger a reminder on the next return to ChatGPT. Text only; website changes can break response detection or sending.
+Replies sent to Nomi are capped at 990 characters. Long ChatGPT replies sent to Nomi trigger a reminder on the next return to ChatGPT. Text only; website changes can break response detection or sending.
 
 Logins and browser data are stored on your own computer in `%LOCALAPPDATA%\ChatBridge\profiles\A` and `B`, outside the distributed app folder. Do not share those profile folders. The app opens its own Edge windows; it does not attach to your existing browser windows. Both accounts use the same computer/network connection.
 

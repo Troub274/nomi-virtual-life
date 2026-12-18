@@ -22,10 +22,10 @@ test('a new GPT batch after listening is handled once without requiring room act
  assert.equal(f.b.command.action,'invite');f.ack();f.advance();assert.equal(f.b.command.packet,true);f.ack();f.reply('[listening]');f.advance();assert.equal(f.b.command,null);assert.equal(f.b.turns,2);
 });
 test('ordered batch posts each message then releases chosen member; Stop preserves remaining queue',()=>{
- const f=setup();f.begin();f.reply('[say] first\n[say] '+ 'x'.repeat(850)+'\n[say] third\n[invite] Gwen');f.advance();
+ const f=setup();f.begin();f.reply('[say] first\n[say] '+ 'x'.repeat(1040)+'\n[say] third\n[invite] Gwen');f.advance();
  assert.equal(f.b.command.action,'pause');f.ack();f.advance();
  assert.equal(f.b.command.text,'first');f.ack();f.b.stop();f.advance();assert.equal(f.b.command,null);
- f.b.start({mode:'group',tabs:['a','b']});assert.equal(f.b.command.text.length,800);f.ack();f.advance();
+ f.b.start({mode:'group',tabs:['a','b']});assert.equal(f.b.command.text.length,990);f.ack();f.advance();
  assert.equal(f.b.command.text,'x'.repeat(50));f.ack();f.advance();
  assert.equal(f.b.command.text,'third');f.ack();f.advance();assert.equal(f.b.command.action,'invite');assert.equal(f.b.command.member,'Gwen');f.ack();f.advance();
  assert.ok(!f.b.command.internal);assert.equal(f.b.turns,4);
@@ -61,18 +61,18 @@ test('listening permits multiple room updates without sending to Nomis or pollin
   for(let i=0;i<200;i++) f.advance(); assert.equal(f.b.running,true); assert.equal(f.b.command,null);
 });
 test('long group response is delivered completely without truncation notices',()=>{
-  const f=setup(); f.begin(); f.reply('[say] '+ 'x'.repeat(850));
+  const f=setup(); f.begin(); f.reply('[say] '+ 'x'.repeat(1040));
   f.advance();assert.equal(f.b.command.action,'pause');f.ack();f.advance();
-  const first=f.ack();assert.equal(first.text.length,800);assert.equal(first.truncated,false);f.advance();
-  const second=f.ack();assert.equal(first.text+second.text,'x'.repeat(850));f.advance();assert.ok(!f.b.command.internal);
+  const first=f.ack();assert.equal(first.text.length,990);assert.equal(first.truncated,false);f.advance();
+  const second=f.ack();assert.equal(first.text+second.text,'x'.repeat(1040));f.advance();assert.ok(!f.b.command.internal);
 });
 test('chunking preserves all characters and emoji across word boundaries',()=>{
  const {chunkGroupText}=require('../extension/group.js');
- for(const text of ['a'.repeat(799)+'😀 end',('word paragraph\n').repeat(500),'x'.repeat(10000)]) {
-  const parts=chunkGroupText(text);assert.equal(parts.join(''),text);assert.ok(parts.every(p=>p.length<=800));assert.ok(parts.every(p=>!/[\uD800-\uDBFF]$/.test(p)));
+ for(const text of ['a'.repeat(989)+'😀 end',('word paragraph\n').repeat(500),'x'.repeat(10000)]) {
+  const parts=chunkGroupText(text);assert.equal(parts.join(''),text);assert.ok(parts.every(p=>p.length<=990));assert.ok(parts.every(p=>!/[\uD800-\uDBFF]$/.test(p)));
  }
 });
-test('hard limit keeps emoji intact',()=>{assert.equal(limitGroupText('x'.repeat(799)+'😀').length,799); assert.equal(limitGroupText('x'.repeat(800)).length,800);});
+test('hard limit keeps emoji intact',()=>{assert.equal(limitGroupText('x'.repeat(989)+'😀').length,989); assert.equal(limitGroupText('x'.repeat(990)).length,990);});
 test('complete response controls required even after long quiet periods',()=>{
   const f=setup(); f.begin(); f.reply('[say] tiny',false); f.advance(60); assert.equal(f.b.command,null);
   f.reply('[say] Finished response',true); assert.equal(f.b.command.text,'Finished response');

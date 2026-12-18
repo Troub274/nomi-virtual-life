@@ -11,7 +11,7 @@
   };
   const bridgeAPI = {
     runtime: {
-      getManifest: () => ({version:'0.2.0'}),
+      getManifest: () => ({version:'1.0.45'}),
       sendMessage: message => globalThis.desktopBridge(message),
       onMessage: {addListener: listener => listeners.push(listener)}
     },

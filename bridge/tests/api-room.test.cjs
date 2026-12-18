@@ -15,7 +15,7 @@ const NOMI='22222222-2222-2222-2222-222222222222';
 const GPT_ID='123';
 const virtual=utils.apiRoomId(ROOM);
 
-function harness(reply='This is a World Engine turn. '+('🌲 '.repeat(750))) {
+function harness(reply='This is a World Engine turn. '+('🌲 '.repeat(990))) {
   let seconds=100;
   const b=new GroupBridge(()=>seconds);
   const local=new Map();
@@ -45,12 +45,12 @@ function harness(reply='This is a World Engine turn. '+('🌲 '.repeat(750))) {
   const settle=async()=>{for(let i=0;i<30;i++)await new Promise(resolve=>setImmediate(resolve));};
   return {b,driver,storage,cp,source,reply,settle,stop:()=>b.stop()};
 }
-test('API room chunking is lossless in 800 UTF-8 byte POSTs with no total character cap',()=>{
+test('API room chunking is lossless in 990-character POSTs with no total character cap',()=>{
   for(const str of ['x'.repeat(100000),'😀'.repeat(2000),
-    'é漢🌲'.repeat(1500),'paragraph one.\n\n'.repeat(4000),'x'.repeat(799)+'😀']) {
+    'é漢🌲'.repeat(1500),'paragraph one.\n\n'.repeat(4000),'x'.repeat(989)+'😀']) {
     const parts=utils.apiChunks(str);
     assert.equal(parts.join(''),str);
-    assert.ok(parts.every(s=>Buffer.byteLength(s,'utf8')<=800));
+    assert.ok(parts.every(s=>s.length<=990));
     assert.ok(parts.every(s=>!/[\uD800-\uDBFF]$/.test(s)));
   }
 });
@@ -77,7 +77,7 @@ test('one complete GPT turn delivers every chunk, then asks one Nomi reply',asyn
   assert.equal(state.reply,null);
 });
 test('ambiguous second POST never auto retries; confirmed first chunk is preserved',async()=>{
-  const h=harness('z'.repeat(1850)),sent=[];
+  const h=harness('z'.repeat(2050)),sent=[];
   h.driver.request=async(path,method='GET',body)=>{
     if(path.endsWith('/chat')){
       sent.push(body.messageText);
@@ -96,7 +96,7 @@ test('ambiguous second POST never auto retries; confirmed first chunk is preserv
   assert.equal(sent.length,2);
 });
 test('operator-authorized send recovery never repeats earlier confirmed chunks',async()=>{
-  const h=harness('z'.repeat(1850)),sent=[];
+  const h=harness('z'.repeat(2050)),sent=[];
   let fail=true,replies=0;
   h.driver.request=async(path,method='GET',body)=>{
     if(path.endsWith('/chat')){

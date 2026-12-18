@@ -5,14 +5,14 @@ if(!globalThis.crypto)globalThis.crypto=require('node:crypto').webcrypto;
 const {Bridge}=require('../extension/engine.js');
 let now=1000;
 const tab=(site,reply,key)=>({site,reply,replyKey:key,url:'https://'+site+'.example/chat',document:site,seen:now,changed:now-5,ready:true,busy:false,draft:false,complete:true});
-function setup(){const b=new Bridge(()=>now);b.running=true;b.mode='direct';b.phase='reply';b.source='g';b.pair=['g','n'];b.baseline='g0';b.startedWait=now;b.stableSeconds=1;b.cliSeen={g:'g0',n:'n0'};b.tabs={g:tab('chatgpt','[bridge send] '+ 'Q'.repeat(1600),'g1'),n:tab('nomi','Hi','n0')};return b;}
+function setup(){const b=new Bridge(()=>now);b.running=true;b.mode='direct';b.phase='reply';b.source='g';b.pair=['g','n'];b.baseline='g0';b.startedWait=now;b.stableSeconds=1;b.cliSeen={g:'g0',n:'n0'};b.tabs={g:tab('chatgpt','[bridge send] '+ 'Q'.repeat(2100),'g1'),n:tab('nomi','Hi','n0')};return b;}
 function confirm(b){const cmd=b.command;assert.ok(cmd);assert.equal(b.claim(cmd.target,cmd.id).allowed,true);b.acknowledge(cmd.target,{id:cmd.id});}
 test('long Nomi message releases one part at a time only when Nomi requests the next',()=>{
  const b=setup();
  b.tick();
  assert.equal(b.outboundQueue.length,2,'first part is active, two remain queued');
  assert.match(b.command.text,/part 1 of 3/);
- assert.ok(b.command.text.length<=750);
+ assert.ok(b.command.text.length<=990);
  confirm(b);
  assert.equal(b.outboundQueue.length,2);
  assert.equal(b.command,null);

@@ -1,6 +1,6 @@
 # AI Bridge 1.0.0 — Development specification
 
-Status: approved design baseline; implementation pending.
+Status: design baseline with the current CLI implemented in AI Bridge 1.0.45.
 
 ## Identity and adapters
 - Product: **AI Bridge**
@@ -44,7 +44,7 @@ Status: approved design baseline; implementation pending.
 - Clicking the Edge action opens/focuses the main dashboard directly, without the intermediate popup.
 - Improve legibility and make running, waiting, recovering, paused and shutdown distinct.
 - Preserve existing functionality and settings, including Nomi API room.
-- Keep existing working release unchanged; development on branch `bridge-1.0-development`.
+- The current CLI is included in the maintained main-branch extension. Development continues on `bridge-1.0-development`.
 
 ## Acceptance cases
 1. User starts bridge, AI issues `[bridge help]`, receives compact command help.

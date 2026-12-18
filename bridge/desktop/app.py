@@ -172,7 +172,7 @@ class DesktopBridge:
             return
         text = (ASSETS / name).read_text(encoding='utf-8')
         if name == 'dashboard.html':
-            text = text.replace('<script src="dashboard.js">', '<script>' + (ASSETS / 'engine.js').read_text(encoding='utf-8') + '\nwindow.bridge = new Bridge();</script><script src="dashboard.js">')
+            text = text.replace('<script src="dashboard.js">', '<script>' + (ASSETS / 'bridge-cli.js').read_text(encoding='utf-8') + '\n' + (ASSETS / 'engine.js').read_text(encoding='utf-8') + '\nwindow.bridge = new Bridge();</script><script src="dashboard.js">')
             text = text.replace('BROWSER BRIDGE', 'DESKTOP BRIDGE').replace('Open any two ChatGPT or Nomi conversations in separate Edge tabs and sign in normally. Refresh both tabs once after installing the extension, then select them above.', 'Use the two Edge account windows opened by this app. Open ChatGPT or Nomi in each window and sign in. These windows keep separate logins. Then select the two chats above.')
             text = text.replace('open the extension on that chat and use its setup preview', 'check that you are on a conversation page and send an opening message')
         elif name == 'dashboard.js':

@@ -1,7 +1,7 @@
 /* Pure turn engine. State is persisted in extension session storage by the worker. */
-const NOMI_MESSAGE_LIMIT = 750;
+const NOMI_MESSAGE_LIMIT = 990;
 function isBridgeCommandText(value) {return /^\s*\[(?:bridge\s+|next message\]|clear queue\])/i.test(value||'');}
-const LENGTH_REMINDER = '\n\n[Bridge reminder: Your previous reply exceeded 750 characters and was truncated before Nomi received it. Keep your entire next reply and subsequent replies within 750 characters, including spaces and punctuation.]';
+const LENGTH_REMINDER = '\n\n[Bridge reminder: Your previous reply exceeded 990 characters and was truncated before Nomi received it. Keep your entire next reply and subsequent replies within 990 characters, including spaces and punctuation.]';
 function limitNomiMessage(text) {
   if (text.length <= NOMI_MESSAGE_LIMIT) return text;
   let end = NOMI_MESSAGE_LIMIT;
@@ -9,17 +9,6 @@ function limitNomiMessage(text) {
   return text.slice(0, end);
 }
 
-function nomiByteWindow(text) {
-  const encoder=new TextEncoder();
-  if(encoder.encode(text).length<=750)return text;
-  let result='',bytes=0;
-  for(const ch of text) {
-    const size=encoder.encode(ch).length;
-    if(bytes+size>750)break;
-    result+=ch;bytes+=size;
-  }
-  return result;
-}
 class Bridge {
   constructor(clock = () => Date.now() / 1000, saved = {}) {
     Object.assign(this, {tabs: {}, running: false, pair: null, source: null, phase: 'idle', command: null,
@@ -117,7 +106,7 @@ class Bridge {
           '[bridge pause] Pause sends.\n'+
           '[bridge resume] Resume sends.\n'+
           'Normal replies stay private. Only one exchange runs at a time.\n'+
-          'Messages entering Nomi are limited to 750 UTF-8 bytes; truncation is reported to you in Nomi’s next reply.',
+          'Messages entering Nomi are limited to 990 characters; truncation is reported to you in Nomi’s next reply.',
         url:controller.url,document:controller.document,
         sourceReply:controller.reply,sourceKey:controller.replyKey,
         sourceUrl:controller.url,sourceDocument:controller.document,
@@ -189,7 +178,7 @@ class Bridge {
     if (this.acceptedOutbound[fingerprint] ||
         this.outboundQueue.some(x=>x.fingerprint===fingerprint) ||
         this.command?.queueItem?.fingerprint===fingerprint) return 0;
-    const max=dst.site==='nomi'?580:11000;
+    const max=dst.site==='nomi'?NOMI_MESSAGE_LIMIT-170:11000;
     const parts=[];
     let remaining=body;
     while(remaining.length) {
@@ -231,7 +220,7 @@ class Bridge {
       : '[Bridge message; '+(pending-1)+' queued after this]\n';
     const footer=pending>1?'\n[Reply [next message] for next; [clear queue] to discard remaining.]':'';
     const text=label+item.body+footer;
-    if(dest.site==='nomi' && text.length>750) {
+    if(dest.site==='nomi' && text.length>NOMI_MESSAGE_LIMIT) {
       this.note('Queue formatting exceeds Nomi limit; refusing truncation.');return false;
     }
     items.splice(index,1);
@@ -467,10 +456,10 @@ class Bridge {
       this.reason='Waiting for '+dest.site+' to be idle with an empty editor. Nothing has been typed.';
       return;
     }
-    const originalByteLength=new TextEncoder().encode(message).length;
-    if(dest.site==='nomi')message=nomiByteWindow(message);
+    const originalLength=message.length;
+    if(dest.site==='nomi')message=limitNomiMessage(message);
     const truncatedToNomi=dest.site==='nomi' &&
-      originalByteLength>new TextEncoder().encode(message).length;
+      originalLength>message.length;
     if(this.simplePeerAwait && this.simpleTruncationWarning) {
       message+='\n\n'+this.simpleTruncationWarning;
       this.simpleTruncationWarning=null;
@@ -481,7 +470,7 @@ class Bridge {
       sourceReply:tab.reply,sourceKey:tab.replyKey,sourceUrl:tab.url,
       sourceDocument:tab.document,baseline:dest.replyKey,created:this.clock(),
       claimed:false,simpleSend:true,simpleShutdown:shutdown,
-      truncatedToNomi,originalByteLength};
+      truncatedToNomi,originalLength};
     this.phase='send';this.reason='Sending one message; waiting for confirmation.';
     this.note('Prepared send transaction '+this.command.id+
       ', '+id+' to '+this.command.target+', '+new TextEncoder().encode(message).length+' bytes.');
@@ -807,7 +796,7 @@ class Bridge {
     const includesReminder = dest.site === 'chatgpt' && this.remindChatGPT;
     const text = dest.site === 'nomi' ? limitNomiMessage(source.reply) : source.reply + (includesReminder ? LENGTH_REMINDER : '');
     const truncated = dest.site === 'nomi' && text.length < source.reply.length;
-    if (truncated) this.log(speaker + ' reply shortened to 750 characters for Nomi.');
+    if (truncated) this.log(speaker + ' reply shortened to 990 characters for Nomi.');
     this.command = {id: crypto.randomUUID(), target, text, truncated, includesReminder, url: dest.url, document: dest.document,
       claimed: false, created: now, baseline: dest.replyKey, prefilledDraft,
       source: this.source, sourceReply: source.reply, sourceKey: source.replyKey, sourceDocument: source.document, sourceUrl: source.url, previousPhase: this.phase};
@@ -868,7 +857,7 @@ class Bridge {
         this.stop('Send uncertain: '+data.error+'. Inspect recipient before restarting.');
       } else {
         if(cmd.source===this.pair[0]) {
-          if(cmd.truncatedToNomi) this.simpleTruncationWarning='[Bridge warning: Your previous message was '+cmd.originalByteLength+' UTF-8 bytes. Only the first 750 bytes were delivered to Nomi; the remainder was truncated. Keep future messages to Nomi within 750 UTF-8 bytes.]';
+          if(cmd.truncatedToNomi) this.simpleTruncationWarning='[Bridge warning: Your previous message was '+(cmd.originalLength??cmd.originalByteLength)+' characters. Only the first 990 characters were delivered to Nomi; the remainder was truncated. Keep future messages to Nomi within 990 characters.]';
           this.simpleControllerSeen=cmd.sourceKey;
           this.simplePeerSeen=cmd.baseline;
           this.simplePeerAwait=!cmd.simpleShutdown;
