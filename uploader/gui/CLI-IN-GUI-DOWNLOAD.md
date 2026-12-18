@@ -76,7 +76,7 @@ The old `NOMI_API_KEY` environment setting remains optional for automation.
 ## API key and recovery
 
 For inconsistent or undated TXT conversation formats, see the
-[Knowledge workaround](https://github.com/Troub274/nomi-virtual-life/blob/main/uploader/README.md#workaround-inconsistent-or-undated-chat-transcripts).
+[Knowledge workaround](https://github.com/Troub274/nomi-virtual-life/blob/main/uploader/TECHNICAL_REFERENCE.md#workaround-inconsistent-or-undated-chat-transcripts).
 Set Type to Knowledge, Process Every to 5, and use a conversation-specific
 Reply Prompt. Knowledge counts blank-line-separated paragraphs, while TXT Chat
 counts dated episodes. The same rules apply to the desktop app and CLI; Header

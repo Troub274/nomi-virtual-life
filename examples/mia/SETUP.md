@@ -11,5 +11,5 @@
 - Relationship: Romantic.
 - Created: December 7, 2026.
 - Key traits: Dramatic, Romantic, Flirty, Affectionate, Confident, Emotional, Imaginative.
-- Start with a fresh adult Nomi and leave detailed autobiographical fields blank for a clean test. Avoid unrelated conversations during upload. Solstice is the existing project's preferred model for this test.
+- Start with a fresh adult Nomi and leave detailed autobiographical fields blank for a clean test. Avoid unrelated conversations during upload.
 - Follow the [README](README.md) for preview and upload; afterwards, test recall with natural, non-leading questions.
