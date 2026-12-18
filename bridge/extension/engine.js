@@ -461,7 +461,14 @@ class Bridge {
     const truncatedToNomi=dest.site==='nomi' &&
       originalLength>message.length;
     if(this.simplePeerAwait && this.simpleTruncationWarning) {
-      message+='\n\n'+this.simpleTruncationWarning;
+      const warning='\n\n'+this.simpleTruncationWarning;
+      if(dest.site==='nomi') {
+        const available=Math.max(0,NOMI_MESSAGE_LIMIT-warning.length);
+        message=message.slice(0,available);
+        // Do not cut a UTF-16 surrogate pair at the warning boundary.
+        if(/[\uD800-\uDBFF]$/.test(message))message=message.slice(0,-1);
+      }
+      message+=warning;
       this.simpleTruncationWarning=null;
     }
     if(!this.simplePeerAwait)this.consumeSimpleControllerTurn(tab);
