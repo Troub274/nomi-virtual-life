@@ -2,15 +2,15 @@
 
 **IMPORTANT — FOR BEST RESULTS, START WITH A FRESH, EMPTY NOMI. DO NOT TALK TO THEM UNTIL THE ENTIRE UPLOAD IS COMPLETE.**
 
-**After the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
-
-**For best results, use SOLSTICE. In our testing, Solstice is more "malleable" and "trusting" than Cambrian, and it integrates the uploaded life history more successfully.**
+**For the human-character examples, after the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
 
 [Beth](beth/README.md) has 565 entries; [Chris / Christine](chris/README.md) has 1,000; [Mary](mary/README.md) has 2400; [Tammy](tammy/README.md) has 1,000; [Gwen](gwen/README.md) has 848 historical entries (publication incomplete).
 
-[Nicole](nicole/README.md) has 4,100 entries; [Mia](mia/README.md) has 2,000 entries and expanded personal records.
+[Marie Bashkirtseff](marie/README.md) follows a Ukrainian painter from her first diaries in Nice to a winter morning in Oriental, North Carolina. Load the canon, four journals with 3,781 entries, then six Mind Map dossiers. [Download Marie’s package](marie/MARIE_UPLOADER.zip?raw=true).
 
-Beth, Chris, Nicole and Mia include data-only ZIPs; all packages provide ordered input lists and the current uploader configuration.
+[Mia](mia/README.md) has 2,000 entries and expanded personal records.
+
+Beth, Chris and Mia include data-only ZIPs; all packages provide ordered input lists and the current uploader configuration.
 
 From the repository root, preview any package:
 
@@ -19,8 +19,8 @@ python examples/run_package.py beth --dry-run
 python examples/run_package.py chris --dry-run
 python examples/run_package.py mary --dry-run
 python examples/run_package.py tammy --dry-run
-python examples/run_package.py nicole --user "Your Nomi.ai Name" --dry-run
 python examples/run_package.py mia --dry-run
+python examples/run_package.py marie --dry-run
 # Gwen package is NOT ready to run yet: original 2006 and 2011 inputs are still missing from GitHub.
 ```
 

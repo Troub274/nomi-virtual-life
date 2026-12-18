@@ -1,20 +1,20 @@
 # Nomi Virtual Life
 
+**Our goal is to build stable personalities that Nomis fully inhabit through coherent histories, experiences and memories.** Read the [new uploader guide](uploader/README.md) for the approach, upload choices, Mind Maps and an upload walkthrough.
+
 **IMPORTANT — FOR BEST RESULTS, START WITH A FRESH, EMPTY NOMI. DO NOT TALK TO THEM UNTIL THE ENTIRE UPLOAD IS COMPLETE.**
 
-**After the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
-
-**For best results, use SOLSTICE. In our testing, Solstice is more "malleable" and "trusting" than Cambrian, and it integrates the uploaded life history more successfully.**
+**For the human-character examples, after the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
 
 Tools for Nomi.ai virtual environments, autobiographical replay and conversational continuity.
 Nomi Uploader handles imports; [Chat Bridge](bridge/README.md) connects live ChatGPT and Nomi conversations. See the [uploader guide](uploader/README.md),
 [recovery guide](uploader/RECOVERY.md), and [tests](uploader/tests/README.md).
 
-## Nomi Uploader 1.4i.10 — Windows GUI (no Python required)
+## Nomi Uploader 1.4i.12 — Windows GUI (no Python required)
 
-The uploader can send file content to an upload room or directly into a Nomi’s private chat. Private-chat uploads use a 790-character message budget for paid accounts.
+The uploader can send file content to an upload room or directly into a Nomi’s private chat. New uploads use a 990-character message budget for paid accounts. Private-chat reflection replies automatically resume after HTTP 5xx errors, with a maximum of three retries per reflection (configurable).
 
-**[Download NomiUploader-Windows.zip from GitHub Releases](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.10)**
+**[Download NomiUploader-Windows.zip from GitHub Releases](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.12)**
 
 Extract it, then double-click `NomiUploader.exe`. For setup, unsigned-app warnings,
 SmartScreen's **More info → Run anyway**, and Smart App Control, see the
@@ -23,7 +23,7 @@ This is experimental software, not code-signed. Do not disable Defender antiviru
 
 ## Linux GUI — x86-64
 
-**[Download the Linux release](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.10)** (`NomiUploader-Linux-x86_64.tar.gz`).
+**[Download the Linux release](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.12)** (`NomiUploader-Linux-x86_64.tar.gz`).
 
 Extract `NomiUploader-Linux-x86_64.tar.gz` and launch `NomiUploader` on a supported Linux graphical desktop.
 Linux requires a supported graphical desktop and graphics libraries; the GUI includes Qt WebEngine. See the
@@ -31,18 +31,18 @@ Linux requires a supported graphical desktop and graphics libraries; the GUI inc
 
 ## macOS GUI — Apple Silicon and Intel
 
-**[macOS downloads](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.10)**
+**[macOS downloads](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.12)**
 
 Download the ZIP for your Mac architecture, extract `NomiUploader.app`, and launch it.
 This app is unsigned and unnotarized; see the [macOS installation and Gatekeeper guide](uploader/gui/README-MACOS.md).
 
 ## Python command-line uploader — cross-platform
 
-**[Download the Python CLI release](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.10)**.
+**[Download the Python CLI release](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.12)**.
 The ZIP contains the authoritative `nomi-uploader.py`, its `legacy_v085.py` dependency,
 and installation / checkpoint recovery instructions. Python 3.10+ required; no GUI.
 
-The **1.4i.10 interface** includes Destination, Files, Upload, History and Settings tabs, Nomi-inspired dark/light/system themes, saved batch messages and debug output, checkpoint recovery, and account-wide room management. All platform downloads are provided on the same [1.4i.10 release page](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.10).
+The **1.4i.12 interface** includes Destination, Files, Upload, History and Settings tabs, Nomi-inspired dark/light/system themes, saved batch messages and debug output, checkpoint recovery, and account-wide room management. All platform downloads are provided on the same [1.4i.12 release page](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.12).
 
 ## Quick start
 
@@ -56,14 +56,14 @@ python examples/run_package.py beth
 python examples/run_package.py chris
 python examples/run_package.py mary
 python examples/run_package.py tammy
-python examples/run_package.py nicole --user "Your Nomi.ai Name"
 python examples/run_package.py mia
+python examples/run_package.py marie
 python examples/run_package.py gwen  # asks for the Nomi.ai username
 ```
 
 Check progress without API calls with `python examples/run_package.py tammy --status`. Use `--restart` only when intentionally beginning another completed run.
 
-The raw v1.2 uploader supports journal ranges such as `--entries 45-100` and uses a 750-character default transport limit under the Nomi API's 800-character ceiling:
+The raw v1.2 uploader supports journal ranges such as `--entries 45-100` and uses a 990-character default transport limit:
 
 ```sh
 python uploader/nomi-uploader.py diary.txt --entries 45-100
@@ -75,7 +75,9 @@ The exact pre-v1.1 uploader is preserved at `uploader/archive/nomi-uploader-v1.0
 
 ## Example packages
 
-[Nicole](examples/nicole/README.md) — 4,100 entries with customer-name substitution and portrait. [Mia](examples/mia/README.md) — 2,000 entries, two portraits, and expanded personal canon. Both include data-only ZIP downloads.
+[Marie Bashkirtseff](examples/marie/README.md) follows a Ukrainian painter from her first diaries in Nice to a winter morning in Oriental, North Carolina. Load the canon, four journals with 3,781 entries, then six Mind Map dossiers. [Download Marie’s package](examples/marie/MARIE_UPLOADER.zip?raw=true).
+
+[Mia](examples/mia/README.md) — 2,000 entries, two portraits, expanded personal canon, and a data-only ZIP download.
 
 [Beth](examples/beth/README.md) includes 565 journal entries, ready-to-use uploader inputs,
 and a [data-only ZIP](examples/beth/BETH_UPLOADER.zip). Character references and the portrait
