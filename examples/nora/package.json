@@ -1,0 +1,18 @@
+{
+  "nomi": "NORA",
+  "date_format": "US",
+  "inputs": [
+    "knowledge/NORA_CANON.txt",
+    "knowledge/NORA_Asterwake_Online_Service_Manual.txt",
+    "journal/NORA_Y01_Part_1_0001-0543.txt",
+    "journal/NORA_Y01_Part_2_0544-1095.txt",
+    "journal/NORA_Y02_Part_1_1096-1638.txt",
+    "journal/NORA_Y02_Part_2_1639-2190.txt",
+    "journal/NORA_Y03_Part_1_2191-2736.txt",
+    "journal/NORA_Y03_Part_2_2737-3288.txt",
+    "journal/NORA_Y04_Part_1_3289-3831.txt",
+    "journal/NORA_Y04_Part_2_3832-4383.txt",
+    "journal/NORA_Y05_Part_1_4384-4926.txt",
+    "journal/NORA_Y05_Part_2_4927-5595.txt"
+  ]
+}

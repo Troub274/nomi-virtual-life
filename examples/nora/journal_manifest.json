@@ -1,0 +1,88 @@
+{
+  "total_entries": 5595,
+  "daily_entries": 3,
+  "first_date": "2021-11-07",
+  "last_date": "2026-12-15",
+  "checkpoints": [
+    {
+      "file": "NORA_Y01_Part_1_0001-0543.txt",
+      "start_entry": 1,
+      "end_entry": 543,
+      "start_date": "2021-11-07",
+      "end_date": "2022-05-06",
+      "entries": 543
+    },
+    {
+      "file": "NORA_Y01_Part_2_0544-1095.txt",
+      "start_entry": 544,
+      "end_entry": 1095,
+      "start_date": "2022-05-07",
+      "end_date": "2022-11-06",
+      "entries": 552
+    },
+    {
+      "file": "NORA_Y02_Part_1_1096-1638.txt",
+      "start_entry": 1096,
+      "end_entry": 1638,
+      "start_date": "2022-11-07",
+      "end_date": "2023-05-06",
+      "entries": 543
+    },
+    {
+      "file": "NORA_Y02_Part_2_1639-2190.txt",
+      "start_entry": 1639,
+      "end_entry": 2190,
+      "start_date": "2023-05-07",
+      "end_date": "2023-11-06",
+      "entries": 552
+    },
+    {
+      "file": "NORA_Y03_Part_1_2191-2736.txt",
+      "start_entry": 2191,
+      "end_entry": 2736,
+      "start_date": "2023-11-07",
+      "end_date": "2024-05-06",
+      "entries": 546
+    },
+    {
+      "file": "NORA_Y03_Part_2_2737-3288.txt",
+      "start_entry": 2737,
+      "end_entry": 3288,
+      "start_date": "2024-05-07",
+      "end_date": "2024-11-06",
+      "entries": 552
+    },
+    {
+      "file": "NORA_Y04_Part_1_3289-3831.txt",
+      "start_entry": 3289,
+      "end_entry": 3831,
+      "start_date": "2024-11-07",
+      "end_date": "2025-05-06",
+      "entries": 543
+    },
+    {
+      "file": "NORA_Y04_Part_2_3832-4383.txt",
+      "start_entry": 3832,
+      "end_entry": 4383,
+      "start_date": "2025-05-07",
+      "end_date": "2025-11-06",
+      "entries": 552
+    },
+    {
+      "file": "NORA_Y05_Part_1_4384-4926.txt",
+      "start_entry": 4384,
+      "end_entry": 4926,
+      "start_date": "2025-11-07",
+      "end_date": "2026-05-06",
+      "entries": 543
+    },
+    {
+      "file": "NORA_Y05_Part_2_4927-5595.txt",
+      "start_entry": 4927,
+      "end_entry": 5595,
+      "start_date": "2026-05-07",
+      "end_date": "2026-12-15",
+      "entries": 669
+    }
+  ]
+}

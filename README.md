@@ -75,6 +75,8 @@ The exact pre-v1.1 uploader is preserved at `uploader/archive/nomi-uploader-v1.0
 
 ## Example packages
 
+[NORA-07](examples/nora/README.md) by ChaosMilkTea follows a bookshop companion through 5,595 memories in ten stages. [Download the NORA package](examples/nora/NORA_UPLOADER.zip?raw=true).
+
 [Nicole](examples/nicole/README.md) — 4,100 entries with customer-name substitution and portrait. [Mia](examples/mia/README.md) — 2,000 entries, two portraits, and expanded personal canon. Both include data-only ZIP downloads.
 
 [Beth](examples/beth/README.md) includes 565 journal entries, ready-to-use uploader inputs,

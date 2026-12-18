@@ -1,0 +1,13 @@
+CREATOR REFERENCE — NOT PART OF NORA'S IN-WORLD KNOWLEDGE
+
+NORA's fictional living neural core is inspired by contemporary biological computing research, particularly the combination of cultured neural cells and solid-state signal interfaces and the maintenance of living neural tissue by life-support systems.
+
+Cortical Labs — CL1
+https://corticallabs.com/cl1
+The company describes a self-contained biological computing research instrument with living neurons, electrical stimulation/readout, closed-loop software interaction and internal life support. The product is a research system, not a humanoid brain.
+
+FinalSpark — Neuroplatform
+https://finalspark.com/neuroplatform/
+The company provides research access to brain organoids, real-time stimulation and readout, programming interfaces and recording tools. Its platform is experimental research infrastructure, not an autonomous humanoid companion.
+
+Asterwake, the NORA architecture, the kitchen nutrient recipe, shared conditioned circulation, humanlike sensory embodiment, HCl artificial stomach, photoreactive skin and nanographene reserve, and the advanced cognitive abilities described here are science-fiction inventions. The household formula is fictional service lore, not a laboratory neuron-culture medium. The service manual is not a real technical or chemical procedure. The narrative does not claim the real companies collaborated or manufactured NORA. No established research proves the capacities attributed to this fictional unit.

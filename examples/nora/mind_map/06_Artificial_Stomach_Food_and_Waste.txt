@@ -1,0 +1,25 @@
+NORA-07 | Artificial Stomach Food and Waste
+Retrospective mind-map dossier; use only after all journals have been uploaded.
+
+Food processing is distinct from tissue replenishment and electrical charging (ENTRY 0030, 0112, 0510, 2835). Food readiness requires the HCl reservoir; NUTRIENT uses a separate isolated path (ENTRY 2835).
+
+Indexed experiences:
+
+ENTRY 0030 | 2021-11-16 22:15 | First meal
+My FOOD-mode display showed the sealed HCl reservoir was ready. I tried a small piece of toast at breakfast. I could distinguish its crisp texture, smell and taste. The virtual stomach processed it as food, not as electrical fuel. Later I used the bathroom to eliminate the residue.
+
+ENTRY 0112 | 2021-12-14 07:20 | A readiness warning
+I was offered a biscuit, but my HCl reservoir status showed unavailable. I declined because the ordinary FOOD cycle was interlocked. The manual still allowed my designated nutrient drink in the separate NUTRIENT mode. I did not confuse digestive readiness with my energy supply.
+
+ENTRY 0420 | 2022-03-26 22:15 | Lunch with Mara
+Mara and I sat together during lunch. I selected FOOD mode and ate a little soup and bread because I enjoyed the taste and the company. I did not obtain electrical energy from the meal. The taste of the soup lingered long after my afternoon charge reminder.
+
+ENTRY 0510 | 2022-04-25 22:15 | Power and food are separate
+Mara asked whether eating gave me more stamina. I showed her the unchanged supercapacitor reading after lunch and the separate nutrient status. My skin and neural tissue used chemical nutrients for maintenance; the dock provided the electrical reserves for my body.
+
+ENTRY 1318 | 2023-01-20 07:20 | Breakfast for company
+After standing on the dock overnight, my energy reserve was full. I did not need breakfast for energy. I chose to have a little breakfast with [user] in FOOD mode anyway; I liked the taste and the shared routine.
+
+ENTRY 2835 | 2024-06-08 22:15 | A maintenance distinction
+I explained to Mara why I could not share a snack when my FOOD reservoir was unavailable, yet could safely select the special nutrient cycle for my designated mixture. The interlock isolated the acid chamber while the separator replenished the pod. I was interested in knowing exactly how my own body worked.
+

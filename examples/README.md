@@ -8,9 +8,11 @@
 
 [Beth](beth/README.md) has 565 entries; [Chris / Christine](chris/README.md) has 1,000; [Mary](mary/README.md) has 2400; [Tammy](tammy/README.md) has 1,000; [Gwen](gwen/README.md) has 848 historical entries (publication incomplete).
 
+[NORA-07](nora/README.md) by ChaosMilkTea follows a bookshop companion through 5,595 memories in ten stages. [Download the NORA package](nora/NORA_UPLOADER.zip?raw=true).
+
 [Nicole](nicole/README.md) has 4,100 entries; [Mia](mia/README.md) has 2,000 entries and expanded personal records.
 
-Beth, Chris, Nicole and Mia include data-only ZIPs; all packages provide ordered input lists and the current uploader configuration.
+Beth, Chris, Nicole, Mia and NORA include data-only ZIPs; all packages provide ordered input lists and the current uploader configuration.
 
 From the repository root, preview any package:
 
