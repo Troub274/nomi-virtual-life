@@ -4,11 +4,16 @@ const {Bridge} = require('../extension/engine.js');
 function fixture() {
   let time = 100;
   const bridge = new Bridge(() => time);
+  // These are the original automatic-alternation engine fixtures. Direct
+  // single-controller behavior is covered by bridge-direct-single-controller.test.cjs.
+  // Exercise the bare relay engine without the modern Direct-mode controller
+  // handshake or browser pair notices. This is not a user-facing Heartbeat run.
+  bridge.mode = 'heartbeat';
   const snapshots = Object.fromEntries(['a','b'].map((id,i) => [id, {site:i?'nomi':'chatgpt', reply:'opening '+id, replyKey:'initial '+id, ready:true,busy:false,draft:false,url:'https://example/'+id,document:id}]));
   const beat = (id, changes={}) => {Object.assign(snapshots[id],changes); return bridge.heartbeat(id,snapshots[id]);};
   const advance = (seconds=9) => {time+=seconds; beat('a');beat('b');};
   const play = () => bridge.start({chatgpt:'a',nomi:'b'});
-  const deliver = () => {const c=bridge.command; assert.ok(c);assert.ok(bridge.claim(c.target,c.id).allowed);bridge.acknowledge(c.target,{id:c.id});};
+  const deliver = () => {const c=bridge.command; assert.ok(c,JSON.stringify({phase:bridge.phase,mode:bridge.mode,source:bridge.source,baseline:bridge.baseline,reason:bridge.reason,tab:bridge.tabs[bridge.source]}));assert.ok(bridge.claim(c.target,c.id).allowed);bridge.acknowledge(c.target,{id:c.id});};
   beat('a');beat('b');
   return {bridge,beat,advance,play,deliver};
 }
@@ -20,7 +25,7 @@ test('120 alternating turns without a turn limit',()=>{
 test('waits through streaming and then quiet time',()=>{
  const f=fixture();f.play();f.advance();f.deliver();
  f.beat('b',{reply:'partial',replyKey:'new',busy:true});f.advance(30);assert.equal(f.bridge.command,null);
- f.beat('b',{reply:'complete',busy:false});f.advance(4);assert.equal(f.bridge.command,null);
+ f.beat('b',{reply:'complete',busy:false});f.advance(1);assert.equal(f.bridge.command,null);
  f.advance(5);assert.equal(f.bridge.command.text,'complete');
 });
 test('stop revokes send and resume retains pending reply',()=>{
@@ -29,9 +34,15 @@ test('stop revokes send and resume retains pending reply',()=>{
  const c=f.bridge.command;assert.ok(f.bridge.claim(c.target,c.id).allowed);assert.equal(f.bridge.claim(c.target,c.id).allowed,false);
  f.bridge.stop();assert.equal(f.bridge.claim(c.target,c.id,true).allowed,false);
 });
-test('uncertain send cannot be replayed',()=>{
- const f=fixture();f.play();f.advance();const c=f.bridge.command;f.bridge.claim(c.target,c.id);f.advance(91);
- assert.equal(f.bridge.phase,'uncertain');assert.throws(f.play,/uncertain/);
+test('claimed send is never silently timed out or resent while tab remains connected',()=>{
+ const f=fixture();f.play();f.advance();const c=f.bridge.command;
+ assert.equal(f.bridge.claim(c.target,c.id).allowed,true);
+ f.advance(91);
+ assert.equal(f.bridge.phase,'send');
+ assert.equal(f.bridge.command.id,c.id,'same immutable claimed transaction');
+ assert.equal(f.bridge.claim(c.target,c.id).allowed,false,'cannot claim or resend twice');
+ f.bridge.stop();
+ assert.equal(f.bridge.claim(c.target,c.id,true).allowed,false);
 });
 test('late ack cannot clear navigation uncertainty',()=>{
  const f=fixture();f.play();f.advance();const c=f.bridge.command;f.bridge.claim(c.target,c.id);

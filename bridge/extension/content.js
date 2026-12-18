@@ -101,6 +101,25 @@
     }
     return messages.slice(-50);
   }
+  function assistantTurnKey(last) {
+    if(site!=='chatgpt' || !last)return null;
+    // Use stable conversation identities supplied by the page, never
+    // render counts, transient DOM IDs or message text.
+    const selectors=[
+      ['[data-chatgpt-search-unit-key]','data-chatgpt-search-unit-key','unit'],
+      ['[data-turn-key]','data-turn-key','turn'],
+      ['[data-content-search-turn-key]','data-content-search-turn-key','content-turn'],
+      ['[data-turn-id]','data-turn-id','turn-id'],
+      ['[data-chatgpt-search-message-ids]','data-chatgpt-search-message-ids','messages']
+    ];
+    for(const [selector,attribute,prefix] of selectors) {
+      const value=last.closest(selector)?.getAttribute(attribute)?.trim();
+      if(value)return prefix+':'+value;
+    }
+    const legacy=last.closest('[data-testid^="conversation-turn-"]');
+    const match=/^conversation-turn-(\d+)$/.exec(legacy?.getAttribute('data-testid')||'');
+    return match?'legacy:'+match[1]:null;
+  }
   function snapshot() {
     try {
       const config = selectors();
@@ -117,9 +136,10 @@
         ...(isRoom() ? roomSnapshot() : site === 'nomi' ? {liveMessages} : {}),
         site, title: document.title, url: location.href, document: documentId,
         reply: text, replyKey: `${replies.length}|${messageId}|${text}`,
+        assistantTurnKey: assistantTurnKey(last),
         busy: generating, complete, completion,
         ready: !!config.verified && !!input && (sends.length === 1 || generating || (!read(input) && sends.length === 0)),
-        draft: !!read(input), error: '',
+        draft: !!read(input), draftText: read(input), error: '',
         matches: replies.length,
         diagnostic: !config.verified ? 'Open extension setup and verify the Nomi selectors.' :
           !input ? 'Input selector must match exactly one visible editor.' :
@@ -161,17 +181,30 @@
     // Claim once. A failed or lost acknowledgement never causes a second click.
     const check = snapshot();
     if (command.url !== location.href || command.document !== documentId) throw Error('Chat changed before send');
-    if (!check.ready || check.busy || check.draft) throw Error('Chat not ready or contains a draft');
-    handled.add(command.id);
+    if (!check.ready || check.busy || (check.draft && !command.prefilledDraft)) throw Error('Chat not ready or contains a draft');
+    if (command.prefilledDraft && check.draftText !== command.text.trim()) throw Error('Prefilled draft changed');
+    // Avoid claiming any transaction while the destination is still generating.
+    // The worker can retry unclaimed sends when the UI becomes available.
+    if (check.busy || check.complete===false) return;
     const claim = await api('/api/claim', {id: command.id});
-    if (!claim.allowed) { handled.delete(command.id); return; }
+    if (!claim.allowed) return;
+    handled.add(command.id);
     try {
       if (site === 'nomi' && command.text.length > 800) throw Error('Nomi messages are limited to 800 characters');
+      // The destination can start generating after the worker's heartbeat.
+      // Do not write into a busy or prefilled editor. A non-claimed command
+      // can be retried from the outbound queue once the destination is idle.
+      const beforeEdit=snapshot();
+      if (beforeEdit.busy || beforeEdit.complete===false)
+        throw Error('Destination began generating before insertion; draft not modified');
       const input = one(config.input);
-      if (!input || read(input)) throw Error('Editor changed before send');
+      if (!input || (read(input) && !command.prefilledDraft)) throw Error('Editor changed before send');
+      if (command.prefilledDraft && read(input) !== command.text.trim()) throw Error('Prefilled draft changed');
       if (input.maxLength > 0 && command.text.length > input.maxLength) throw Error('Reply exceeds the destination’s message length limit');
-      input.focus();
-      if (input instanceof HTMLTextAreaElement || input instanceof HTMLInputElement) {
+      if (!command.prefilledDraft) input.focus();
+      if (command.prefilledDraft) {
+        // Use the existing matching draft; do not alter or retype it.
+      } else if (input instanceof HTMLTextAreaElement || input instanceof HTMLInputElement) {
         const prototype = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
         Object.getOwnPropertyDescriptor(prototype, 'value').set.call(input, command.text);
         input.dispatchEvent(new Event('input', {bubbles: true}));
@@ -196,24 +229,54 @@
         inserted = one(config.input);
       }
       if (!inserted || normalize(read(inserted)) !== normalize(command.text)) throw Error(`Editor text differs from the reply (expected ${command.text.length} characters, read ${read(inserted).length}); message not submitted`);
+      // A React editor can contain the bridge's draft before its Send button
+      // becomes available. Keep the same claimed transaction and draft, and
+      // wait rather than failing into an unrecoverable draft/Reset deadlock.
       let button;
-      for (let attempt = 0; attempt < 30; attempt++) {
+      let delay = 500;
+      let mismatchSince = 0;
+      while (true) {
+        if (location.href !== command.url || documentId !== command.document)
+          throw Error('Chat changed while waiting for Send; draft preserved');
+        const currentInput = one(config.input);
+        if (!currentInput || normalize(read(currentInput)) !== normalize(command.text)) {
+          // React can briefly replace the editor or rewrite its value.
+          // Never overwrite an unexpected draft, and never infer submission
+          // from a disappearing draft before we actually click Send.
+          if (!mismatchSince) mismatchSince = Date.now();
+          if (Date.now()-mismatchSince > 20000)
+            throw Error('Draft no longer matches the claimed message; delivery uncertain, no automatic resend');
+          await sleep(500);
+          continue;
+        }
+        mismatchSince = 0;
+        const permit = await api('/api/claim', {id: command.id, checkOnly: true});
+        if (!permit.allowed) return; // Stop/revocation must not submit a draft.
         button = one(config.send);
-        if (enabled(button)) break;
-        await sleep(100);
+        if (enabled(button) && button.isConnected) {
+          // Final authorization and live DOM recheck after asynchronous work.
+          const finalPermit = await api('/api/claim', {id: command.id, checkOnly: true});
+          if (!finalPermit.allowed) return;
+          const liveInput = one(config.input);
+          const liveButton = one(config.send);
+          if (location.href !== command.url) throw Error('Chat changed before submission');
+          if (command.groupCommand && command.action === 'say' &&
+              snapshot().roomKey !== command.roomKey)
+            throw Error('Room changed before submission; no message sent');
+          if (!liveInput || normalize(read(liveInput)) !== normalize(command.text)) {
+            await sleep(500);
+            continue;
+          }
+          if (enabled(liveButton) && liveButton.isConnected) {
+            button = liveButton;
+            break;
+          }
+        }
+        await sleep(delay);
+        delay = Math.min(delay * 2, 8000);
       }
-      if (!enabled(button)) throw Error('Send button did not become enabled');
-      // Stop is checked again after editing and immediately before clicking.
-      // A heartbeat cannot reissue a claimed command. Use a dedicated authorization check.
-      const permit = await api('/api/claim', {id: command.id, checkOnly: true});
-      if (!permit.allowed) throw Error('Stopped before submission; the draft was left in the editor');
-      const currentInput = one(config.input);
-      if (command.groupCommand && command.action === 'say' && roomSnapshot().roomKey !== command.roomKey) throw Error('Room changed while composing; message was not submitted');
-      if (location.href !== command.url || !currentInput || normalize(read(currentInput)) !== normalize(command.text)) throw Error('Chat or draft changed before submission');
-      // React may replace either element while the authorization request is pending.
-      // Resolve the live button after the final await; never click a detached node.
-      button = one(config.send);
-      if (!enabled(button) || !button.isConnected) throw Error('Send button changed or became disabled before submission');
+      // Nonblocking diagnostics; never delay or reissue the actual click.
+      void api('/api/click-attempt', {id: command.id}).catch(() => {});
       button.click();
       for (let attempt = 0; attempt < 100; attempt++) {
         await sleep(100);

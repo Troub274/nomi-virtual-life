@@ -1,5 +1,30 @@
-importScripts('engine.js', 'group.js', 'heartbeat.js', 'api-room.js', 'api-checkpoint.js', 'world-observer.js', 'api-driver.js');
+importScripts('bridge-cli.js', 'engine.js', 'group.js', 'heartbeat.js', 'api-room.js', 'api-checkpoint.js', 'world-observer.js', 'api-driver.js');
 let bridge;
+const dashboardUrl = chrome.runtime.getURL('dashboard.html');
+// One click opens the primary interface. Reuse an existing dashboard tab.
+chrome.action.onClicked.addListener(() => {
+  // Do not depend on a URL-filtered tabs.query: some Edge versions reject it
+  // for extension pages. Fall back to opening the dashboard on any lookup error.
+  (async () => {
+    let existing;
+    try {
+      const tabs = await chrome.tabs.query({});
+      existing = tabs.find(t => t.url === dashboardUrl);
+    } catch (error) {
+      console.warn('AI Bridge dashboard lookup failed:', error);
+    }
+    if (existing) {
+      try {
+        await chrome.tabs.update(existing.id, {active: true});
+        await chrome.windows.update(existing.windowId, {focused: true});
+        return;
+      } catch (error) {
+        console.warn('AI Bridge dashboard focus failed:', error);
+      }
+    }
+    await chrome.tabs.create({url: dashboardUrl, active: true});
+  })().catch(error => console.error('AI Bridge could not launch dashboard:', error));
+});
 let queue = Promise.resolve();
 const apiDriver = new NomiApiDriver(() => bridge, transaction);
 const chatPatterns = ['https://chatgpt.com/*','https://chat.openai.com/*','https://nomi.ai/*','https://*.nomi.ai/*'];
@@ -27,7 +52,8 @@ async function wakeSelected(data, ticket) {
     selected.push(tab);
   }
   for (const tab of selected) {
-    check(); await bounded(chrome.tabs.update(tab.id,{active:true}));
+    // Never activate selected chats; startup probes and injects by tab ID in the background.
+    check();
     let connected = false;
     while (Date.now()<deadline) {
       check();
@@ -160,15 +186,23 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
         const result = bridge.heartbeat(tab, {...snapshot, browser: 'Edge', window: sender.tab.windowId});
         if (result.command) {
           if (!await verifySource(result.command)) return {};
-          // Keep the receiving editor out of inactive-tab timer throttling during Send.
-          // This selects a tab inside Edge; it does not bring Edge over another app.
-          try {await chrome.tabs.update(sender.tab.id, {active: true});}
-          catch (error) {bridge.stop('Cannot activate the receiving chat: ' + error.message); return {};}
+          // Do not steal tab focus. The selected content script handles delivery in place.
         }
         return result;
       }
+      // Diagnostic only: record actual click attempts by transaction ID.
+      // This is not a second send, claim, or acknowledgment.
+      if (message.path === '/api/click-attempt') {
+        const cmd=bridge.command;
+        if(cmd?.id===data.id && cmd.target===tab && cmd.claimed)
+          bridge.note('Browser Send click attempted: transaction '+cmd.id+' to tab '+tab+'.');
+        return {};
+      }
       if (message.path === '/api/claim') {
-        if (data.checkOnly && (!bridge.command || !await verifySource(bridge.command))) return {allowed:false};
+        // After a transaction has been claimed, the destination owns the immutable
+        // prepared draft. A new source reply must not revoke that in-flight send.
+        // Authorization still comes from the current transaction ID and phase.
+        if (data.checkOnly && (!bridge.command || (!bridge.command.claimed && !await verifySource(bridge.command)))) return {allowed:false};
         return bridge.claim(tab, data.id, data.checkOnly);
       }
       if (message.path === '/api/ack') {
