@@ -49,10 +49,10 @@ test('Invite selects named member and confirms generation',async()=>{
 test('Stop immediately before control action prevents click',async()=>{
  const r=await simulate('play',{deny:true});assert.deepEqual(r.clicks,[]);assert.match(r.ack.error,/Stopped/);
 });
-test('room send accepts 800 characters, rejects 801, and never sends control tags',async()=>{
- const r=await simulate('say',{text:'x'.repeat(800)});assert.deepEqual(r.clicks,['say']);assert.equal(r.ack.error,undefined);
- assert.equal(r.ack.snapshot.messages.at(-1).text,'x'.repeat(800));
- const big=await simulate('say',{text:'x'.repeat(801)});assert.deepEqual(big.clicks,[]);assert.match(big.ack.error,/800/);
+test('room send accepts 990 characters, rejects 991, and never sends control tags',async()=>{
+ const r=await simulate('say',{text:'x'.repeat(990)});assert.deepEqual(r.clicks,['say']);assert.equal(r.ack.error,undefined);
+ assert.equal(r.ack.snapshot.messages.at(-1).text,'x'.repeat(990));
+ const big=await simulate('say',{text:'x'.repeat(991)});assert.deepEqual(big.clicks,[]);assert.match(big.ack.error,/990/);
 });
 test('new room message during final send authorization prevents a stale send',async()=>{
  const r=await simulate('say',{changed:true});assert.deepEqual(r.clicks,[]);assert.match(r.ack.error,/Room changed/);

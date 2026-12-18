@@ -190,7 +190,7 @@
     if (!claim.allowed) return;
     handled.add(command.id);
     try {
-      if (site === 'nomi' && command.text.length > 800) throw Error('Nomi messages are limited to 800 characters');
+      if (site === 'nomi' && command.text.length > 990) throw Error('Nomi messages are limited to 990 characters');
       // The destination can start generating after the worker's heartbeat.
       // Do not write into a busy or prefilled editor. A non-claimed command
       // can be retried from the outbound queue once the destination is idle.

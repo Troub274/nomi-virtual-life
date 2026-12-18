@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.0.45 — 2026-12-18
+
+- Raise the Direct, Group, and API Room message budget to 990 characters, including queue framing. Preserve Unicode characters at chunk boundaries.
+- Use the current AI Bridge CLI and session logic from the 1.0.44 development branch.
+
 ## 1.0.44 — 2026-11-02 (development)
 
 - Fixes the GPT turn-ID availability error in 1.0.43: current ChatGPT UI variants may identify assistant turns with `data-turn-key`, `data-chatgpt-search-unit-key`, or other stable identity attributes rather than numbered `conversation-turn-N` elements.

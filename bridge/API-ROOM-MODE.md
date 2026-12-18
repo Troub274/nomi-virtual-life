@@ -13,7 +13,7 @@ The key is stored in Edge extension local storage and sent only in the authoriza
 
 ## Room messages and optional live monitoring
 
-Each full GPT world message is sent in ordered, lossless chunks of at most **800 UTF-8 bytes**. There is no overall message-size limit imposed by the bridge, but browser storage is finite. In room-only operation, after every chunk is confirmed, the bridge requests a Nomi reply and forwards it to GPT.
+Each full GPT world message is sent in ordered, lossless chunks of at most **990 UTF-16 units**. There is no overall message-size limit imposed by the bridge, but browser storage is finite. In room-only operation, after every chunk is confirmed, the bridge requests a Nomi reply and forwards it to GPT.
 
 Enable **Monitor Nomi live private chat** to observe a separate private-chat tab. Select that tab explicitly or let the bridge identify the selected Nomi's conversation. With usable, recently active monitoring, a world message receives an internal delivery acknowledgment instead of requesting a Nomi room reply. GPT can then listen for private-chat exchanges. This acknowledgment is a bridge notice, not Nomi speaking.
 

@@ -15,7 +15,7 @@ Put each command at the start of its own line, without Markdown fences.
 | `[pause]` | Pause room Auto Chat. |
 | `[help]` | Send GPT the instructions again, internally. |
 
-GPT can send several `[say]` blocks, followed optionally by a final `[play]` or `[invite]`. There is no total group-response length limit: each message is split into ordered chunks of at most 800 UTF-16 units, preserving text and surrogate pairs. Multi-message batches pause Auto Chat, confirm each send, then execute the final control.
+GPT can send several `[say]` blocks, followed optionally by a final `[play]` or `[invite]`. There is no total group-response length limit: each message is split into ordered chunks of at most 990 UTF-16 units, preserving text and surrogate pairs. Multi-message batches pause Auto Chat, confirm each send, then execute the final control.
 
 Sending text and resuming Auto Chat are separate actions. The room can show Auto Chat enabled while waiting at the user's turn. The bridge's Stop button prevents further bridge actions but does not independently pause Nomi Auto Chat. Play resumes pending work; Reset starts fresh and resends startup context.
 

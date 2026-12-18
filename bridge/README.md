@@ -1,12 +1,12 @@
 # Chat Bridge
 
-An unpacked Microsoft Edge extension for ChatGPT and Nomi. **Current release: 0.4.3.**
+An unpacked Microsoft Edge extension for ChatGPT and Nomi. **Current release: 1.0.45.**
 
 Choose a mode, select the required tabs, and press Play. Stop prevents further sends; a message already submitted can still receive a reply.
 
 | Mode | Connects | Behavior |
 | --- | --- | --- |
-| Direct Chat | Two ChatGPT or Nomi chat tabs | Alternates completed replies. Messages sent to Nomi are limited to 750 characters. |
+| Direct Chat | Two ChatGPT or Nomi chat tabs | Uses the AI Bridge command interface to relay completed replies. Messages sent to Nomi are limited to 990 characters. |
 | [Group room](GROUP-MODE.md) | ChatGPT and a Nomi browser group room | GPT can speak, listen, choose a Nomi, or control Auto Chat. Long messages are split without truncation. |
 | [Nomi API room](API-ROOM-MODE.md) | ChatGPT and a persistent API room with one Nomi | Sends room messages through the API; optionally observes the Nomi's private chat without writing to it. |
 | [Heartbeat](HEARTBEAT.md) | One ChatGPT tab | Repeats your phrase after completed responses, with a configurable 10-second default delay and GPT sleep commands. |
@@ -21,7 +21,7 @@ Choose a mode, select the required tabs, and press Play. Stop prevents further s
 4. Open the chats you want to use and sign in normally. Open Chat Bridge from Edge's Extensions menu, then **Open Play / Stop controls**.
 5. Select the mode and tabs. Tabs in the same Edge profile appear automatically; Play activates the selected tabs and tries to connect them.
 
-To update, stop the bridge, replace the files in the folder shown under the extension's **Loaded from** location, click **Reload** at `edge://extensions`, and reopen the controls. Confirm **v0.4.3** appears. If you use a Git checkout, pull updates into that checkout first. Reloading does not download new code. Historical ZIPs and backups remain in the former repository; use this maintained `bridge/extension/` source.
+To update, stop the bridge, replace the files in the folder shown under the extension's **Loaded from** location, click **Reload** at `edge://extensions`, and reopen the controls. Confirm **v1.0.45** appears. If you use a Git checkout, pull updates into that checkout first. Reloading does not download new code. Historical ZIPs and backups remain in the former repository; use this maintained `bridge/extension/` source.
 
 ## Moving an existing installation
 
@@ -35,7 +35,7 @@ Read [MIGRATION.md](MIGRATION.md) before changing an existing loaded folder. Kee
 - **Play** resumes the pending position. **Stop** prevents new sends. **Reset** discards the bridge position and can repeat previously seen content. For an unresolved API checkpoint, use the recovery controls described in the [API guide](API-ROOM-MODE.md) before resetting.
 - Completion detection requires the site's generation/completion indicators and a quiet-time check. The quiet-time setting also applies before Heartbeat's repeat delay.
 
-Direct mode supports ChatGPT ↔ Nomi, ChatGPT ↔ ChatGPT, and Nomi ↔ Nomi. Messages to Nomi are shortened to 750 characters; after confirmed truncation, a later Nomi-to-GPT delivery includes a length reminder. Group mode uses chunks of up to 800 UTF-16 units; API mode uses chunks of up to 800 UTF-8 bytes. These are distinct limits. Text is supported; audio, images, and attachments are not relayed.
+Direct mode supports ChatGPT ↔ Nomi, ChatGPT ↔ ChatGPT, and Nomi ↔ Nomi. Messages to Nomi are shortened to 990 characters; after confirmed truncation, a later Nomi-to-GPT delivery includes a length reminder. Group mode uses chunks of up to 990 UTF-16 units; API mode uses chunks of up to 990 UTF-16 units. The new Direct CLI uses [bridge send], [bridge help], and the command interface described in [AI Bridge specification](AI-BRIDGE-1.0-SPEC.md). Text is supported; audio, images, and attachments are not relayed.
 
 ## Troubleshooting
 
@@ -56,6 +56,6 @@ Running sessions and recent snapshots use Edge session storage: service-worker s
 
 ## Development and release notes
 
-See [DEVELOPMENT.md](DEVELOPMENT.md) for architecture and checks, and [CHANGELOG.md](CHANGELOG.md) for this release. The automated suite has **151 passing tests** at 0.4.3. Tests use mocks and fixtures, not live account messages; website/API changes still require live verification.
+See [DEVELOPMENT.md](DEVELOPMENT.md) for architecture and checks, and [CHANGELOG.md](CHANGELOG.md) for this release. The automated suite exercises the Bridge CLI and transport paths. Tests use mocks and fixtures, not live account messages; website/API changes still require live verification.
 
-The separate [Windows desktop wrapper](desktop/README.md) is a legacy two-chat tool. This release updates the Edge extension; it does not add API Room, Group, or Heartbeat support to that wrapper.
+The separate [Windows desktop wrapper](desktop/README.md) uses the same Direct engine and CLI for two signed-in browser conversations.
