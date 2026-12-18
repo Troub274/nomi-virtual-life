@@ -11,7 +11,7 @@ async function simulate(replaceButton, richMode) {
   getClientRects(){return [{}];} getAttribute(){return null;} focus(){} dispatchEvent(){}
  }
   const input=richMode ? {innerText:'',isContentEditable:true,disabled:false,isConnected:true,getClientRects:()=>[{}],getAttribute:()=>null,focus(){}} : new TextArea();
- const message=richMode?'Hello Nomi.\n\n[Bridge reminder: Keep replies within 750 characters.]':'Hello';
+ const message=richMode?'Hello Nomi.\n\n[Bridge reminder: Keep replies within 990 characters.]':'Hello';
  function button(){return {disabled:false,isConnected:true,getClientRects:()=>[{}],getAttribute:()=>null,click(){if(this.isConnected){clicks++;if(richMode)input.innerText='';else input.value='';}}};}
  let currentButton=button();
  const completedTurn={getAttribute:()=> 'complete',querySelectorAll:()=>[assistantReply]};

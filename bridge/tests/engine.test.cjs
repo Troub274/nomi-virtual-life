@@ -72,15 +72,15 @@ test('session storage updates do not trigger a heartbeat feedback loop',async()=
 });
 
 
-test('one Nomi turn is at most 750 characters and does not split emoji',()=>{
+test('one Nomi turn is at most 990 characters and does not split emoji',()=>{
  const {limitNomiMessage}=require('../extension/engine.js');
- assert.equal(limitNomiMessage('x'.repeat(750)).length,750);
- assert.equal(limitNomiMessage('x'.repeat(1600)),'x'.repeat(750));
- assert.equal(limitNomiMessage('x'.repeat(749)+'😀'),'x'.repeat(749));
+ assert.equal(limitNomiMessage('x'.repeat(990)).length,990);
+ assert.equal(limitNomiMessage('x'.repeat(1600)),'x'.repeat(990));
+ assert.equal(limitNomiMessage('x'.repeat(989)+'😀'),'x'.repeat(989));
 });
 test('long GPT turn goes once to Nomi, then Nomi returns to GPT, then GPT goes to Nomi',()=>{
  const f=fixture();f.beat('a',{reply:'x'.repeat(1600),replyKey:'long'});f.play();f.advance();
- assert.equal(f.bridge.command.target,'b');assert.equal(f.bridge.command.text.length,750);f.deliver();
+ assert.equal(f.bridge.command.target,'b');assert.equal(f.bridge.command.text.length,990);f.deliver();
  f.advance();assert.equal(f.bridge.command,null);
  f.beat('b',{reply:'Nomi answers',replyKey:'nomi-new'});f.advance();
  assert.equal(f.bridge.command.target,'a');assert.ok(f.bridge.command.text.startsWith('Nomi answers\n\n[Bridge reminder:'));f.deliver();
@@ -101,7 +101,7 @@ test('a ten-character partial GPT reply is never sent during a long quiet pause'
  const f=fixture();f.beat('a',{reply:'Only start',replyKey:'new',complete:false});f.play();f.advance(45);
  assert.equal(f.bridge.command,null);
  f.beat('a',{reply:'Full response '.repeat(100),replyKey:'complete',complete:true});f.advance();
- assert.equal(f.bridge.command.target,'b');assert.equal(f.bridge.command.text.length,750);
+ assert.equal(f.bridge.command.target,'b');assert.equal(f.bridge.command.text.length,990);
 });
 
 test('queued 10-character snapshot is discarded when a fresh read shows more text',()=>{
@@ -121,22 +121,22 @@ test('final check blocks sending an already-filled partial draft',()=>{
 });
 
 test('reminder is appended only after confirmed truncation and consumed once',()=>{
- const f=fixture();f.beat('a',{reply:'x'.repeat(751),replyKey:'long'});f.play();f.advance();
+ const f=fixture();f.beat('a',{reply:'x'.repeat(991),replyKey:'long'});f.play();f.advance();
  assert.equal(f.bridge.remindChatGPT,false);f.deliver();assert.equal(f.bridge.remindChatGPT,true);
  f.bridge.stop();f.beat('b',{reply:'Hello from Nomi',replyKey:'new'});f.advance();f.play();
  const c=f.bridge.command;assert.ok(c.text.startsWith('Hello from Nomi\n\n[Bridge reminder:'));
- assert.ok(c.text.includes('750 characters'));assert.equal(c.sourceReply,'Hello from Nomi');
+ assert.ok(c.text.includes('990 characters'));assert.equal(c.sourceReply,'Hello from Nomi');
  assert.equal(f.bridge.validateSource(c.id,f.bridge.tabs.b),true);
  f.deliver();assert.equal(f.bridge.remindChatGPT,false);
  f.beat('a',{reply:'Short reply',replyKey:'short'});f.advance();f.deliver();
  f.beat('b',{reply:'Next Nomi reply',replyKey:'next'});f.advance();assert.equal(f.bridge.command.text,'Next Nomi reply');
 });
-test('exactly 750 characters does not trigger a reminder',()=>{
- const f=fixture();f.beat('a',{reply:'x'.repeat(750),replyKey:'boundary'});f.play();f.advance();f.deliver();
+test('exactly 990 characters does not trigger a reminder',()=>{
+ const f=fixture();f.beat('a',{reply:'x'.repeat(990),replyKey:'boundary'});f.play();f.advance();f.deliver();
  assert.equal(f.bridge.remindChatGPT,false);
 });
 test('pending reminder survives session restoration and clears on reset',()=>{
- const f=fixture();f.beat('a',{reply:'x'.repeat(751),replyKey:'long'});f.play();f.advance();f.deliver();
+ const f=fixture();f.beat('a',{reply:'x'.repeat(991),replyKey:'long'});f.play();f.advance();f.deliver();
  const b=new Bridge(f.bridge.clock,JSON.parse(JSON.stringify(f.bridge.serialize())));
  assert.equal(b.remindChatGPT,true);b.stop();b.reset();assert.equal(b.remindChatGPT,false);
 });
@@ -144,12 +144,12 @@ test('pending reminder survives session restoration and clears on reset',()=>{
 for (const site of ['chatgpt', 'nomi']) {
  test(`${site} to ${site} alternates two distinct chats`, () => {
   const f = fixture();
-  f.beat('a', {site, reply:'x'.repeat(900)}); f.beat('b', {site});
+  f.beat('a', {site, reply:'x'.repeat(1100)}); f.beat('b', {site});
   f.bridge.start({tabs:['a','b'], first:'second'}); f.advance();
   assert.equal(f.bridge.command.target, 'a'); f.deliver();
-  f.beat('a', {reply:'x'.repeat(900), replyKey:'new response'}); f.advance();
+  f.beat('a', {reply:'x'.repeat(1100), replyKey:'new response'}); f.advance();
   assert.equal(f.bridge.command.target, 'b');
-  assert.equal(f.bridge.command.text.length, site === 'nomi' ? 750 : 900);
+  assert.equal(f.bridge.command.text.length, site === 'nomi' ? 990 : 1100);
   f.deliver(); assert.equal(f.bridge.turns, 2);
   assert.equal(f.bridge.remindChatGPT, false);
  });
