@@ -3,7 +3,7 @@
 **Quick lookup:** [Error → Recovery Command Quick Reference](ERROR_RECOVERY_QUICK_REFERENCE.md) — symptom-to-command table, checkpoint inspection, and tested incident examples.
 
 
-**Applies to:** Nomi Uploader 1.4i.10, repository `Troub274/nomi-virtual-life`, `uploader/nomi-uploader.py` and `uploader/legacy_v085.py`
+**Applies to:** Nomi Uploader 1.4i.11, repository `Troub274/nomi-virtual-life`, `uploader/nomi-uploader.py` and `uploader/legacy_v085.py`
 
 **Prepared:** October 13, 2026  
 **Updated:** December 12, 2026
@@ -116,7 +116,7 @@ flags. Prefer the GUI controls for ordinary use.
 
 Select **Destination → Upload to → Private chat** in the desktop app or pass
 `--upload-destination private` when starting a new CLI run. This mode uses the
-Nomi’s main conversation and sets a 790-character total message limit for paid
+Nomi’s main conversation and sets a 990-character total message limit for paid
 accounts. The checkpoint saves the destination and chunk boundaries.
 
 - **NoReply or timeout.** Without a delivery receipt, the uploader records the

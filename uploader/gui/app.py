@@ -22,7 +22,7 @@ from collections import deque
 from functools import wraps
 from pathlib import Path
 
-GUI_VERSION = "1.4i.10"
+GUI_VERSION = "1.4i.11"
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
 UPLOADER = ROOT / "uploader" / "nomi-uploader.py"
@@ -572,7 +572,7 @@ class API:
             not row["text"] or len(row["text"]) > cli["MAX_API_CHARS"]
             for row in plan if row["kind"] == "prompt"
         ):
-            raise ValueError("Private reflection prompts must contain 1–800 characters.")
+            raise ValueError("Private reflection prompts must contain 1–1000 characters.")
         if sources is not None:
             return cli["restart_match"](plan, sources, planner["restart_date"])
         if summary:
