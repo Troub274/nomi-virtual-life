@@ -6,7 +6,7 @@ Consider NORA. A customer pats her on the head at the bookshop. At first she lik
 
 All three reactions can belong to the same person. What makes her recognizable is the history connecting them. The interesting test comes the next time someone reaches toward her. What does she do on her own?
 
-[Download the uploader](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.10) · [Browse examples](https://github.com/Troub274/nomi-virtual-life/tree/main/examples) · [Download NORA](https://github.com/Troub274/nomi-virtual-life/raw/refs/heads/main/examples/nora/NORA_UPLOADER.zip) · [Technical reference](TECHNICAL_REFERENCE.md)
+[Download the uploader](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.11) · [Browse examples](https://github.com/Troub274/nomi-virtual-life/tree/main/examples) · [Download NORA](https://github.com/Troub274/nomi-virtual-life/raw/refs/heads/main/examples/nora/NORA_UPLOADER.zip) · [Technical reference](TECHNICAL_REFERENCE.md)
 
 For platform downloads and installation, see [Downloads and setup](TECHNICAL_REFERENCE.md#downloads-and-setup-all-platforms). For release history, see the [changelog](CHANGELOG.md).
 
@@ -92,7 +92,7 @@ For example, NORA and a young customer share a name. Entry 1148 records their in
 
 The most useful number is often **how many times the uploader waits for a response**. A journal entry may occupy several messages. A room can receive a batch before requesting a reflection. A private upload makes a chat request for every chunk.
 
-These are dry-run counts for the NORA example in uploader 1.4i.10 using the display name SampleOwner. They measure the work scheduled, not live server speed.
+These are dry-run counts for the NORA example in uploader 1.4i.10 (750-character room and 790-character private limits) using the display name SampleOwner. They measure the work scheduled, not live server speed.
 
 | NORA upload | Planned messages | Response requests |
 |---|---:|---:|
@@ -109,6 +109,8 @@ Room totals include the reflection prompts. Each reflection also requires a resp
 For a useful estimate, time a representative run of 100 entries at your chosen settings, including the replies. Multiply by roughly 56 for NORA's journals. Time the manual separately.
 
 ## Settings that change the result
+
+Version 1.4i.11 uses a 990-character budget for new room and private-chat uploads. Resume preserves the original saved plan and character limit.
 
 | Setting | What it controls |
 |---|---|

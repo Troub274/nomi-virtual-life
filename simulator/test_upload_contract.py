@@ -57,8 +57,8 @@ class UploadContractTests(unittest.TestCase):
         self.api.project.update(queue=[{"path": str(source)}], upload_destination="private", room_uuid="")
         expected = self.api.preview_queue(include_messages=True)["messages"]
         self.assertGreaterEqual(len(expected), 3)
-        self.assertTrue(all(row["kind"] == "content" and len(row["text"]) <= 790 for row in expected))
-        self.assertGreater(max(len(row["text"]) for row in expected), 750)
+        self.assertTrue(all(row["kind"] == "content" and len(row["text"]) <= 990 for row in expected))
+        self.assertGreater(max(len(row["text"]) for row in expected), 790)
         dispatch = self.server.dispatch
         private_path = "/nomis/" + NOMI + "/chat"
         planned_errors = iter([(503, {"type": "NoReply"}, False), (429, {"type": "LimitExceeded"}, False)])
@@ -149,7 +149,7 @@ class UploadContractTests(unittest.TestCase):
         directory.mkdir(exist_ok=True)
         paths = self.api._paths(directory, [item])
         cli = runpy.run_path(str(ROOT / "uploader/nomi-uploader.py"))
-        return cli["plan_text"](paths, "Simulator", "", "US", 2026, 750,
+        return cli["plan_text"](paths, "Simulator", "", "US", 2026, cli["DEFAULT_CHUNK_CHARS"],
                                 self.api.project["process"], chunk_mode="chars",
                                 export_options=self.api._export_options([item]),
                                 prompt_table=cli["load_prompt_table"](self.gui.DATA),include_prompt_dates=True)
@@ -158,7 +158,7 @@ class UploadContractTests(unittest.TestCase):
         self.assertEqual([e["body"]["messageText"] for e in self.chat_posts()],
                          [message["text"] for message in expected])
         self.assertEqual(len(self.requests()), sum(m["kind"] == "prompt" for m in expected))
-        self.assertTrue(all(len(e["body"]["messageText"]) <= 750 for e in self.chat_posts()))
+        self.assertTrue(all(len(e["body"]["messageText"]) <= 990 for e in self.chat_posts()))
         pending = 0
         batches = []
         for message in expected:

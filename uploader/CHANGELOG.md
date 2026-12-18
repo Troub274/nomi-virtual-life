@@ -1,5 +1,11 @@
 # Nomi Uploader changelog
 
+## 1.4i.11 — 2026-12-18
+
+- New room and private-chat uploads default to a 990-character message budget, including framing. The configured API ceiling is 1,000 characters. Existing checkpoints retain their original plans and limits.
+- AI Bridge 1.0.45 uses the current Direct CLI from the development branch, with a 990-character budget across Direct, Group and API Room modes. Queue framing fits within that budget.
+- Preview, uploader CLI, desktop builds, and the Bridge extension use the updated limits.
+
 ## 1.4i.10 — 2026-12-16
 
 - **History → Restart by date and time** finds the first dated export message at or after the selected time. Choose local time or UTC and preview the sender, timestamp, message number and first chunk before restarting.

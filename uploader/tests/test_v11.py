@@ -65,7 +65,7 @@ class V11Tests(unittest.TestCase):
                 "[Diary]\nType: Journal\nSource: Tammy\n\n"
                 "ENTRY 001 — 2026-01-01\nShort memory.\n", encoding="utf-8")
             with self.assertRaises(ValueError):
-                u.plan_text([str(path)], "Tammy", "", "US", 2026, 801,
+                u.plan_text([str(path)], "Tammy", "", "US", 2026, 1001,
                             0, None, "chars")
 
     def test_v10_byte_planner_is_preserved_exactly(self):

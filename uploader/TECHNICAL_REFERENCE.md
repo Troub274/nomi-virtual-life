@@ -1,4 +1,4 @@
-# Nomi Uploader v1.4i.10 · Technical reference
+# Nomi Uploader v1.4i.11 · Technical reference
 
 For a walkthrough of personality development, upload methods, and the NORA example, see the [uploader guide](README.md).
 
@@ -8,13 +8,13 @@ See the [uploader changelog](CHANGELOG.md) for release history.
 
 **For the human-character examples, after the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
 
-**Current:** Nomi Uploader 1.4i.10 uses the v1.3 recovery and resume engine. `legacy_v085.py` remains an internal compatibility dependency for API access and export parsing. The exact pre-upgrade uploader is preserved at [archive/nomi-uploader-v1.0.py](archive/nomi-uploader-v1.0.py).
+**Current:** Nomi Uploader 1.4i.11 uses the v1.3 recovery and resume engine. `legacy_v085.py` remains an internal compatibility dependency for API access and export parsing. The exact pre-upgrade uploader is preserved at [archive/nomi-uploader-v1.0.py](archive/nomi-uploader-v1.0.py).
 
 Requires Python 3.10+; optional `python-docx` for DOCX. Configure the API key once with `python nomi-uploader.py --config`; environment variables are optional.
 
 ## Downloads and setup (all platforms)
 
-[Download Nomi Uploader 1.4i.10](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.10). The release includes Windows, Linux, Intel macOS, Apple Silicon macOS and Python-only CLI packages.
+[Download Nomi Uploader 1.4i.11](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.11). The release includes Windows, Linux, Intel macOS, Apple Silicon macOS and Python-only CLI packages.
 The Windows, Linux, Intel macOS, and Apple Silicon macOS packages each contain
 the GUI, Python API CLI, and instructions. A Python-only ZIP is also available
 as an asset on that **same release**.
@@ -58,7 +58,7 @@ A private-chat timeout or `NoReply` stops for inspection rather than automatical
 sending the prompt again. Inspect private chat before authorizing a retry through
 the GUI recovery controls or `--recover-uncertain-reply PASS:INDEX`; it may repeat
 both the private prompt and the response. `--recover-noreply` applies only to
-room replies. Private prompts must fit the API's 800-character subscribed-account
+room replies. Private prompts must fit the API's 1,000-character configured
 limit (free accounts have a 400-character limit).
 
 ### Run a packaged example
@@ -87,7 +87,7 @@ python examples/run_package.py tammy --restart
 ## Desktop uploads and recovery
 
 - In **Destination**, choose the receiving Nomi and upload room. Use **Manage all account rooms** to load rooms across the account, including rooms whose Nomi was deleted. If a room is tied to unfinished runs, its deletion prompt identifies them and lets you confirm.
-- To send file content into the receiving Nomi’s main conversation, select **Destination → Upload to → Private chat**. Preview shows the content chunks that will be sent, with a 790-character total limit per message for paid accounts. The uploader saves returned replies and skips separate opening and reflection messages. After a timeout or `NoReply` without a delivery receipt, it flags the message as unverified and continues. See [private-chat recovery](RECOVERY.md#private-chat-content-uploads).
+- To send file content into the receiving Nomi’s main conversation, select **Destination → Upload to → Private chat**. Preview shows the content chunks that will be sent, with a 990-character total limit per message for paid accounts. The uploader saves returned replies and skips separate opening and reflection messages. After a timeout or `NoReply` without a delivery receipt, it flags the message as unverified and continues. See [private-chat recovery](RECOVERY.md#private-chat-content-uploads).
 - In **Files**, prepare the queue and preview planned messages. A blank file interval inherits Settings. Enter zero to disable that interval. **Upload → Start NEW upload** validates the queue and shows the destination and planned message count before sending.
 - In **History**, load a saved run to see its checkpoint. Choose a pass and batch to load the messages and saved debug output, or use **Go to checkpoint** to jump to the relevant position. Older runs can reconstruct batch events from the checkpoint when their saved inputs still match. Full debug output is saved for new activity.
 - **Resume** continues the checkpoint. **Resume in a new room** creates a replacement for the rest of a paused run. Review any unresolved send or reply before continuing.
@@ -182,7 +182,7 @@ python uploader/nomi-uploader.py --utility
 python3 -m unittest discover -s uploader/tests -p "test_*.py" -v
 ```
 
-New v1.1 runs plan transport by **characters**, not UTF-8 bytes. The Nomi room-message ceiling is 800 characters; the default is `--chunk-chars 750` to leave headroom for uploader metadata. The old byte planner is retained internally so v1.0 checkpoints reproduce their original manifests exactly.
+New v1.1 runs plan transport by **characters**, not UTF-8 bytes. The Nomi room-message configured ceiling is 1,000 characters; the default is `--chunk-chars 990` to leave headroom for uploader metadata. The old byte planner is retained internally so v1.0 checkpoints reproduce their original manifests exactly.
 
 ### Load only part of a journal
 
@@ -192,12 +192,12 @@ The raw uploader can select journal entry numbers without creating new source fi
 python uploader/nomi-uploader.py diary.txt --entries 45-100
 python uploader/nomi-uploader.py diary.txt --entries 45-
 python uploader/nomi-uploader.py diary.txt --entries -100
-python uploader/nomi-uploader.py diary.txt --entries 45 --chunk-chars 750
+python uploader/nomi-uploader.py diary.txt --entries 45 --chunk-chars 990
 ```
 
-`--entries` selects complete logical Journal entries. Each selected entry is then split into as many <=800-character transport messages as required. Entries are **not bundled together** to fill a message. `Process Every: 5` still counts complete journal entries, not transport chunks.
+`--entries` selects complete logical Journal entries. Each selected entry is then split into as many <=990-character by default transport messages as required. Entries are **not bundled together** to fill a message. `Process Every: 5` still counts complete journal entries, not transport chunks.
 
-For new runs `--chunk-chars` accepts 150–800 and defaults to 750. `--chunk-bytes` is retained only for legacy compatibility/testing and should not be used for ordinary v1.1 runs.
+For new runs `--chunk-chars` accepts 150–1000 and defaults to 990. `--chunk-bytes` is retained only for legacy compatibility/testing and should not be used for ordinary v1.1 runs.
 
 The raw uploader still treats each new non-resume invocation as a new run. `--resume` continues a specific checkpoint; `--status` is read-only and makes no Nomi API calls.
 

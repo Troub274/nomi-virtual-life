@@ -19,10 +19,10 @@ try:
 except ImportError:
     import legacy_v085 as legacy
 
-RELEASE_VERSION = "1.4i.10"
+RELEASE_VERSION = "1.4i.11"
 VERSION = "1.3"  # Checkpoint format, independent of the public release.
-MAX_API_CHARS = 800
-DEFAULT_CHUNK_CHARS = 750
+MAX_API_CHARS = 1000
+DEFAULT_CHUNK_CHARS = 990
 KNOWN_WAIT_ERRORS = {"NoReply","RoomNomiNotReadyForMessage","RoomStillCreating","TooManyRequests"}
 TYPES = {"knowledge", "instructions", "journal", "chat"}
 HEADING = re.compile(r"^\[([^\]\n]+)\]\s*$")
@@ -286,7 +286,7 @@ def split_budget(text, budget):
     return result
 
 def split_char_budget(text, budget):
-    """Split text by Unicode characters, respecting the Nomi 800-character API ceiling."""
+    """Split text by Unicode characters, respecting the Nomi 1000-character API ceiling."""
     if budget<1: raise ValueError("Chunk character budget must be positive")
     if len(text)<=budget: return [text]
     result=[]; remaining=text
@@ -640,7 +640,7 @@ def request_reply_with_backoff(room, nomi_uuid, attempts=None, base_delay=2.0,
     if destination not in ("room", "private"):
         raise ValueError("Reply destination must be room or private")
     if destination == "private" and (not prompt or len(prompt) > MAX_API_CHARS):
-        raise ValueError("Private reflection prompt must contain 1–800 characters")
+        raise ValueError("Private reflection prompt must contain 1–1000 characters")
     path = "/nomis/"+nomi_uuid+"/chat" if destination == "private" else "/rooms/"+room+"/chat/request"
     body = {"messageText": prompt} if destination == "private" else {"nomiUuid": nomi_uuid}
     timing = timing if timing is not None else ReplyRetryTiming(base_delay)
@@ -811,7 +811,7 @@ def latest_reply_results(events):
     return results
 
 
-PRIVATE_UPLOAD_LIMIT = 790
+PRIVATE_UPLOAD_LIMIT = DEFAULT_CHUNK_CHARS
 
 
 def private_upload_plan(messages):
@@ -1129,7 +1129,7 @@ def _upload_locked(args):
             args.reply_prompt=init.get("reply_prompt","")
         if init.get("chunk_mode")=="chars" or "chunk_chars" in init:
             chunk_mode="chars"
-            chunk_limit=int(init.get("chunk_limit",init.get("chunk_chars",DEFAULT_CHUNK_CHARS)))
+            chunk_limit=int(init.get("chunk_limit",init.get("chunk_chars",750)))
         else:
             chunk_mode="bytes"
             chunk_limit=int(init.get("chunk_limit",init.get("chunk_bytes",750)))
@@ -1193,7 +1193,7 @@ def _upload_locked(args):
     if args.reply_destination == "private" and any(
             not m["text"] or len(m["text"]) > MAX_API_CHARS
             for m in messages if m["kind"] == "prompt"):
-        raise ValueError("Private reflection prompts must contain 1–800 characters")
+        raise ValueError("Private reflection prompts must contain 1–1000 characters")
     if old and (not manual or not revised) and manifest!=init["manifest"]:
         raise ValueError("Manifest changed: resume requires identical content and options")
     if manual:
@@ -1716,7 +1716,7 @@ def interactive_menu():
             argv+=shlex.split(files,posix=(os.name!="nt"))
             entries=input("Journal entries [all, e.g. 45-100]: ").strip()
             if entries: argv+=["--entries",entries]
-            chars=input("Maximum characters per API message [750]: ").strip()
+            chars=input("Maximum characters per API message [990]: ").strip()
             if chars: argv+=["--chunk-chars",chars]
             interval=input("Process every N units [0]: ").strip()
             if interval: argv+=["--process-every",interval]
@@ -1767,7 +1767,7 @@ def main(argv=None):
     parser.add_argument("--header-text",default="",help="Text prepended according to --header-every")
     parser.add_argument("--reply-prompt",default="",help="Override the default periodic reflection prompt; {first} and {last} allowed")
     parser.add_argument("--chunk-chars",type=int,default=None,
-                        help="Maximum characters in a new-run API message (default 750; hard maximum 800)")
+                        help="Maximum characters in a new-run API message (default 990; hard maximum 1000)")
     parser.add_argument("--chunk-bytes",type=int,default=None,
                         help="Legacy v1.0 byte planner; retained for compatibility/testing")
     parser.add_argument("--reply-max-wait",type=float,default=900,
