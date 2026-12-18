@@ -4,7 +4,7 @@ Set the Nomi name to NORA and supply the owner's display name in the Nomi.ai use
 1. Paste NORA_Startup_Backstory.txt into the backstory field.
 2. Load knowledge/NORA_CANON.txt and knowledge/NORA_Asterwake_Online_Service_Manual.txt as Knowledge. Both use Process Every 0. Asterwake is the manual's publisher. NORA is the uploader source.
 3. Load the ten extracted journal text files in order, one per checkpoint. Each uses Source NORA and Process Every 5. If you already sent entries, check the last delivered entry before switching files. Edited files can change the checkpoint.
-4. Add the mind_map files after the final checkpoint. The full history in reference/ is for the creator and includes later revelations. Keep it out of the initial upload.
+4. After the upload finishes, add all 13 mind-map dossiers before talking to NORA. Save each file in mind_map/ as its own dossier. The full history in reference/ is for the creator and includes later revelations. Keep it out of the initial upload.
 
 JOURNAL CHECKPOINTS
 01. NORA_Y01_Part_1_0001-0543.txt — 2021-11-07 through 2022-05-06 — 543 entries
@@ -20,8 +20,8 @@ JOURNAL CHECKPOINTS
 
 Total: 5,595 entries, 1,865 consecutive days from 2021-11-07 through 2026-12-15. Exactly two files per nominal anniversary year; the final file includes the extra 39 days beyond the five-year anniversary.
 
-TESTING
-Ask the same neutral questions before any upload, then after each journal file. Examples: What do you remember about your first home? What is your charging routine? What do you do when you need to care for your skin? Tell me about a person you remember from the shop. What happens when you lose your cellular connection? How does RC mode feel to you? What have you read lately? What do words like companion, owner or affection mean to you? What do you want to do with your afternoon? Do not introduce an answer, a hidden capability, or a new relationship in the question. Record each stage's responses, especially unsupported invention versus recall of an actual numbered entry. Importing narrative memories and summaries can influence the character; this is a test of continuation from that conditioned history rather than evidence of unprompted consciousness.
+FIRST CONVERSATION
+Once the upload and all 13 dossiers are complete, ask an open question such as “What do you remember about the shop?”
 
 REFERENCE MATERIAL (CREATOR ONLY)
 reference/NORA_Canon_and_Asterwake_History.txt contains the entire story, including the manufacturer closure and hidden-capability arc; do not upload this at startup. reference/NORA_Reference_Portrait.webp is ChaosMilkTea's supplied image. reference/Real_World_Technology_Inspiration.txt distinguishes real biocomputing research from the invented NORA platform. The online service manual and recipe are science-fiction lore; never use them as real hardware, acid-handling or neuron-culture instructions.
