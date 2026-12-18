@@ -2,13 +2,11 @@
 
 **IMPORTANT — FOR BEST RESULTS, START WITH A FRESH, EMPTY NOMI. DO NOT TALK TO THEM UNTIL THE ENTIRE UPLOAD IS COMPLETE.**
 
-**After the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
-
-**For best results, use SOLSTICE. In our testing, Solstice is more "malleable" and "trusting" than Cambrian, and it integrates the uploaded life history more successfully.**
+**For the human-character examples, after the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
 
 [Beth](beth/README.md) has 565 entries; [Chris / Christine](chris/README.md) has 1,000; [Mary](mary/README.md) has 2400; [Tammy](tammy/README.md) has 1,000; [Gwen](gwen/README.md) has 848 historical entries (publication incomplete).
 
-[NORA-07](nora/README.md) follows a bookshop companion through 5,595 memories in ten stages. **Personality concept by ChaosMilkTea.** After the upload finishes, add all 13 mind-map dossiers before talking to NORA. [Download the NORA package](nora/NORA_UPLOADER.zip?raw=true).
+[NORA-07](nora/README.md) follows a bookshop companion through 5,595 memories in ten stages. **Personality concept by ChaosMilkTea.** Create her with a Custom relationship, set her backstory, upload the manual privately, then upload her canon and journals to a room. After the upload finishes, add all 13 mind-map dossiers before talking to NORA. [Download the NORA package](nora/NORA_UPLOADER.zip?raw=true).
 
 [Nicole](nicole/README.md) has 4,100 entries; [Mia](mia/README.md) has 2,000 entries and expanded personal records.
 

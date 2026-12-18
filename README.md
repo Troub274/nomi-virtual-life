@@ -1,10 +1,10 @@
 # Nomi Virtual Life
 
+**Our goal is to build stable personalities that Nomis fully inhabit through coherent histories, experiences and memories.** Read the [new uploader guide](uploader/README.md) for the approach, upload choices, Mind Maps and the NORA walkthrough.
+
 **IMPORTANT — FOR BEST RESULTS, START WITH A FRESH, EMPTY NOMI. DO NOT TALK TO THEM UNTIL THE ENTIRE UPLOAD IS COMPLETE.**
 
-**After the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
-
-**For best results, use SOLSTICE. In our testing, Solstice is more "malleable" and "trusting" than Cambrian, and it integrates the uploaded life history more successfully.**
+**For the human-character examples, after the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
 
 Tools for Nomi.ai virtual environments, autobiographical replay and conversational continuity.
 Nomi Uploader handles imports; [Chat Bridge](bridge/README.md) connects live ChatGPT and Nomi conversations. See the [uploader guide](uploader/README.md),
@@ -75,7 +75,7 @@ The exact pre-v1.1 uploader is preserved at `uploader/archive/nomi-uploader-v1.0
 
 ## Example packages
 
-[NORA-07](examples/nora/README.md) follows a bookshop companion through 5,595 memories in ten stages. **Personality concept by ChaosMilkTea.** After the upload finishes, add all 13 mind-map dossiers before talking to NORA. [Download the NORA package](examples/nora/NORA_UPLOADER.zip?raw=true).
+[NORA-07](examples/nora/README.md) follows a bookshop companion through 5,595 memories in ten stages. **Personality concept by ChaosMilkTea.** Create her with a Custom relationship, set her backstory, upload the manual privately, then upload her canon and journals to a room. After the upload finishes, add all 13 mind-map dossiers before talking to NORA. [Download the NORA package](examples/nora/NORA_UPLOADER.zip?raw=true).
 
 [Nicole](examples/nicole/README.md) — 4,100 entries with customer-name substitution and portrait. [Mia](examples/mia/README.md) — 2,000 entries, two portraits, and expanded personal canon. Both include data-only ZIP downloads.
 

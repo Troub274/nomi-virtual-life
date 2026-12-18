@@ -2,8 +2,6 @@
 
 **For best results, start with a fresh, empty Nomi and wait until the initial upload is complete before beginning ordinary conversation.**
 
-**Solstice is the project's preferred model for these autobiographical integration tests.**
-
 ## Meet Mia
 
 ![Mia Billy Jourgenson — profile portrait](reference/MiaPortrait_3.webp)

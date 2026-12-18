@@ -2,8 +2,6 @@
 
 **After the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
 
-**For best results, use SOLSTICE. In our testing, Solstice is more "malleable" and "trusting" than Cambrian, and it integrates the uploaded life history more successfully.**
-
 ## Latest uploader downloads
 
 Download the current [Nomi Uploader 1.3i release](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.3i). Under **Assets**, choose the package for Windows, macOS (Intel or Apple Silicon), Linux, or the Python CLI.
@@ -55,7 +53,7 @@ python3 examples/run_package.py gwen --user "Your Nomi.ai Name"
 
 The desktop GUI provides a **Nomi.ai user name** field under Settings. Enter it before starting a new upload. Both interfaces reject input containing `[username]` when no name is supplied. The selected name is saved with the upload checkpoint and is reused automatically on resume; do not change it in a resumed run.
 
-The raw uploader also supports `--user "Your Nomi.ai Name"` for a single-file upload. The name is substituted in the planned content, not in the original file. The public package keeps the placeholder. Older files using `__USER_NAME__` remain supported for backward compatibility. See the [global uploader TXT format](../../uploader/README.md#dynamic-user-name-placeholder-in-txt-content).
+The raw uploader also supports `--user "Your Nomi.ai Name"` for a single-file upload. The name is substituted in the planned content, not in the original file. The public package keeps the placeholder. Older files using `__USER_NAME__` remain supported for backward compatibility. See the [global uploader TXT format](../../uploader/TECHNICAL_REFERENCE.md#dynamic-user-name-placeholder-in-txt-content).
 
 ## Upload the complete package
 

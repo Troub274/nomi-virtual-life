@@ -12,14 +12,14 @@ At the bookshop, a young regular named Nora is delighted to share her name. Over
 
 **After the upload finishes, add all 13 mind-map dossiers before talking to NORA. Wait until all 13 are saved before sending your first chat message.**
 
-Extract the ZIP. Choose a fresh adult companion named **NORA**. Paste the [backstory](NORA_Startup_Backstory.txt), replacing `[user]` with your display name. Use the [portrait](reference/Portrait.webp) for appearance. The [winter illustration](reference/NORA_Reference_Portrait.webp) is an alternate reference.
+Extract the ZIP. Choose a fresh adult companion named **NORA** with relationship type **Custom**. The original Nomi was created December 17, 2026. Paste the [backstory](NORA_Startup_Backstory.txt), replacing `[user]` with your display name. Save the backstory before uploading anything. Use the [portrait](reference/Portrait.webp) for appearance. The [winter illustration](reference/NORA_Reference_Portrait.webp) is an alternate reference.
 
 ### Staged upload
 
 1. Open **1 · Destination**, select NORA and enter your **Nomi.ai user name** below **Load Nomis**. Refresh the preview and check that your name replaces `[username]`.
-2. Upload the [personal canon](knowledge/NORA_CANON.txt), then the [online service manual](knowledge/NORA_Asterwake_Online_Service_Manual.txt). Both use Knowledge with Process Every 0.
-3. Load one extracted journal at a time. Each uses Source NORA and Process Every 5. You can pause between files. Save your questions for the first conversation after setup.
-4. Once both Knowledge files and all ten journals have finished uploading, open [mind_map/](mind_map/). Create one dossier per TXT file. Use the filename without its number and extension as the title, replace underscores with spaces, and paste the contents. Replace `[user]` with your display name. Save each dossier.
+2. Set **Upload to → Private chat**. Queue only the [online service manual](knowledge/NORA_Asterwake_Online_Service_Manual.txt), preview it and run the upload. Check unverified deliveries before continuing.
+3. Start a separate upload with **Upload to → Upload room**. Queue the [personal canon](knowledge/NORA_CANON.txt) first, then the ten extracted journals in chronological order. The interactions with her owner, customers and visitors are woven into the journals. Each journal uses Source NORA and Process Every 5. Pause at the file boundaries if desired, preserving the room and the checkpoint. Save personal conversation for after setup. Both Knowledge files use Process Every 0.
+4. Once both Knowledge files and all ten journals have finished uploading, open NORA's one-to-one Mind Map. Create one dossier per TXT file in [mind_map/](mind_map/). Use the filename without its number and extension as the title, replace underscores with spaces, and paste the contents. Replace `[user]` with your display name. Save each dossier.
 5. Check that all **13 dossiers** are saved, then start your first conversation with NORA. Leave the creator notes and images in `reference/` out of the upload.
 
 The ZIP contains data files. Passing the archive directly to the uploader selects conversation import. Use the extracted TXT files for this example.
@@ -34,18 +34,18 @@ The ZIP contains data files. Passing the archive directly to the uploader select
 
 The record spans November 7, 2021 through December 15, 2026. Three memories per day give 5,595 entries. The last part includes 39 extra days. Some daily routines repeat. The [checkpoint manifest](journal_manifest.json) lists exact dates and counts.
 
-### Continuous upload from a repository checkout
+### Upload methods and command-line preview
 
-Run from the repository root with the current uploader. Replace the example name with your Nomi.ai display name.
+Follow the two separate runs above so the manual reaches private chat before the canon and diaries enter the room. See the [uploader guide](../../uploader/README.md) for the reasons behind that sequence, private reflections, Mind Maps and speed comparisons, and the [technical reference](../../uploader/TECHNICAL_REFERENCE.md) for CLI options.
+
+To preview the existing single-room package plan from the repository root, run:
 
 ```sh
 python examples/run_package.py nora --user "Your Nomi.ai Name" --dry-run
-python examples/run_package.py nora --user "Your Nomi.ai Name"
-python examples/run_package.py nora --status
 ```
 
-The live command requires NOMI_API_KEY. It processes both Knowledge files and all ten journals continuously. Choose either the staged route or this full run to avoid duplicates. For an existing run, retain the original inputs and checkpoint.
+The package runner currently places all twelve inputs in one destination. Use two separate uploads for the recommended sequence. Keep the original inputs and checkpoint for any upload already in progress.
 
 The service manual describes NORA's story world. Her hardware, network features and maintenance procedures are narrative details. The package does not activate phone or device controls.
 
-**The runner leaves the mind map to you.** Complete steps 4 and 5 above after the live run finishes.
+**Install the mind map manually.** Complete steps 4 and 5 after the room upload finishes.
