@@ -1,20 +1,25 @@
 {
   "manifest_version": 3,
-  "name": "Chat Bridge",
-  "version": "0.4.3",
-  "description": "Connect chats, join Nomi rooms, or send automatic ChatGPT heartbeats with sleep controls.",
+  "name": "AI Bridge",
+  "version": "1.0.44",
+  "description": "AI-controlled conversation bridge with existing Nomi browser and API-room adapters.",
   "permissions": [
     "storage",
     "alarms",
-    "scripting"
+    "scripting",
+    "tabs"
   ],
-  "host_permissions": ["https://chatgpt.com/*", "https://chat.openai.com/*", "https://nomi.ai/*", "https://*.nomi.ai/*", "https://api.nomi.ai/*"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://nomi.ai/*",
+    "https://*.nomi.ai/*",
+    "https://api.nomi.ai/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },
-  "action": {
-    "default_popup": "popup.html"
-  },
+  "action": {},
   "content_scripts": [
     {
       "matches": [
@@ -28,5 +33,6 @@
       ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "version_name": "1.0.44 - stable ChatGPT turn keys"
 }
