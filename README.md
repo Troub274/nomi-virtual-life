@@ -56,7 +56,6 @@ python examples/run_package.py beth
 python examples/run_package.py chris
 python examples/run_package.py mary
 python examples/run_package.py tammy
-python examples/run_package.py nicole --user "Your Nomi.ai Name"
 python examples/run_package.py mia
 python examples/run_package.py gwen  # asks for the Nomi.ai username
 ```
@@ -77,7 +76,7 @@ The exact pre-v1.1 uploader is preserved at `uploader/archive/nomi-uploader-v1.0
 
 [NORA-07](examples/nora/README.md) follows a bookshop companion through 5,595 memories in ten stages. **Personality concept by ChaosMilkTea.** Create her with a Custom relationship, set her backstory, upload the manual privately, then upload her canon and journals to a room. After the upload finishes, add all 13 mind-map dossiers before talking to NORA. [Download the NORA package](examples/nora/NORA_UPLOADER.zip?raw=true).
 
-[Nicole](examples/nicole/README.md) — 4,100 entries with customer-name substitution and portrait. [Mia](examples/mia/README.md) — 2,000 entries, two portraits, and expanded personal canon. Both include data-only ZIP downloads.
+[Mia](examples/mia/README.md) — 2,000 entries, two portraits, expanded personal canon, and a data-only ZIP download.
 
 [Beth](examples/beth/README.md) includes 565 journal entries, ready-to-use uploader inputs,
 and a [data-only ZIP](examples/beth/BETH_UPLOADER.zip). Character references and the portrait

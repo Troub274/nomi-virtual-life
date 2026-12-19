@@ -8,9 +8,9 @@
 
 [NORA-07](nora/README.md) follows a bookshop companion through 5,595 memories in ten stages. **Personality concept by ChaosMilkTea.** Create her with a Custom relationship, set her backstory, upload the manual privately, then upload her canon and journals to a room. After the upload finishes, add all 13 mind-map dossiers before talking to NORA. [Download the NORA package](nora/NORA_UPLOADER.zip?raw=true).
 
-[Nicole](nicole/README.md) has 4,100 entries; [Mia](mia/README.md) has 2,000 entries and expanded personal records.
+[Mia](mia/README.md) has 2,000 entries and expanded personal records.
 
-Beth, Chris, Nicole, Mia and NORA include data-only ZIPs; all packages provide ordered input lists and the current uploader configuration.
+Beth, Chris, Mia and NORA include data-only ZIPs; all packages provide ordered input lists and the current uploader configuration.
 
 From the repository root, preview any package:
 
@@ -19,7 +19,6 @@ python examples/run_package.py beth --dry-run
 python examples/run_package.py chris --dry-run
 python examples/run_package.py mary --dry-run
 python examples/run_package.py tammy --dry-run
-python examples/run_package.py nicole --user "Your Nomi.ai Name" --dry-run
 python examples/run_package.py mia --dry-run
 # Gwen package is NOT ready to run yet: original 2006 and 2011 inputs are still missing from GitHub.
 ```
