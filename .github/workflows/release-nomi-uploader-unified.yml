@@ -118,7 +118,7 @@ jobs:
           pattern: uploader-*
           merge-multiple: true
           path: dist
-      - name: Publish 1.4i.11 production release with all platforms
+      - name: Publish 1.4i.12 production release with all platforms
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -134,7 +134,7 @@ jobs:
           test -s dist/NomiUploader-macOS-x86_64.zip
           test -s dist/NomiUploader-Python-CLI.zip
           test -s dist/AI-Bridge-1.0.45.zip
-          tag=nomi-uploader-v1.4i.11
+          tag=nomi-uploader-v1.4i.12
           if gh release view "$tag" >/dev/null 2>&1; then
             released_sha=$(gh api "repos/${{ github.repository }}/commits/$tag" --jq '.sha')
             if [ "$released_sha" != "${{ github.sha }}" ]; then
@@ -144,5 +144,5 @@ jobs:
             gh release upload "$tag" dist/NomiUploader-Windows.zip dist/NomiUploader-Linux-x86_64.tar.gz dist/NomiUploader-macOS-arm64.zip dist/NomiUploader-macOS-x86_64.zip dist/NomiUploader-Python-CLI.zip dist/AI-Bridge-1.0.45.zip --clobber
             gh release edit "$tag" --notes-file uploader/RELEASE.md
           else
-            gh release create "$tag" dist/NomiUploader-Windows.zip dist/NomiUploader-Linux-x86_64.tar.gz dist/NomiUploader-macOS-arm64.zip dist/NomiUploader-macOS-x86_64.zip dist/NomiUploader-Python-CLI.zip dist/AI-Bridge-1.0.45.zip --target "${{ github.sha }}" --title "Nomi Uploader 1.4i.11" --notes-file uploader/RELEASE.md
+            gh release create "$tag" dist/NomiUploader-Windows.zip dist/NomiUploader-Linux-x86_64.tar.gz dist/NomiUploader-macOS-arm64.zip dist/NomiUploader-macOS-x86_64.zip dist/NomiUploader-Python-CLI.zip dist/AI-Bridge-1.0.45.zip --target "${{ github.sha }}" --title "Nomi Uploader 1.4i.12" --notes-file uploader/RELEASE.md
           fi

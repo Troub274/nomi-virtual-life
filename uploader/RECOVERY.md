@@ -3,7 +3,7 @@
 **Quick lookup:** [Error → Recovery Command Quick Reference](ERROR_RECOVERY_QUICK_REFERENCE.md) — symptom-to-command table, checkpoint inspection, and tested incident examples.
 
 
-**Applies to:** Nomi Uploader 1.4i.11, repository `Troub274/nomi-virtual-life`, `uploader/nomi-uploader.py` and `uploader/legacy_v085.py`
+**Applies to:** Nomi Uploader 1.4i.12, repository `Troub274/nomi-virtual-life`, `uploader/nomi-uploader.py` and `uploader/legacy_v085.py`
 
 **Prepared:** October 13, 2026  
 **Updated:** December 12, 2026
@@ -111,6 +111,21 @@ python uploader/nomi-uploader.py --resume --replace-room-on-resume \
 
 The procedures below document historical incidents and advanced recovery
 flags. Prefer the GUI controls for ordinary use.
+
+## Automatic recovery of private reflection replies
+
+When uploading to a room with **Reply destination → Private chat**, the
+uploader automatically resumes the reply phase after an HTTP 5xx response,
+with up to three additional attempts per reflection. After three failed
+resumes it stops for review. A successful reply resets the retry budget.
+Automatic retries can duplicate the private reflection prompt; confirmed room
+content is never resent. Pause stops before the next automatic retry.
+
+This setting is enabled by default. Disable **Destination → Auto-resume
+private replies on HTTP 5xx** or pass `--no-auto-resume-private-5xx` in the CLI.
+Other ambiguous errors and previously interrupted uncertain replies retain the
+normal recovery review. Room replies and direct private-content uploads are
+unaffected.
 
 ## Private-chat content uploads
 
@@ -311,7 +326,7 @@ The current implementation writes `reply_uncertain` when a reply request returns
 - `reply_recovery_authorized`: recorded when recovery of a pending reflection has been authorized.
 - `reply_uncertain`: unsuccessful reply-request result recorded after the retry function exits.
 - `send_retry_authorized`: operator consent to resend one attempted but unconfirmed content POST, accepting remote duplication risk.
-- `reply_operator_override`: operator consent to retry a recorded ambiguous reply request using `--recover-uncertain-reply`.
+- `reply_operator_override`: authorization to retry a recorded ambiguous reply request using `--recover-uncertain-reply` or the enabled private-reflection HTTP 5xx auto-resume setting.
 
 The current implementation constructs completed/attempted sets from checkpoint events. It does not blindly re-POST already confirmed messages.
 
@@ -331,7 +346,7 @@ The current implementation constructs completed/attempted sets from checkpoint e
 | `Manifest changed` | Inputs/options no longer reproduce original plan | Restore originals; do not bypass validation |
 | `Uncertain send/reply request(s)` | A pending attempt lacks a durable confirmation or approved recovery | Investigate exact `(pass,index)` |
 
-**Retry timing:** The first reply wait starts at 2 seconds, then adds 0.5 seconds per retry, capped at 30 seconds. For later prompts the average elapsed time to a valid reply sets the initial delay (0.25–30 seconds); each retry adds one quarter of that starting delay. The average resets on resume. Retry and wait limits and handling of ambiguous responses are unchanged.
+**Retry timing:** The first reply wait starts at 2 seconds, then adds 0.5 seconds per retry, capped at 30 seconds. For later prompts the average elapsed time to a valid reply sets the initial delay (0.25–30 seconds); each retry adds one quarter of that starting delay. The average resets on resume. The separate private-reflection HTTP 5xx auto-resume setting allows up to three additional attempts after this retry function returns a server error.
 
 ## 7. Routine interruption and resume
 

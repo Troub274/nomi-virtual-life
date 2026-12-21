@@ -22,7 +22,7 @@ from collections import deque
 from functools import wraps
 from pathlib import Path
 
-GUI_VERSION = "1.4i.11"
+GUI_VERSION = "1.4i.12"
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
 UPLOADER = ROOT / "uploader" / "nomi-uploader.py"

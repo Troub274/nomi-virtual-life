@@ -4,7 +4,7 @@
 
 ## Download / install (no terminal, no Python required)
 
-1. Visit the [Windows 1.4i.11 download page](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.11).
+1. Visit the [Windows 1.4i.12 download page](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.12).
 2. Under **Assets**, download **NomiUploader-Windows.zip**.
 3. Extract the ZIP into a normal folder.
 4. Open **NomiUploader.exe**. Do **not** open `index.html`.

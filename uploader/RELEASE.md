@@ -1,12 +1,12 @@
-# Nomi Uploader 1.4i.11
+# Nomi Uploader 1.4i.12
 
-- New room and private-chat uploads default to a 990-character message budget, including framing. The configured API ceiling is 1,000 characters. Existing checkpoints retain their original plans and limits.
-- AI Bridge 1.0.45 uses the current Direct CLI from the development branch, with a 990-character budget across Direct, Group and API Room modes. Queue framing fits within that budget.
-- Preview, uploader CLI, desktop builds, and the Bridge extension use the updated limits.
+- Private-chat reflection replies during room uploads now automatically resume after HTTP 5xx errors, up to three additional attempts per reflection. A successful reply resets the retry budget; three failed resumes stop for review.
+- Enabled by default. Disable **Destination → Auto-resume private replies on HTTP 5xx** or pass `--no-auto-resume-private-5xx` on the CLI. A retry may duplicate the private reflection prompt, but confirmed room content is never resent.
+- Pause, room replies, direct private-content uploads, message limits, saved chunk boundaries and checkpoint format are unchanged from 1.4i.11. AI Bridge 1.0.45 is bundled unchanged.
 
 ## Downloads
 
-- `AI-Bridge-1.0.45.zip` — updated unpacked browser extension, with installation and CLI guides.
+- `AI-Bridge-1.0.45.zip` — unpacked browser extension, with installation and CLI guides.
 - `NomiUploader-Windows.zip` — Windows GUI plus source CLI.
 - `NomiUploader-Linux-x86_64.tar.gz` — Linux GUI plus source CLI.
 - `NomiUploader-macOS-arm64.zip` — Apple Silicon macOS GUI plus source CLI.

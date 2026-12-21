@@ -1,5 +1,11 @@
 # Nomi Uploader changelog
 
+## 1.4i.12 — 2026-12-21
+
+- Private-chat reflection replies during room uploads automatically resume after HTTP 5xx errors, up to three additional attempts per reflection. A successful reply resets the retry budget; three failed resumes stop for review.
+- Enabled by default. Turn off **Destination → Auto-resume private replies on HTTP 5xx** or use `--no-auto-resume-private-5xx` in the CLI.
+- Automatic retries can repeat the private reflection prompt, but never resend confirmed room content. Pause, room replies, direct private-content uploads, saved chunk boundaries, and checkpoint format are unchanged.
+
 ## 1.4i.11 — 2026-12-18
 
 - New room and private-chat uploads default to a 990-character message budget, including framing. The configured API ceiling is 1,000 characters. Existing checkpoints retain their original plans and limits.
