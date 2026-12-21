@@ -51,7 +51,7 @@ class API:
         self._checkpoint_lock = threading.Lock()
         self._checkpoint_cache = None
         self._checkpoint_module = None
-        self.project = {"queue": [], "nomi": "", "process": 5, "reply_wait": 900, "header_every": 0, "header_text": "", "reply_prompt": "", "reply_destination": "room", "user_name": ""}
+        self.project = {"queue": [], "nomi": "", "process": 5, "reply_wait": 900, "header_every": 0, "header_text": "", "reply_prompt": "", "reply_destination": "room", "auto_resume_private_5xx": True, "user_name": ""}
         if CONFIG.exists():
             try: self.project.update(json.loads(CONFIG.read_text(encoding="utf-8")))
             except (OSError, ValueError): pass
@@ -594,6 +594,9 @@ class API:
         directory = checkpoint.parent
         directory.mkdir(parents=True, exist_ok=True)
         args = [*args, "--plan-output", str(directory / "plan.json")]
+        if "--dry-run" not in args:
+            args.append("--auto-resume-private-5xx" if self.project.get("auto_resume_private_5xx", True)
+                        else "--no-auto-resume-private-5xx")
         self.operation = "preview" if "--dry-run" in args else "upload"
         self.pause_requested = False
         env = os.environ.copy()

@@ -89,6 +89,7 @@ class StateMachineTests(unittest.TestCase):
 
     def test_private_no_reply_requires_explicit_recovery_without_resending_content(self):
         args = self.args()
+        args.auto_resume_private_5xx = False
         args.reply_destination = "private"
         failing = FakeNomi()
         delegate = FakeNomi()
@@ -114,6 +115,73 @@ class StateMachineTests(unittest.TestCase):
         first_prompt = next(r for r in history if r.get("event") == "reply_committed")["prompt"]
         self.assertEqual(delegate.calls[0], ("/nomis/beth-id/chat", "POST", {"messageText": first_prompt}))
         self.assertFalse(any(c[0].endswith("/chat/request") for c in delegate.calls))
+
+    def test_private_5xx_auto_resume_default_and_reset_per_reply(self):
+        args = self.args()
+        args.reply_destination = "private"
+        fake = FakeNomi()
+        successes = {}
+        original = fake.api
+        def api(path, method="GET", payload=None):
+            if path != "/nomis/beth-id/chat":
+                return original(path, method, payload)
+            fake.calls.append((path, method, payload))
+            prompt = payload["messageText"]
+            successes[prompt] = successes.get(prompt, 0) + 1
+            if successes[prompt] <= 3:
+                return 502, {"error": "gateway"}
+            return 200, {"replyMessage": {"text": "Recovered"}}
+        with patch.object(fake, "api", side_effect=api), patch.object(u.time, "sleep"):
+            self.run_upload(fake, args)
+        events = u.records(self.checkpoint)
+        self.assertEqual(len(successes), 2)
+        self.assertEqual(list(successes.values()), [4, 4])
+        self.assertEqual(sum(e["event"] == "reply_committed" for e in events), 2)
+        self.assertEqual([e["auto_resume_attempt"] for e in events if "auto_resume_attempt" in e], [1, 2, 3, 1, 2, 3])
+        room_sends = [c for c in fake.calls if c[0] == "/rooms/room-001/chat"]
+        self.assertEqual(len(room_sends), sum(e["event"] == "confirmed" for e in events))
+
+    def test_private_5xx_stops_after_three_failed_resumes(self):
+        args = self.args()
+        args.reply_destination = "private"
+        fake, delegate = FakeNomi(), FakeNomi()
+        with patch.object(fake, "api", side_effect=self.private_api(delegate, "NoReply")), patch.object(u.time, "sleep"):
+            with self.assertRaisesRegex(RuntimeError, "3 failed attempts"):
+                self.run_upload(fake, args)
+        self.assertEqual(sum(c[0] == "/nomis/beth-id/chat" for c in delegate.calls), 4)
+        self.assertEqual(u.checkpoint_summary(self.checkpoint)["state"], "AMBIGUOUS_REPLY")
+        self.assertFalse(self.completion.exists())
+
+    def test_private_non_5xx_does_not_auto_resume(self):
+        args = self.args()
+        args.reply_destination = "private"
+        fake = FakeNomi()
+        original = fake.api
+        def api(path, method="GET", payload=None):
+            if path != "/nomis/beth-id/chat":
+                return original(path, method, payload)
+            fake.calls.append((path, method, payload))
+            return 403, {"error": "forbidden"}
+        with patch.object(fake, "api", side_effect=api):
+            with self.assertRaisesRegex(RuntimeError, "outcome uncertain"):
+                self.run_upload(fake, args)
+        self.assertEqual(sum(c[0] == "/nomis/beth-id/chat" for c in fake.calls), 1)
+
+    def test_private_5xx_pause_prevents_auto_resume(self):
+        args = self.args()
+        args.reply_destination = "private"
+        fake, delegate = FakeNomi(), FakeNomi()
+        delegate_api = self.private_api(delegate, "NoReply")
+        def api(path, method="GET", payload=None):
+            result = delegate_api(path, method, payload)
+            if path == "/nomis/beth-id/chat":
+                Path(str(self.checkpoint)+".pause").touch()
+            return result
+        with patch.object(fake, "api", side_effect=api):
+            self.run_upload(fake, args)
+        self.assertEqual(sum(c[0] == "/nomis/beth-id/chat" for c in delegate.calls), 1)
+        self.assertEqual(u.records(self.checkpoint)[-1]["event"], "paused")
+        self.assertFalse(self.completion.exists())
 
     def test_private_readiness_retries_only_the_private_prompt(self):
         responses = [(409, {"error": {"type": "NomiStillResponding"}}),
@@ -223,6 +291,7 @@ class StateMachineTests(unittest.TestCase):
 
     def test_verified_existing_private_reply_resumes_without_resending_prompt(self):
         args=self.args()
+        args.auto_resume_private_5xx=False
         args.reply_destination="private"
         failed,delegate=FakeNomi(),FakeNomi()
         with patch.object(failed,"api",side_effect=self.private_api(delegate,"NoReply")):
@@ -422,6 +491,7 @@ class StateMachineTests(unittest.TestCase):
         fake = FakeNomi(fail_reply=True)
         with self.assertRaises(RuntimeError):
             self.run_upload(fake, self.args())
+        self.assertEqual(len(fake.calls_to("/chat/request")), 1)
         events = u.records(self.checkpoint)
         self.assertTrue(any(e["event"]=="reply_attempt" for e in events))
         second = FakeNomi()

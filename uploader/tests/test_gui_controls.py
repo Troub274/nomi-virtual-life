@@ -69,11 +69,15 @@ const manual = html.match(/async function manualRestart\(\)\{[\s\S]*?\n\}/)[0];
     html.match(/function editSettings\(\)\{[\s\S]*?\n\}/)[0],settings);
   settings.draw();
   assert.equal(inputs.replyDestination.value,"room");
+  assert.equal(inputs.autoResumePrivate5xx.checked,true);
   inputs.replyDestination.value="private";
+  inputs.autoResumePrivate5xx.checked=false;
   settings.editSettings();
   assert.equal(settings.project.reply_destination,"private");
+  assert.equal(settings.project.auto_resume_private_5xx,false);
   settings.draw();
   assert.equal(inputs.replyDestination.value,"private");
+  assert.equal(inputs.autoResumePrivate5xx.checked,false);
 })().catch(error=>{console.error(error);process.exit(1)});
 """
         result = subprocess.run([node, "-", str(html)], input=script, text=True,

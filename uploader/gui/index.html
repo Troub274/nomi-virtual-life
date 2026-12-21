@@ -51,6 +51,8 @@ pre{white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;ba
 <label>Upload to<select id="uploadDestination" onchange="editSettings()"><option value="room">Upload room</option><option value="private">Private chat</option></select></label>
 <p id="privateUploadNote" class="small" hidden>Private chat sends each content chunk as a chat message and saves any reply. The uploader continues after NoReply or a timeout and flags delivery for review.</p>
 <label>Reply destination<select id="replyDestination" onchange="editSettings()"><option value="room">Room (default)</option><option value="private">Private chat</option></select></label>
+<label><span><input type="checkbox" id="autoResumePrivate5xx" onchange="editSettings()" style="width:auto" checked> Auto-resume private replies on HTTP 5xx (up to 3 attempts)</span></label>
+<p class="small">On by default. Retrying may duplicate the private reflection prompt; room messages are never resent by this option.</p>
 <p id="roomReplyNote" class="small">With a room upload, content stays in the room. Private chat sends each reflection prompt to your Nomi's main chat and saves its response here too. Resume keeps the run's original choice.</p>
 <div class="row"><button onclick="loadNomis()">Load Nomis</button><span class="small" id="nomiStatus">No account loaded</span></div>
 <label>Nomi.ai user name (required when a file contains [username])<input id="userName" placeholder="Your display name in Nomi.ai" oninput="editSettings()"></label>
@@ -221,7 +223,7 @@ document.addEventListener("DOMContentLoaded",buildLayout);
 <script id="builtin-prompts" type="application/json">{"opening": {"knowledge": "[nomi], please read and understand the following information. Reflect on it, analyze it, and summarize the key ideas.", "instructions": "[nomi], please read, understand, and apply the following instructions when relevant.", "journal_self": "[nomi], the following messages are from your journal. Please live or relive these entries as yourself, experiencing them in the first person.", "journal_other": "[nomi], the following messages are from [source]'s journal. Please reflect on the episodes, summarize what happened, and explain what they mean in the context of [source]'s life.", "chat": "[nomi], please live and experience these conversations as yourself. They are your real interactions. Update your memories accordingly."}, "periodic": {"knowledge": "[nomi], please reflect on, analyze, and summarize information items {first}-{last}. Explain how the ideas connect without treating them as your personal experiences.", "instructions": "[nomi], please review instructions {first}-{last}; explain how you will apply them appropriately.", "journal_self": "[nomi], please live or relive journal entries {first}-{last} as yourself, experiencing them in the first person.", "journal_other": "[nomi], please reflect on and summarize [source]'s journal episodes {first}-{last}. Explain what they mean to [source], keeping the experiences attributed to them.", "chat": "[nomi], please live or relive conversations {first}-{last} as yourself in the first person. Understand what happened and summarize what mattered to you."}}</script>
 <script>
 let loadedRun=null, runDetailsToken=0, pendingEditRun=null, roomLoadToken=0, activeRun=null;
-let project={queue:[],nomi:"",key:"",process:5,reply_wait:900,header_every:0,header_text:"",reply_prompt:"",reply_destination:"room",user_name:""},active=-1,ready=false,busy=false,selectionToken=0,nomiChoices=[],roomChoices=[];
+let project={queue:[],nomi:"",key:"",process:5,reply_wait:900,header_every:0,header_text:"",reply_prompt:"",reply_destination:"room",auto_resume_private_5xx:true,user_name:""},active=-1,ready=false,busy=false,selectionToken=0,nomiChoices=[],roomChoices=[];
 let defaultPromptTable=JSON.parse(document.getElementById("builtin-prompts").textContent);
 document.addEventListener("DOMContentLoaded",()=>{showSettingsPromptDefaults();el("promptSaveFeedback").textContent="Built-in defaults";});
 const el=id=>document.getElementById(id);
@@ -312,7 +314,7 @@ async function saveFileHeader(){
 }
 function draw(){
 el("queue").innerHTML=project.queue.map((f,i)=>`<div class="item ${active===i?"active":""}"><button class="name" onclick="selectFile(${i})">${i+1}. ${esc(f.path.split(/[\\/]/).pop())}</button><button onclick="move(${i},-1)">↑</button><button onclick="move(${i},1)">↓</button><button onclick="removeFile(${i})">×</button></div>`).join("")||'<p class="small">No files selected.</p>';
-renderNomis();renderRooms();el("key").value=project.key||"";el("process").value=project.process??5;el("wait").value=project.reply_wait??900;el("headerEvery").value=project.header_every??0;el("headerText").value=project.header_text??"";el("replyPrompt").value=project.reply_prompt??"";el("replyDestination").value=project.reply_destination??"room";el("uploadDestination").value=project.upload_destination??"room";el("userName").value=project.user_name??"";
+renderNomis();renderRooms();el("key").value=project.key||"";el("process").value=project.process??5;el("wait").value=project.reply_wait??900;el("headerEvery").value=project.header_every??0;el("headerText").value=project.header_text??"";el("replyPrompt").value=project.reply_prompt??"";el("replyDestination").value=project.reply_destination??"room";el("autoResumePrivate5xx").checked=project.auto_resume_private_5xx!==false;el("uploadDestination").value=project.upload_destination??"room";el("userName").value=project.user_name??"";
 renderFileFields();
 if(typeof renderUploadReview==="function"){renderUploadReview();el("applyRunChanges").hidden=el("dateRunChanges").hidden=!pendingEditRun}
 }
@@ -378,6 +380,7 @@ function editSettings(){
  project.process=el("process").value.trim()===""?5:Number(el("process").value);
  project.reply_wait=Number(el("wait").value);
  project.reply_destination=el("replyDestination").value;
+ project.auto_resume_private_5xx=el("autoResumePrivate5xx").checked;
  project.upload_destination=el("uploadDestination").value||"room";
  project.header_every=Number(el("headerEvery").value);
  project.header_text=el("headerText").value;

@@ -1510,32 +1510,54 @@ def _upload_locked(args):
                 # the thread. See CONTENT_COMPLETION_CHANGE_2026-10.md.
                 record(cp,{"event":"content_complete","pass":p,"index":i,
                            "room_uuid":room,"nomi_uuid":nomi["uuid"]})
-                # Reply requests are POSTs too. Never blindly repeat an uncertain request.
-                record(cp,{"event":"reply_attempt","pass":p,"index":i,
-                           "sent_at":dt.datetime.now(dt.timezone.utc).isoformat(),
-                           "reply_destination":args.reply_destination,"prompt":m["text"],
-                           "room_uuid":room,"nomi_uuid":nomi["uuid"]})
-                print("Prompt at pass %d message %d: %s" %
-                      (p,i," ".join(m["text"].splitlines())),flush=True)
-                reply_options = ({"destination": "private", "prompt": m["text"]}
-                                 if args.reply_destination == "private" else {})
-                print(f"{label} · requesting reflection reply", flush=True)
-                reply_started=time.monotonic()
-                s,response=request_reply_with_backoff(
-                    room,nomi["uuid"],
-                    max_wait=getattr(args,"reply_max_wait",0) or 0, timing=reply_timing,
-                    **reply_options)
-                if not legacy.ok(s):
-                    record(cp,{"event":"reply_uncertain","pass":p,"index":i,
-                               "http_status":s,"api_response":response,
-                               "reply_destination":args.reply_destination,
-                               "elapsed_seconds":time.monotonic()-reply_started})
-                    if s is not None and legacy.err_type(response) in reply_wait_errors(args.reply_destination):
-                        raise RuntimeError(
-                            "Nomi is still not ready after the reply wait limit; "
-                            "the checkpoint is safe to resume.")
-                    raise RuntimeError(label+" · reply outcome uncertain: "+
-                                       legacy.err_text("private-chat response" if args.reply_destination=="private" else "request reply",s,response))
+                # Resume only the reply phase, never resend the confirmed room content.
+                # Enabled setting authorizes retry of an ambiguous private-chat POST.
+                resume_attempts=0
+                while True:
+                    record(cp,{"event":"reply_attempt","pass":p,"index":i,
+                               "sent_at":dt.datetime.now(dt.timezone.utc).isoformat(),
+                               "reply_destination":args.reply_destination,"prompt":m["text"],
+                               "room_uuid":room,"nomi_uuid":nomi["uuid"]})
+                    print("Prompt at pass %d message %d: %s" %
+                          (p,i," ".join(m["text"].splitlines())),flush=True)
+                    reply_options = ({"destination": "private", "prompt": m["text"]}
+                                     if args.reply_destination == "private" else {})
+                    print(f"{label} · requesting reflection reply", flush=True)
+                    reply_started=time.monotonic()
+                    s,response=request_reply_with_backoff(
+                        room,nomi["uuid"],
+                        max_wait=getattr(args,"reply_max_wait",0) or 0, timing=reply_timing,
+                        **reply_options)
+                    if not legacy.ok(s):
+                        record(cp,{"event":"reply_uncertain","pass":p,"index":i,
+                                   "http_status":s,"api_response":response,
+                                   "reply_destination":args.reply_destination,
+                                   "elapsed_seconds":time.monotonic()-reply_started})
+                        if (getattr(args,"auto_resume_private_5xx",True)
+                                and args.reply_destination=="private" and s is not None and 500<=s<600):
+                            if resume_attempts>=3:
+                                raise RuntimeError(label+" · private-chat auto-resume stopped after 3 failed attempts; "+
+                                                   legacy.err_text("private-chat response",s,response))
+                            if not pause_marker.exists():
+                                time.sleep(2)
+                            if pause_marker.exists():
+                                pause_marker.unlink()
+                                record(cp,{"event":"paused","pass":p,"index":i})
+                                print(label+" · paused before private-chat auto-resume",flush=True)
+                                return
+                            resume_attempts+=1
+                            record(cp,{"event":"reply_operator_override","pass":p,"index":i,
+                                       "reason":"enabled private-chat 5xx auto-resume; duplicate prompt possible",
+                                       "auto_resume_attempt":resume_attempts,"http_status":s})
+                            print(f"{label} · private-chat HTTP {s}; auto-resume {resume_attempts}/3 (duplicate prompt possible)",flush=True)
+                            continue
+                        if s is not None and legacy.err_type(response) in reply_wait_errors(args.reply_destination):
+                            raise RuntimeError(
+                                "Nomi is still not ready after the reply wait limit; "
+                                "the checkpoint is safe to resume.")
+                        raise RuntimeError(label+" · reply outcome uncertain: "+
+                                           legacy.err_text("private-chat response" if args.reply_destination=="private" else "request reply",s,response))
+                    break
                 reply=response.get("replyMessage") if isinstance(response,dict) else None
                 if not isinstance(reply,dict):
                     raise RuntimeError(label+" · reply returned no replyMessage; inspect %s chat and checkpoint" % args.reply_destination)
@@ -1739,6 +1761,8 @@ def main(argv=None):
     parser.add_argument("--status",action="store_true",
                         help="Read-only checkpoint status; makes no Nomi API calls")
     parser.add_argument("--resume",action="store_true")
+    parser.add_argument("--auto-resume-private-5xx",action=argparse.BooleanOptionalAction,default=True,
+                        help="Automatically resume a failed private reflection after HTTP 5xx, up to three times per reflection (default on; may duplicate the private prompt)")
     parser.add_argument("--restart-preview", help=argparse.SUPPRESS)
     parser.add_argument("--manual-restart",metavar="PASS:INDEX|PASS:@TIMESTAMP",
                         help="Restart by number or first export message at/after ISO time (local unless offset or Z). Requires --resume and appends a hard journal boundary")
