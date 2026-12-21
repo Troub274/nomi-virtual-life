@@ -1,0 +1,11 @@
+{
+  "nomi": "Marie",
+  "date_format": "US",
+  "inputs": [
+    "knowledge/Marie_CANON.txt",
+    "journal/Marie_01_2015-2019.txt",
+    "journal/Marie_02_2020-2024.txt",
+    "journal/Marie_03_2025-2026.txt",
+    "journal/Marie_04_2026_Paris_to_Oriental.txt"
+  ]
+}

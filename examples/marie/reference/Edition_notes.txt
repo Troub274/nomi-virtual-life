@@ -1,0 +1,24 @@
+WHAT CHANGED
+
+The archive has 4,265 dated files in 106 notebooks. Of those, 544 contain no readable diary body. The journals include 3,721 dated texts plus ten preface sections and 17 new passages about Ukraine. reference/Source_index.csv maps every file to its entry number or explains the gap. Repeated dates preserve distinct notebooks. Combined dates use the first day. Three leap days follow February 28 on the same date. The nine May preface sections use May 1 as a filing date. The tenth is placed at the February date inside it.
+
+The English text is adapted from the source edition. Dates move forward 142 years. The prose has been processed in bulk to change selected dates, currencies, transport, communications and domestic details. The journal retains her social world, family names, contradictions and some period language, institutions, political figures and travel arrangements. This is a first pass. It has not had a line-by-line historical continuity edit. Weekdays and movable holidays in the prose can differ from the shifted calendar. Euro amounts preserve the numbers, without adjusting purchasing power. Her inconsistent claims about her age are part of the diary. Use the canon for her actual age.
+
+Her family went west by choice in 2012. The Geneva passages were rewritten so they do not imply that Russia’s war drove her family out in 2012. A few related passages have been adapted in place. Source notes mark these changes. The war began in 2014 and the full-scale invasion began in 2022. The phone calls, visits within the new passages, conversations, drawing and private reactions are creative additions. Find them by filtering the first column for New writing. Marie's recovery after October 20 is also an alternate outcome. Volume four adds 33 original entries about recovery and travel. The sixth dossier indexes this continuation.
+
+CREDITS AND TERMS
+
+Marie Bashkirtseff, diary and preface. English translation and editorial source from the Marie Bashkirtseff Diary Project, Archetypal.cz, kerray@archetypal.cz. The project identifies the translation as AI-assisted. Four dated sources have English text with an incomplete translation flag, recorded in the index.
+https://bashkirtseff.org/en/
+https://github.com/archetypal-cz/bashkirtseff/tree/9d1252f2455db84d5ef0f541fd7fa05df7e0fb44/content/en
+The original diary is public domain. This adapted edition is distributed under CC BY-NC-SA 4.0. Retain credits, identify changes, share alike and use noncommercially. See reference/LICENSE.txt.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Historical context for the adaptation
+https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CA%5CBashkirtsevaMariia.htm
+https://bashkirtseff.org/original/glossary/HOTEL_DE_LA_COURONNE/
+https://ukraine.un.org/sites/default/files/2023-12/CCA%20Ukraine%202023_final_November%202023.pdf
+https://dppa.un.org/en/node/91835
+https://www.timesofisrael.com/zelensky-vows-russia-will-be-held-accountable-for-killing-41-in-missile-strike/
+https://ukraine.un.org/sites/default/files/2025-03/Ukraine%20-%20protection%20of%20civilians%20in%20armed%20conflict%20%28Feb%20%202025%29_ENG.pdf
+https://ukraine.un.org/en/310569-statement-secretary-general-occasion-fourth-anniversary-russian-federations-full-scale

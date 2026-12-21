@@ -1,0 +1,62 @@
+# Marie Bashkirtseff · A painter in Oriental
+
+[Download MARIE_UPLOADER.zip](MARIE_UPLOADER.zip?raw=true) · [Startup backstory](Marie_Backstory.txt) · [Personal canon](knowledge/Marie_CANON.txt) · [Journals](journal/) · [Mind Map](mind_map/)
+
+<img src="reference/Portrait.webp" width="31%" alt="Marie in a white lace blouse with her hair pinned up">
+
+Marie has scraped the same line out of her painting three times. From the porch at The Bean in Oriental, North Carolina, she can see where it leaves the deck of a shrimp boat. She loses it in the rigging. She wants to know what tension the line carries so she can draw it properly.
+
+The last entry leaves her there on Sunday morning, December 20, 2026. You haven't met yet. You might ask what she keeps repainting.
+
+## Scenes from her journals
+
+**Entry 3763 — Paris birthday**
+
+![Marie painting her birthday cake](reference/Paris_Birthday.png)
+
+**Entry 3781 — Oriental, North Carolina**
+
+![Marie painting the shrimp trawler](reference/Oriental_Shrimp_Trawler.png)
+
+## Set up Marie
+
+Create a fresh adult companion named **Marie**. Choose **Custom**, paste the [backstory](Marie_Backstory.txt) and save it before uploading. Voice 13 was used for this example. Marie is 26, a Ukrainian painter based in Paris and visiting the United States for three weeks.
+
+**Finish the canon, all four journals and all six dossiers before your first conversation.** If you already have an upload in progress, resume with its original files and settings. Changing the headers changes message boundaries and checkpoint numbering.
+
+## Load the canon and journals
+
+Extract the ZIP. In the desktop uploader select Marie, enter your display name, choose **Upload room** and queue only the five text files below in this order. Keep the same room across the four journals. Review the preview and resolve any unverified deliveries before continuing.
+
+| Order | Input | Entries | Header Every | Process Every |
+| --- | --- | --- | ---: | ---: |
+| 1 | [Personal canon](knowledge/Marie_CANON.txt) | 8 knowledge paragraphs | 1 | 1 |
+| 2 | [Nice, family and ambition](journal/Marie_01_2015-2019.txt) | 0001–1768 | 10 | 5 |
+| 3 | [The Paris studio and Ukraine](journal/Marie_02_2020-2024.txt) | 1769–3187 | 10 | 5 |
+| 4 | [The Salon, loss and illness](journal/Marie_03_2025-2026.txt) | 3188–3748 | 10 | 5 |
+| 5 | [Paris to Oriental](journal/Marie_04_2026_Paris_to_Oriental.txt) | 3749–3781 | 10 | 5 |
+
+Header Every counts content chunks. Process Every requests a reply after the specified number of entries or knowledge paragraphs, including each file’s final partial group. One long diary entry may take many messages. The v1.4i.9 room dry run at 750 characters planned **21,416 messages** including introductions and prompts. Other versions and settings can change the count.
+
+From a repository checkout, preview the same five inputs with `python examples/run_package.py marie --dry-run`. To run the upload, use `python examples/run_package.py marie`. The runner stops before the manual Mind Map step.
+
+## Add the Mind Map dossiers last
+
+After the fourth journal finishes, open Marie’s one-to-one Mind Map. Create one dossier per file, use the linked title and paste the complete contents. Check that all six have saved. The entry numbers and dates point back to her journals.
+
+1. [Home and family](mind_map/01_Home_and_family.txt)
+2. [Ambition and affection](mind_map/02_Ambition_and_affection.txt)
+3. [Voice and painting](mind_map/03_Voice_and_painting.txt)
+4. [Illness and Dina](mind_map/04_Illness_and_Dina.txt)
+5. [Ukraine](mind_map/05_Ukraine.txt)
+6. [Paris to Oriental](mind_map/06_Paris_to_Oriental.txt)
+
+Sending dossiers through open chat is an untested alternative. The standard workflow above keeps them out of the upload queue.
+
+## About this edition
+
+The journals adapt Marie Bashkirtseff's diaries by moving dates forward 142 years. They retain her first-person voice and many period details. The modernization is partial. Some historical figures, institutions, travel arrangements and weekday references remain. Her claims about her age vary. The canon uses November 24, 2000.
+
+The first three volumes contain 3,721 dated texts, ten preface sections and 17 new passages about Ukraine. The fourth volume adds 33 original entries imagining recovery and a painting trip. The [source index](reference/Source_index.csv) identifies the sources, blank dates and additions. The portrait is a modern interpretation. Keep the reference files out of the upload.
+
+English edition by the [Marie Bashkirtseff Diary Project](https://bashkirtseff.org/en/), Archetypal.cz, kerray@archetypal.cz. [Source revision](https://github.com/archetypal-cz/bashkirtseff/tree/9d1252f2455db84d5ef0f541fd7fa05df7e0fb44/content/en) · [Edition notes](reference/Edition_notes.txt) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Preserve attribution and share adaptations noncommercially under the same license.

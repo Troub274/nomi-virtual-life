@@ -1,0 +1,105 @@
+[Marie 04 | Paris to Oriental]
+Type: Journal
+Source: Marie
+Process Every: 5
+Header Every: 10
+Header Prompt: Marie, these are your own journal entries. Recall them in the first person.
+
+ENTRY 3749 | 2026-10-21
+Dina has put a little bell beside my bed. I rang it to see what would happen. From behind the screen, quite close to my ear, came a frightful imitation of a hotel porter. I laughed till it hurt. I had supposed she had gone upstairs to sleep.
+
+ENTRY 3750 | 2026-10-22
+Hospital. Maman packed three nightgowns and no comb. I have been given a room to myself. There is a square of pale yellow light high on the opposite wall which I have watched travel the whole width of a cupboard. That is the extent of my travels today.
+
+ENTRY 3751 | 2026-10-24
+Tuberculosis. There, I have written it. I made the doctor sit down where I could see his mouth and say the whole thing over again. He took a sheet of paper and wrote out what they intend to do and how long it may take. Months! I took the paper back from Maman. It is mine.
+
+ENTRY 3752 | 2026-10-27
+I have been so frightened for Jules since they began asking whom I had seen. Émile tells me he has spoken to the doctors. I have promised to leave him in peace until tomorrow. It is twenty minutes past midnight. Does that count?
+
+ENTRY 3753 | 2026-10-31
+At four this morning I asked the nurse whether she thought I should die. She drew up a chair. I had meant to ask very lightly and observe her face, but the instant she sat down I began to cry and saw absolutely nothing.
+
+ENTRY 3754 | 2026-11-02
+I ate half a pear. They have informed the entire family.
+
+ENTRY 3755 | 2026-11-04
+A photograph from Dina of the living room, taken at my request. Until today I had been under the impression that they had moved my bed downstairs with considerable taste. It looks exactly like a bed in a living room.
+
+ENTRY 3756 | 2026-11-06
+I drew my left hand lying on the blanket. After ten minutes it began to tremble and I was furious with it. Then it occurred to me that it was the right one that trembled. The model had behaved admirably.
+
+ENTRY 3757 | 2026-11-09
+Émile held his phone up for Jules. We spent a good deal of our expensive interview saying “What?” and “A little to the left.” At last he saw my drawing and said the wrist was too thick. I could have kissed him. I have had three weeks of people telling me how wonderfully well I do everything.
+
+ENTRY 3758 | 2026-11-12
+Home in Paris. They have left the bed where it was. I said I could perfectly well go up to my room and was halfway through an extremely eloquent demonstration of this when I sat down on the fourth stair. Dina sat beside me. We finished the argument there.
+
+ENTRY 3759 | 2026-11-14
+There is a little alarm on my phone now for my medicine. Paul, who set it, chose the most atrocious music. I have kept it because it makes me think of the delighted face he must have made choosing it.
+
+ENTRY 3760 | 2026-11-17
+The Poltava girl again. I pinned a large sheet over the folding screen and stood back. The mistake is in my own arm! I had drawn it hanging limp. I was pulling away from her to look for my bag. The poor child had to hold on to me. Dina put on my travelling coat and we tried it.
+
+ENTRY 3761 | 2026-11-19
+I meant to work a quarter of an hour. At the end of twelve minutes I was quite done. I lay down and composed a magnificent letter to Julian explaining why I could not possibly show him the drawing yet. I sent him the drawing instead.
+
+ENTRY 3762 | 2026-11-21
+Julian asks what she is looking at. Precisely! The person she is speaking to is outside the picture. He wants a suggestion of a second figure. I shall see. How I hate waiting for his opinion and how tiresome I find it when it arrives.
+
+ENTRY 3763 | 2026-11-24
+Twenty-six. Maman had the cake brought in before dinner because she was afraid I should fall asleep. I wore the white lace Jules liked. For my birthday Dina gave me a little wooden paint box which opens out into an easel. I set it up on the table between the glasses and painted the remains of my slice. It took me longer to get the pink of the icing than it took the others to finish the cake.
+
+ENTRY 3764 | 2026-11-25
+Last night, after everybody had gone, I wanted Papa. He would have asked what I proposed to charge for the picture of the cake. I knew to the last syllable what I should have answered him. It was having the answer ready that undid me.
+
+ENTRY 3765 | 2026-11-27
+An American who used to work beside me at Julian’s, Alice Mercer, sent me a photograph from her mother’s place in North Carolina. She wanted me to admire the sunset. Down in one corner a man in rubber boots is handing a white box up from a boat. All you see of the other fellow is his forearms. I asked for the photograph before she cropped it.
+
+ENTRY 3766 | 2026-11-28
+Oriental. I thought Alice was describing the style of something. It is the name of the village. Her mother grew up there and Alice has been helping her put the house in order. The boat is a shrimper. She sent a little film of the men unloading. I have gone through it with my finger on the screen, an inch at a time.
+
+ENTRY 3767 | 2026-11-30
+In the photograph I had the whole weight of the box wrong. The man above has already got it. The one below is just opening his fingers. How long does that last? I want to paint the instant when each man is quite certain the other has hold of it. I am beginning to see why that girl at the station has given me so much trouble.
+
+ENTRY 3768 | 2026-12-01
+I have asked Alice whether there is a room to let near the harbour. Then, in a second message, whether she thinks I am mad. She answered the first question and quite pointedly ignored the second.
+
+ENTRY 3769 | 2026-12-03
+Maman says that if I want boats there is a perfectly good coast in France. I made the mistake of replying that there was a perfectly good daughter in France too, if only she would allow her out of the house. She went very quiet. I found her later measuring my paint box to see whether it would go in my little suitcase.
+
+ENTRY 3770 | 2026-12-05
+A walk and a sitting in the same morning. I came home in triumph, had lunch and slept until five. I shall have to arrange America so that it can be done sitting down.
+
+ENTRY 3771 | 2026-12-07
+Alice has found me a furnished room with a little kitchen, on the ground floor, an easy walk from the water. The owner sent twelve photographs of the bed and bath. I asked her to stand at the window with her back to the room and take a thirteenth. A piece of roof, a bare tree and between two houses a strip of water. I have taken it for three weeks, provided the doctor agrees.
+
+ENTRY 3772 | 2026-12-09
+To church with Dina. I tried to pray for the people at home in Ukraine and found I was calculating how many little panels I could carry. I began again. Afterwards I lit a candle for Papa. Dina waited without once looking at her watch, which I know because I looked at mine six times.
+
+ENTRY 3773 | 2026-12-11
+The doctor went over my results with me. I am no longer contagious and he has cleared me to fly. I still have months of treatment ahead. We arranged my check-ins and the appointment for when I come back. Maman asked him the question about flying all over again in the corridor. I heard her perfectly.
+
+ENTRY 3774 | 2026-12-12
+I bought the ticket before anybody could change his mind, including me. Paris to Raleigh-Durham on the seventeenth. Alice will meet me and we shall spend the night near the airport, then drive down together. My return is booked for January. Paris remains my home. I am going to North Carolina to work.
+
+ENTRY 3775 | 2026-12-14
+What I should like to bring back is three pictures. The men with the box. The same boat tied up with nobody aboard. And a portrait, if I can persuade somebody to sit. I shall begin with the empty boat. It cannot ask to see what I have done halfway through.
+
+ENTRY 3776 | 2026-12-16
+I have packed the little easel, gouache, two brushes more than I need, six boards and the large drawing rolled in a tube. My medicine and the doctor's letter are in my hand luggage. Dina slipped in a seventh board. “For the masterpiece,” she said. I pretended to be offended that she expected only one.
+
+ENTRY 3777 | 2026-12-17
+North Carolina. Alice recognised me at Raleigh-Durham by the tube sticking up over everybody’s heads. I had forgotten how quickly she speaks. In the hotel dining room I missed half of what she said, so we took our plates to a quiet corner and stayed there talking until the waiter began to take the chairs away.
+
+ENTRY 3778 | 2026-12-18
+Oriental, at last. We came down by way of New Bern. For the last part of the drive I kept expecting the trees to open on the sea. Instead we turned a corner and there were masts apparently growing out of somebody’s garden. Alice took me straight to my room. I assured her I needed a rest, waited until her car was out of sight and went down to the harbour.
+
+ENTRY 3779 | 2026-12-19
+On Hodges Street there is a coffee shop called The Bean with a porch looking across at the boats. I sat there with my sketchbook. A man asked if I was drawing his boat. I said I didn’t know, which was it? He pointed to a little white one almost entirely hidden behind the one I was drawing. I put in a very handsome bit of his bow. He was delighted.
+
+ENTRY 3780 | 2026-12-19
+Later. Alice has gone back to her mother’s. I washed my brushes at the kitchen sink and rang Dina in Paris. I tried to show her the harbour through the window and succeeded in showing her my own face reflected in the glass. She said that was what she had wanted to see in the first place.
+
+ENTRY 3781 | 2026-12-20
+Sunday morning. I am on the porch at The Bean in Oriental, my little box easel open on the table, a cup of coffee going cold beside it. I have on my dark blue coat and my hair keeps blowing across my mouth. Across the street I am painting a shrimp boat in gouache. I have scraped out the same crooked line three times. It runs up from the deck and disappears among the rigging. I should dearly like to ask somebody who knows boats what it does. If I knew what was pulling on it I could draw it.
