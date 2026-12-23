@@ -12,8 +12,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Check uploader syntax and tests
@@ -38,7 +38,7 @@ jobs:
         run: |
           (cd dist/nomi-uploader-cli && zip -q ../NomiUploader-CLI-Python.zip nomi-uploader.py legacy_v085.py requirements.txt README.md RECOVERY.md INSTALL.md)
           sha256sum dist/NomiUploader-CLI-Python.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: NomiUploader-CLI-Python
           path: dist/NomiUploader-CLI-Python.zip

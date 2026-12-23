@@ -12,7 +12,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install Linux WebKitGTK development dependencies
         run: |
           sudo apt-get update
@@ -28,7 +28,7 @@ jobs:
       - name: Package Linux binary
         run: bash uploader/gui/build-linux.sh
       - name: Upload Linux build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: NomiUploader-Linux-x86_64
           path: dist/NomiUploader-Linux-x86_64.tar.gz
@@ -39,8 +39,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
         with:
           name: NomiUploader-Linux-x86_64
           path: dist
