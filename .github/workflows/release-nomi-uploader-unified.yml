@@ -5,144 +5,39 @@ on:
     paths:
       - 'uploader/**'
       - '.github/workflows/release-nomi-uploader-unified.yml'
+      - '.github/workflows/release-nomi-uploader-platform.yml'
 concurrency:
-  group: nomi-uploader-unified
+  group: nomi-uploader-unified-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r uploader/requirements.txt
-      - run: python -m unittest discover -s uploader/gui -p test_export_prompts.py -v
-      - run: python -m unittest discover -s uploader/tests -p 'test_*.py' -v
-      - uses: actions/setup-node@v4
-        if: runner.os == 'Linux'
-        with:
-          node-version: '22'
-      - run: node --test bridge/tests/*.test.cjs
-        if: runner.os == 'Linux'
-  windows:
-    needs: test
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: ./uploader/gui/build-windows.ps1
-        shell: pwsh
-      - shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path dist/windows-package/cli | Out-Null
-          Copy-Item dist/NomiUploader.exe dist/windows-package/
-          Copy-Item uploader/nomi-uploader.py,uploader/legacy_v085.py,uploader/requirements.txt,uploader/README.md,uploader/RECOVERY.md,uploader/TECHNICAL_REFERENCE.md,uploader/prompts.example.json dist/windows-package/cli/
-          Copy-Item uploader/gui/CLI-IN-GUI-DOWNLOAD.md dist/windows-package/
-          Compress-Archive -Path dist/windows-package/* -DestinationPath dist/NomiUploader-Windows.zip -Force
-      - uses: actions/upload-artifact@v4
-        with:
-          name: uploader-windows
-          path: dist/NomiUploader-Windows.zip
-  linux:
-    needs: test
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev gir1.2-webkit2-4.1 gir1.2-gtk-3.0 python3-gi python3-venv
-      - run: |
-          /usr/bin/python3 -m venv --system-site-packages .venv-linux
-          echo "$GITHUB_WORKSPACE/.venv-linux/bin" >> "$GITHUB_PATH"
-      - run: bash uploader/gui/build-linux.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: uploader-linux
-          path: dist/NomiUploader-Linux-x86_64.tar.gz
-  macos:
-    needs: test
+  platform:
+    name: Release ${{ matrix.platform }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15
+          - platform: windows
+            runner: windows-latest
+            assets: NomiUploader-Windows.zip
+          - platform: linux
+            runner: ubuntu-24.04
+            assets: NomiUploader-Linux-x86_64.tar.gz
+          - platform: cli
+            runner: ubuntu-latest
+            assets: NomiUploader-Python-CLI.zip AI-Bridge-1.0.45.zip
+          - platform: macos-arm64
+            runner: macos-15
             arch: arm64
-          - runner: macos-15-intel
+            assets: NomiUploader-macOS-arm64.zip
+          - platform: macos-x86_64
+            runner: macos-15-intel
             arch: x86_64
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: bash uploader/gui/build-macos.sh ${{ matrix.arch }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: uploader-macos-${{ matrix.arch }}
-          path: dist/NomiUploader-macOS-${{ matrix.arch }}.zip
-  cli:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          mkdir -p dist/cli
-          cp uploader/nomi-uploader.py uploader/legacy_v085.py uploader/requirements.txt uploader/README.md uploader/RECOVERY.md uploader/TECHNICAL_REFERENCE.md uploader/prompts.example.json dist/cli/
-          cp uploader/gui/CLI-IN-GUI-DOWNLOAD.md dist/cli/
-          zip -rq dist/AI-Bridge-1.0.45.zip bridge/extension bridge/README.md bridge/AI-BRIDGE-1.0-SPEC.md bridge/API-ROOM-MODE.md bridge/GROUP-MODE.md bridge/CHANGELOG.md
-          cd dist
-          zip -rq NomiUploader-Python-CLI.zip cli
-      - uses: actions/upload-artifact@v4
-        with:
-          name: uploader-cli
-          path: |
-            dist/NomiUploader-Python-CLI.zip
-            dist/AI-Bridge-1.0.45.zip
-  publish:
-    if: github.ref == 'refs/heads/main'
-    needs: [windows, linux, macos, cli]
-    runs-on: ubuntu-latest
+            assets: NomiUploader-macOS-x86_64.zip
+    uses: ./.github/workflows/release-nomi-uploader-platform.yml
     permissions:
       contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: uploader-*
-          merge-multiple: true
-          path: dist
-      - name: Publish 1.4i.12 production release with all platforms
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          latest=$(gh api "repos/${{ github.repository }}/git/ref/heads/main" --jq '.object.sha')
-          if [ "$latest" != "${{ github.sha }}" ]; then
-            echo "Stale build skipped: main is $latest"
-            exit 0
-          fi
-          test -s dist/NomiUploader-Windows.zip
-          test -s dist/NomiUploader-Linux-x86_64.tar.gz
-          test -s dist/NomiUploader-macOS-arm64.zip
-          test -s dist/NomiUploader-macOS-x86_64.zip
-          test -s dist/NomiUploader-Python-CLI.zip
-          test -s dist/AI-Bridge-1.0.45.zip
-          tag=nomi-uploader-v1.4i.12
-          if gh release view "$tag" >/dev/null 2>&1; then
-            released_sha=$(gh api "repos/${{ github.repository }}/commits/$tag" --jq '.sha')
-            if [ "$released_sha" != "${{ github.sha }}" ]; then
-              echo "Release $tag already points to $released_sha. Skipping publication for this commit."
-              exit 0
-            fi
-            gh release upload "$tag" dist/NomiUploader-Windows.zip dist/NomiUploader-Linux-x86_64.tar.gz dist/NomiUploader-macOS-arm64.zip dist/NomiUploader-macOS-x86_64.zip dist/NomiUploader-Python-CLI.zip dist/AI-Bridge-1.0.45.zip --clobber
-            gh release edit "$tag" --notes-file uploader/RELEASE.md
-          else
-            gh release create "$tag" dist/NomiUploader-Windows.zip dist/NomiUploader-Linux-x86_64.tar.gz dist/NomiUploader-macOS-arm64.zip dist/NomiUploader-macOS-x86_64.zip dist/NomiUploader-Python-CLI.zip dist/AI-Bridge-1.0.45.zip --target "${{ github.sha }}" --title "Nomi Uploader 1.4i.12" --notes-file uploader/RELEASE.md
-          fi
+    with:
+      platform: ${{ matrix.platform }}
+      runner: ${{ matrix.runner }}
+      arch: ${{ matrix.arch || '' }}
+      assets: ${{ matrix.assets }}

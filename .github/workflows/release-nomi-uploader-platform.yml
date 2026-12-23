@@ -1,0 +1,161 @@
+name: Release Nomi Uploader platform
+on:
+  workflow_call:
+    inputs:
+      platform:
+        required: true
+        type: string
+      runner:
+        required: true
+        type: string
+      arch:
+        required: false
+        type: string
+        default: ''
+      assets:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Test and build ${{ inputs.platform }}
+    runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r uploader/requirements.txt
+      - run: python -m unittest discover -s uploader/gui -p test_export_prompts.py -v
+      - run: python -m unittest discover -s uploader/tests -p 'test_*.py' -v
+      - uses: actions/setup-node@v4
+        if: runner.os == 'Linux'
+        with:
+          node-version: '22'
+      - run: node --test bridge/tests/*.test.cjs
+        if: runner.os == 'Linux'
+      - if: inputs.platform == 'windows'
+        run: ./uploader/gui/build-windows.ps1
+        shell: pwsh
+      - if: inputs.platform == 'windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/windows-package/cli | Out-Null
+          Copy-Item dist/NomiUploader.exe dist/windows-package/
+          Copy-Item uploader/nomi-uploader.py,uploader/legacy_v085.py,uploader/requirements.txt,uploader/README.md,uploader/RECOVERY.md,uploader/TECHNICAL_REFERENCE.md,uploader/prompts.example.json dist/windows-package/cli/
+          Copy-Item uploader/gui/CLI-IN-GUI-DOWNLOAD.md dist/windows-package/
+          Compress-Archive -Path dist/windows-package/* -DestinationPath dist/NomiUploader-Windows.zip -Force
+      - if: inputs.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev gir1.2-webkit2-4.1 gir1.2-gtk-3.0 python3-gi python3-venv
+      - if: inputs.platform == 'linux'
+        run: |
+          /usr/bin/python3 -m venv --system-site-packages .venv-linux
+          echo "$GITHUB_WORKSPACE/.venv-linux/bin" >> "$GITHUB_PATH"
+      - if: inputs.platform == 'linux'
+        run: bash uploader/gui/build-linux.sh
+      - if: startsWith(inputs.platform, 'macos-')
+        env:
+          TARGET_ARCH: ${{ inputs.arch }}
+        run: bash uploader/gui/build-macos.sh "$TARGET_ARCH"
+      - if: inputs.platform == 'cli'
+        run: |
+          mkdir -p dist/cli
+          cp uploader/nomi-uploader.py uploader/legacy_v085.py uploader/requirements.txt uploader/README.md uploader/RECOVERY.md uploader/TECHNICAL_REFERENCE.md uploader/prompts.example.json dist/cli/
+          cp uploader/gui/CLI-IN-GUI-DOWNLOAD.md dist/cli/
+          zip -rq dist/AI-Bridge-1.0.45.zip bridge/extension bridge/README.md bridge/AI-BRIDGE-1.0-SPEC.md bridge/API-ROOM-MODE.md bridge/GROUP-MODE.md bridge/CHANGELOG.md
+          cd dist
+          zip -rq NomiUploader-Python-CLI.zip cli
+      - name: Verify platform output
+        shell: bash
+        env:
+          ASSET_NAMES: ${{ inputs.assets }}
+        run: |
+          set -euo pipefail
+          read -ra assets <<< "$ASSET_NAMES"
+          for asset in "${assets[@]}"; do
+            test -s "dist/$asset"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uploader-${{ inputs.platform }}
+          path: |
+            dist/NomiUploader-*.zip
+            dist/NomiUploader-*.tar.gz
+            dist/AI-Bridge-1.0.45.zip
+          if-no-files-found: error
+  publish:
+    name: Publish ${{ inputs.platform }}
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: uploader-${{ inputs.platform }}
+          path: dist
+      - name: Publish this platform independently
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET_NAMES: ${{ inputs.assets }}
+          RELEASE_TAG: nomi-uploader-v1.4i.12
+        run: |
+          set -euo pipefail
+          tag="$RELEASE_TAG"
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [ "$latest" != "$GITHUB_SHA" ]; then
+            echo "Stale build skipped: main is $latest"
+            exit 0
+          fi
+          read -ra names <<< "$ASSET_NAMES"
+          assets=()
+          for name in "${names[@]}"; do
+            test -s "dist/$name"
+            assets+=("dist/$name")
+          done
+
+          # Concurrent platforms share one release. The first successful platform
+          # creates it; other platforms wait for the creation race to settle.
+          # No platform depends on another's tests or artifacts.
+          created=0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            if gh release create "$tag" --target "$GITHUB_SHA" --title "Nomi Uploader 1.4i.12" --notes-file uploader/RELEASE.md "${assets[@]}"; then
+              created=1
+            else
+              echo "Release creation did not complete here; checking for a concurrent publisher."
+            fi
+          fi
+          released_sha=""
+          for attempt in {1..24}; do
+            if gh release view "$tag" >/dev/null 2>&1; then
+              released_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq '.sha' 2>/dev/null || true)
+              if [ -n "$released_sha" ]; then
+                break
+              fi
+            fi
+            sleep 5
+          done
+          if [ -z "$released_sha" ]; then
+            echo "Release creation failed or timed out" >&2
+            exit 1
+          fi
+          if [ "$released_sha" != "$GITHUB_SHA" ]; then
+            echo "Release $tag points to $released_sha, refusing to mix commits." >&2
+            exit 1
+          fi
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [ "$latest" != "$GITHUB_SHA" ]; then
+            echo "Stale build skipped before asset upload: main is $latest"
+            exit 0
+          fi
+          # Upload only this platform's files. Never overwrite another platform.
+          if [ "$created" -eq 0 ]; then
+            gh release upload "$tag" "${assets[@]}" --clobber
+          fi

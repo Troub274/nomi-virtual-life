@@ -13,4 +13,4 @@
 - `NomiUploader-macOS-x86_64.zip` — Intel macOS GUI plus source CLI.
 - `NomiUploader-Python-CLI.zip` — Python-only distribution.
 
-The five uploader packages are part of this release. GUI packages include the Python CLI and its usage instructions. These unsigned builds are installed manually. Pause an active upload and close the app before replacing the executable, then select the saved run and use Normal Resume.
+Platform packages are published independently after their own tests and builds pass. If an asset is missing, that platform has not completed yet; check the release workflow for its status. Previously published platform packages remain available on their original releases. GUI packages include the Python CLI and its usage instructions. These unsigned builds are installed manually. Pause an active upload and close the app before replacing the executable, then select the saved run and use Normal Resume.
