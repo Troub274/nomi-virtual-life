@@ -18,8 +18,8 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
-    name: Test and build ${{ inputs.platform }}
+  test:
+    name: Test ${{ inputs.platform }}
     runs-on: ${{ inputs.runner }}
     permissions:
       contents: read
@@ -37,6 +37,19 @@ jobs:
           node-version: '22'
       - run: node --test bridge/tests/*.test.cjs
         if: runner.os == 'Linux'
+  build:
+    name: Build and smoke-test ${{ inputs.platform }}
+    needs: test
+    runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      # Linux must use Ubuntu's system Python for both its interpreter and libpython.
+      - uses: actions/setup-python@v5
+        if: inputs.platform != 'linux'
+        with:
+          python-version: '3.12'
       - if: inputs.platform == 'windows'
         run: ./uploader/gui/build-windows.ps1
         shell: pwsh
@@ -57,7 +70,9 @@ jobs:
           /usr/bin/python3 -m venv --system-site-packages .venv-linux
           echo "$GITHUB_WORKSPACE/.venv-linux/bin" >> "$GITHUB_PATH"
       - if: inputs.platform == 'linux'
-        run: bash uploader/gui/build-linux.sh
+        run: |
+          python -c 'import sys; assert sys.base_prefix == "/usr", sys.base_prefix'
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH bash uploader/gui/build-linux.sh
       - if: startsWith(inputs.platform, 'macos-')
         env:
           TARGET_ARCH: ${{ inputs.arch }}
@@ -80,6 +95,20 @@ jobs:
           for asset in "${assets[@]}"; do
             test -s "dist/$asset"
           done
+      - name: Smoke-test extracted GUI package
+        if: inputs.platform != 'cli'
+        shell: bash
+        env:
+          PLATFORM: ${{ inputs.platform }}
+          ASSET_NAMES: ${{ inputs.assets }}
+        run: |
+          set -euo pipefail
+          python uploader/gui/smoke-package.py "$PLATFORM" "dist/$ASSET_NAMES" 1.4i.13
+      - name: Smoke-test extracted CLI package
+        if: inputs.platform == 'cli'
+        run: |
+          python -m zipfile -e dist/NomiUploader-Python-CLI.zip "${RUNNER_TEMP}/uploader-cli-smoke"
+          test "$(python "${RUNNER_TEMP}/uploader-cli-smoke/cli/nomi-uploader.py" --version)" = "1.4i.13"
       - uses: actions/upload-artifact@v4
         with:
           name: uploader-${{ inputs.platform }}
@@ -105,7 +134,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ASSET_NAMES: ${{ inputs.assets }}
-          RELEASE_TAG: nomi-uploader-v1.4i.12
+          RELEASE_TAG: nomi-uploader-v1.4i.13
         run: |
           set -euo pipefail
           tag="$RELEASE_TAG"
@@ -126,7 +155,7 @@ jobs:
           # No platform depends on another's tests or artifacts.
           created=0
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            if gh release create "$tag" --target "$GITHUB_SHA" --title "Nomi Uploader 1.4i.12" --notes-file uploader/RELEASE.md "${assets[@]}"; then
+            if gh release create "$tag" --target "$GITHUB_SHA" --title "Nomi Uploader 1.4i.13" --notes-file uploader/RELEASE.md "${assets[@]}"; then
               created=1
             else
               echo "Release creation did not complete here; checking for a concurrent publisher."

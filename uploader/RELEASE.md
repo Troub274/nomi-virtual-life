@@ -1,5 +1,6 @@
-# Nomi Uploader 1.4i.12
+# Nomi Uploader 1.4i.13
 
+- Fixed the Linux executable packaging regression by isolating the Ubuntu system Python build from the test runner Python. Each GUI package must now initialize successfully from its extracted release archive before publishing.
 - Private-chat reflection replies during room uploads now automatically resume after HTTP 5xx errors, up to three additional attempts per reflection. A successful reply resets the retry budget; three failed resumes stop for review.
 - Enabled by default. Disable **Destination → Auto-resume private replies on HTTP 5xx** or pass `--no-auto-resume-private-5xx` on the CLI. A retry may duplicate the private reflection prompt, but confirmed room content is never resent.
 - Pause, room replies, direct private-content uploads, message limits, saved chunk boundaries and checkpoint format are unchanged from 1.4i.11. AI Bridge 1.0.45 is bundled unchanged.

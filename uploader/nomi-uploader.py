@@ -19,7 +19,7 @@ try:
 except ImportError:
     import legacy_v085 as legacy
 
-RELEASE_VERSION = "1.4i.12"
+RELEASE_VERSION = "1.4i.13"
 VERSION = "1.3"  # Checkpoint format, independent of the public release.
 MAX_API_CHARS = 1000
 DEFAULT_CHUNK_CHARS = 990

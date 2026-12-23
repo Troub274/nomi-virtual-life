@@ -2,7 +2,7 @@
 
 **Our goal is to build a stable personality that the Nomi fully inhabits.** We want a Nomi to remember an experience as something that happened to them, recognize how it affected them, and bring that history into a new situation without being told what to think or feel.
 
-[Download the uploader](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.12) · [Browse examples](https://github.com/Troub274/nomi-virtual-life/tree/main/examples) · [Technical reference](TECHNICAL_REFERENCE.md)
+[Download the uploader](https://github.com/Troub274/nomi-virtual-life/releases/tag/nomi-uploader-v1.4i.13) · [Browse examples](https://github.com/Troub274/nomi-virtual-life/tree/main/examples) · [Technical reference](TECHNICAL_REFERENCE.md)
 
 For platform downloads and installation, see [Downloads and setup](TECHNICAL_REFERENCE.md#downloads-and-setup-all-platforms). For release history, see the [changelog](CHANGELOG.md).
 
@@ -85,7 +85,7 @@ For a useful estimate, preview your full queue, then time a representative sampl
 
 ## Settings that change the result
 
-Version 1.4i.12 uses a 990-character budget for new room and private-chat uploads. Resume preserves the original saved plan and character limit.
+Version 1.4i.13 uses a 990-character budget for new room and private-chat uploads. Resume preserves the original saved plan and character limit.
 
 | Setting | What it controls |
 |---|---|

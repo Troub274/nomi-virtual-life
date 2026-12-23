@@ -1,5 +1,11 @@
 # Nomi Uploader changelog
 
+## 1.4i.13 — 2026-12-23
+
+- Restore a clean system-Python Linux build job to prevent PyInstaller from bundling an incompatible Python shared library.
+- Test each extracted GUI package's executable initialization and the extracted CLI's version before publishing. Keep each platform's release independent.
+- No upload, retry or checkpoint behavior changes from 1.4i.12.
+
 ## 1.4i.12 — 2026-12-21
 
 - Private-chat reflection replies during room uploads automatically resume after HTTP 5xx errors, up to three additional attempts per reflection. A successful reply resets the retry budget; three failed resumes stop for review.

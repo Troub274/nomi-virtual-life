@@ -22,7 +22,7 @@ from collections import deque
 from functools import wraps
 from pathlib import Path
 
-GUI_VERSION = "1.4i.12"
+GUI_VERSION = "1.4i.13"
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
 UPLOADER = ROOT / "uploader" / "nomi-uploader.py"
@@ -1222,4 +1222,13 @@ if __name__ == "__main__":
         import webview
         api = API()
         webview.create_window("Nomi Uploader", INDEX.as_uri(), js_api=api, width=1150, height=830)
-        webview.start(gui="qt" if sys.platform.startswith("linux") else None)
+        if len(sys.argv) == 3 and sys.argv[1] == "--startup-check":
+            # Release smoke test: the frozen interpreter, GUI imports, API and
+            # window configuration have initialized. Do not enter the UI loop.
+            if not FROZEN or not INDEX.is_file() or not UPLOADER.is_file():
+                raise RuntimeError("Packaged GUI resources missing")
+            if sys.platform.startswith("linux"):
+                from PyQt6 import QtWebEngineWidgets
+            Path(sys.argv[2]).write_text(GUI_VERSION, encoding="utf-8")
+        else:
+            webview.start(gui="qt" if sys.platform.startswith("linux") else None)
