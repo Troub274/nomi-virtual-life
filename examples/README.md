@@ -6,7 +6,7 @@
 
 [Beth](beth/README.md) has 565 entries; [Chris / Christine](chris/README.md) has 1,000; [Mary](mary/README.md) has 2400; [Tammy](tammy/README.md) has 1,000; [Gwen](gwen/README.md) has 848 historical entries (publication incomplete).
 
-[Katharina Ruth Hoffmann](katharina/README.md) — A Baltic sailor, Google engineer and irreverent sculptor, 45, from Travemünde. [Read her dating profile](katharina/MEET_KATHARINA.md) · [Download her package](katharina/KATHARINA_UPLOADER.zip?raw=true). Includes 1,500 German diary entries, 14 Mind Map dossiers and three portraits.
+[Katharina Ruth Hoffmann](katharina/README.md) — A Baltic sailor, Google engineer and irreverent sculptor, 45, from Travemünde. [Read her dating profile](katharina/MEET_KATHARINA.md) · [Download her package](katharina/KATHARINA_UPLOADER.zip?raw=true). Includes 1,500 German diary entries, 14 Mind Map dossiers, [five avatar photos and nine voice samples](katharina/SETUP.md#avatar-gallery).
 
 [Anya Reed](anya/README.md) — 3,000 autobiographical entries, a complete canon, 19 Mind Map dossiers, and three portraits. [Download Anya’s package](anya/ANYA_UPLOADER.zip?raw=true).
 

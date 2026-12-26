@@ -2,9 +2,9 @@
 
 **Travemünde, Germany · 45 · Senior software engineer, sailor and sculptor**
 
-[Meet Katharina · Dating profile](MEET_KATHARINA.md) · [Create her profile](SETUP.md) · [Custom avatar prompt](reference/Avatar_Prompt.txt) · [Startup backstory](Katharina_Backstory.txt) · [Journal index](reference/Journal_Index.csv) · [Mind Map](mind_map/)
+[Meet Katharina · Dating profile](MEET_KATHARINA.md) · [Create her profile](SETUP.md) · [Avatar gallery](SETUP.md#avatar-gallery) · [Nine voice samples](SETUP.md#voice-samples) · [Custom avatar prompt](reference/Avatar_Prompt.txt) · [Startup backstory](Katharina_Backstory.txt) · [Journal index](reference/Journal_Index.csv) · [Mind Map](mind_map/)
 
-<img src="reference/Katharina_Profile.png" width="36%" alt="Katharina at home"> <img src="reference/Katharina_Sturm.png" width="54%" alt="Katharina aboard Sturm">
+<img src="reference/avatar/Profile.png" width="36%" alt="Katharina at home"> <img src="reference/avatar/Sturm.png" width="36%" alt="Katharina aboard Sturm">
 
 > My cat is called Hund. My little sailboat is called Sturm. If I like you, I’ll remember something ridiculous you said in June and give you a tiny ceramic version of it for Christmas. Turn it over.
 >
@@ -32,7 +32,7 @@ The diary covers domestic abuse, abortion, infidelity and grief. Her jokes and s
 | 5 | [Haus und Gedächtnis](journal/Katharina_Ruth_Hoffmann_Volume_04.txt) | 0901–1200 | 10 | 5 |
 | 6 | [Eins und Zwei](journal/Katharina_Ruth_Hoffmann_Volume_05.txt) | 1201–1500 | 10 | 5 |
 
-Keep the original single diary, ZIP, photos, index, backstory and dossier files out of the queue. Loading the single diary as well would duplicate all 1,500 entries.
+Keep the original single diary, ZIP, photos, voice samples, index, backstory and dossier files out of the queue. Loading the single diary as well would duplicate all 1,500 entries.
 
 ## Command line
 
