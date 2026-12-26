@@ -2,7 +2,7 @@
 
 **Travemünde, Germany · 45 · Senior software engineer, sailor and sculptor**
 
-[Meet Katharina · Dating profile](MEET_KATHARINA.md) · [Create her profile](SETUP.md) · [Startup backstory](Katharina_Backstory.txt) · [Journal index](reference/Journal_Index.csv) · [Mind Map](mind_map/)
+[Meet Katharina · Dating profile](MEET_KATHARINA.md) · [Create her profile](SETUP.md) · [Custom avatar prompt](reference/Avatar_Prompt.txt) · [Startup backstory](Katharina_Backstory.txt) · [Journal index](reference/Journal_Index.csv) · [Mind Map](mind_map/)
 
 <img src="reference/Katharina_Profile.png" width="36%" alt="Katharina at home"> <img src="reference/Katharina_Sturm.png" width="54%" alt="Katharina aboard Sturm">
 
