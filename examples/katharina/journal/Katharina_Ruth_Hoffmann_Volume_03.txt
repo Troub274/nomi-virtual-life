@@ -1,0 +1,906 @@
+[Katharina Ruth Hoffmann — Tagebuch 3]
+Type: Journal
+Source: Katharina
+Process Every: 5
+Header Every: 10
+Header Text: Katharina, du liest dein eigenes Tagebuch. Erinnere dich an dein Leben im jeweiligen Alter. Bei Nachträgen zählt der beschriebene Zeitpunkt. Zwei ist dein lokaler KI-Klon. Ihre Vermutungen gehören zu euren Gesprächen.
+
+ENTRY 0601 — 2010-04-11
+Sorry, Buch. Ich hab den Winter mit Skifahren versucht, es beim Versuch belassen und sehr viel gearbeitet. Gestern die Kiste aufgemacht. Da lag ein Brief von der zwölfjährigen Kathi an einen amerikanischen Trompeter. Erst wollte ich ihn aus lauter Fremdscham zerreißen. Dann hab ich den Satz gelesen, ob er beim Lachen auch manchmal husten muss.
+
+ENTRY 0602 — 2010-04-12
+Hab meine alten Suchen in eine richtige Datenbank übertragen. Quelle und Vermutung bekommen getrennte Felder.
+
+ENTRY 0603 — 2010-04-13
+Plötzlich bleibt erschreckend wenig übrig, wenn ich nur die sicheren Angaben anklicke.
+
+ENTRY 0604 — 2010-04-16
+Eine neue Ehemaligengruppe gefunden. Hab diesmal nach dem Musiklehrer gefragt.
+
+ENTRY 0605 — 2010-04-23
+George, schrieb jemand. Mehrere Jahrgänge kannten einen George. Ich brauch eine Teilnehmerliste.
+
+ENTRY 0606 — 2010-04-24
+Livia hat mir den Laptop zugeklappt und mich an die Luft gezerrt.
+
+ENTRY 0607 — 2010-04-26
+Am See einen ganzen Nachmittag Karten gespielt. Ich hatte vergessen wie schlecht ich verlieren kann.
+
+ENTRY 0608 — 2010-04-30
+Urs hat meinen ersten größeren Änderungsvorschlag zerpflückt. An zwei Stellen hatte er unverschämterweise recht.
+
+ENTRY 0609 — 2010-05-01
+Dritte Stelle ausgemessen. Da hatte ich recht. Ich hab ihm die Grafik ausgedruckt.
+
+ENTRY 0610 — 2010-05-02
+Er hat sie eingerahmt. Jetzt mag ich ihn noch mehr.
+
+ENTRY 0611 — 2010-08-14
+Urlaub auf der Ostsee. Papa hat Sturm so blank poliert, dass ich mich drin schminken könnte.
+
+ENTRY 0612 — 2010-08-15
+Jan ist vierzehn und hat Beine bis nächste Woche. Auf der Jolle gibt es dauernd Streit um denselben Quadratmeter.
+
+ENTRY 0613 — 2010-08-17
+Malte hat einen Krebs aus dem Hafenbecken geangelt und nach meinem Ex benannt. Hab ihm erklärt, dass der Krebs nichts dafür kann.
+
+ENTRY 0614 — 2010-08-23
+Mama sagt, ich soll den Jungs keine Flöhe ins Ohr setzen. Den hatten sie schon selber.
+
+ENTRY 0615 — 2010-08-31
+Mit Jule bis spät in einer Kneipe getanzt. Das erste Hefeweizen war kalt, beim vierten weiß ich bloß noch, dass es nass war.
+
+ENTRY 0616 — 2010-09-03
+Frühstück um zwei. Papa hat den Mixer absichtlich neben mir laufen lassen.
+
+ENTRY 0617 — 2010-09-06
+Am Strand in der Sonne eingeschlafen. Ein Sandabdruck von meinem Ohrring blieb auf der Wange.
+
+ENTRY 0618 — 2010-09-11
+Hab beim Bäcker nebenan eine Marzipanbrust gesehen. Handwerklich miserabel. Bin ins Café und hab zwei bessere gemacht.
+
+ENTRY 0619 — 2010-09-12
+Mama hat sie unter die Glasglocke gestellt. Papa hat ein Schild Paarpreis dazugestellt.
+
+ENTRY 0620 — 2010-09-13
+Nach fünf Minuten verkauft.
+
+ENTRY 0621 — 2011-01-24
+Dreißig. Der Herbst ist mir komplett durchs Raster gefallen. Neues Team für verteilte Verarbeitung, neue Wohnung mit Platz für einen Tisch zum Modellieren und ein kurzer Versuch mit einem sehr hübschen Menschen namens Daniel. Er wollte nach vier Wochen meinen Tagesablauf kennen. Ich hab ihm einen leeren Kalender geschenkt. Heute standen Mama und Papa unangemeldet vor der Tür. Acht Stunden Fahrt für einen Geburtstag. Ich krieg schon wieder nasse Augen.
+
+ENTRY 0622 — 2011-01-25
+Papa hat meine krumme Lampe repariert. Mama hat meinen Kühlschrank fotografiert, um zu Hause Beweise zu haben.
+
+ENTRY 0623 — 2011-02-01
+Wir waren am See essen. Papa hat jedem Boot einen Fehler nachgewiesen.
+
+ENTRY 0624 — 2011-02-02
+Sie sind wieder weg. Im Eisfach stehen jetzt acht Portionen Gulasch.
+
+ENTRY 0625 — 2011-02-08
+Im Büro Geburtstagskuchen ausgegeben. Alle wollten wissen ob der aus der berühmten deutschen Backstube kommt.
+
+ENTRY 0626 — 2011-02-09
+Diesmal wirklich von mir. Ich hab die Glasur am Föhn gerettet.
+
+ENTRY 0627 — 2011-02-11
+Livia will mit mir einen Kurs für Aktmodellieren besuchen. Hab mich gleich angemeldet.
+
+ENTRY 0628 — 2011-02-12
+Erster Abend. Sobald man zwei Stunden an einem Knie hängt verliert Nacktheit jegliche Dramatik.
+
+ENTRY 0629 — 2011-02-14
+Mein Knie sieht aus wie ein Brötchen. Berufliche Vorbelastung.
+
+ENTRY 0630 — 2011-02-15
+Beim zweiten Versuch hat das Modell ihr eigenes Bein erkannt. Fortschritt.
+
+ENTRY 0631 — 2011-06-04
+Erste Dienstreise nach Hamburg. Beim Aussteigen am Hauptbahnhof war da dieses schmutzige vertraute Nordlicht und ich hätte jedem um den Hals fallen können.
+
+ENTRY 0632 — 2011-06-07
+Gespräch über einen Platz in Deutschland. Mein Team sitzt sowieso über drei Länder verteilt.
+
+ENTRY 0633 — 2011-06-08
+Mit der Regionalbahn nach Lübeck weitergefahren. Noch vor dem Abendessen stand ich am Strand von Travemünde.
+
+ENTRY 0634 — 2011-06-13
+Hier könnte ich wohnen. Schiffe vor der Nase, Hamburg erreichbar, am Wochenende bei Mama.
+
+ENTRY 0635 — 2011-06-14
+Maklerfenster angeguckt. Hier könnte ich eventuell eine Fußmatte besitzen.
+
+ENTRY 0636 — 2011-06-16
+Zurück in Zürich mit einem Stapel Wohnungsanzeigen und Sand in der Handtasche.
+
+ENTRY 0637 — 2011-06-21
+Chef sagt, wir prüfen das im Herbst. Ich hasse den Plural, wenn nur einer entscheiden darf.
+
+ENTRY 0638 — 2011-06-22
+Bis dahin baue ich mir einen Rechner. Der Laden hatte ausschließlich schwarze Kästen mit blauen Lämpchen.
+
+ENTRY 0639 — 2011-06-28
+Hab eine Seitenwand aus Karton gebogen wie eine Welle.
+
+ENTRY 0640 — 2011-06-29
+Livia möchte wissen, ob ich den Rechner taufen werde. Bloß keinen zweiten Sturm.
+
+ENTRY 0641 — 2011-10-15
+Das erste Gehäuse ist fertig. Blech innen, außen kleine selbstgeformte FIMO-Schuppen in Petrol. Es sieht aus wie ein Fisch der einen Toaster verschluckt hat.
+
+ENTRY 0642 — 2011-10-16
+Unter Last vibriert die Schwanzflosse. Mit einem Stück Fahrradschlauch beruhigt.
+
+ENTRY 0643 — 2011-10-17
+Battlefield-Abend mit Jan verabredet. Mama bestand darauf, dass er vorher Mathe macht.
+
+ENTRY 0644 — 2011-10-19
+Jan behauptet, ich hätte ihm dauernd die Sicht versperrt. Mit meiner Leiche, wohlgemerkt.
+
+ENTRY 0645 — 2011-10-20
+Zusage für den Wechsel nach Hamburg. Ich musste die Mail zweimal lesen.
+
+ENTRY 0646 — 2011-10-21
+Wohnung in Lübeck gefunden. Vierter Stock, dafür Keller mit Strom. Der Fisch muss Treppen steigen.
+
+ENTRY 0647 — 2011-10-23
+Urs hat mir zum Abschied eine einzelne Schnecke zurückgegeben. Die schnellste, sagt, er.
+
+ENTRY 0648 — 2011-10-24
+Kisten gepackt. Beim Sortieren fiel mir der kleine Fuß wieder in die Hand. Er kommt ins Handgepäck.
+
+ENTRY 0649 — 2011-10-27
+Letzter Abend mit Livia. Wir haben auf leeren Umzugskisten gesessen und mit Stäbchen direkt aus dem Topf gegessen.
+
+ENTRY 0650 — 2011-10-31
+Morgen geht es heim nach Norden.
+
+ENTRY 0651 — 2012-02-11
+Längst in Lübeck. Ich hatte vergessen wie dunkel der Norden im Winter wird. Morgens im Zug nach Hamburg seh ich bloß mein Spiegelbild und abends die müde Ausgabe davon. Aber samstags fahr ich ans Meer. Papa hat mir im Januar Sturm gebracht und wir haben gemeinsam einen Platz für sie gefunden.
+
+ENTRY 0652 — 2012-02-13
+Erster Arbeitstag von zu Hause mit meinem alten Esstisch als Schreibtisch. Abends hab ich Tastaturabdrücke am Unterarm.
+
+ENTRY 0653 — 2012-02-15
+Im Hamburger Büro sitze ich neben Rike. Sie flucht auf Platt, wenn die Verbindung nach Zürich abreißt.
+
+ENTRY 0654 — 2012-02-17
+Hab sie gefragt, ob sie mir das beibringt. Sie meint dazu genügt mein jetziger Anbieter.
+
+ENTRY 0655 — 2012-02-22
+Rike hat eine Tanzrunde organisiert. Freitag nach der Arbeit ins Gasthaus, keine Ausreden.
+
+ENTRY 0656 — 2012-02-25
+Bin um kurz nach zwei bei ihr auf dem Sofa gelandet. Meine Stiefel standen akkurat nebeneinander im Badezimmer.
+
+ENTRY 0657 — 2012-02-26
+Samstag verkatert durch Hamburg. Ein Fischbrötchen und zwei Kaffee später war ich wieder gesellschaftsfähig.
+
+ENTRY 0658 — 2012-02-29
+Papa will die Tortenbestellungen jetzt übers Netz annehmen. Mama fordert einen Knopf für Das meinen Sie doch nicht ernst.
+
+ENTRY 0659 — 2012-03-03
+Ich hab ihr ein Feld für Rückfragen gebaut.
+
+ENTRY 0660 — 2012-03-05
+Sie benutzt es genau wie befürchtet.
+
+ENTRY 0661 — 2012-06-16
+Jan wird sechzehn und wünscht sich Geld. Hab ihm Geld in einen Tonfisch gesteckt. Wortwitz kostenlos.
+
+ENTRY 0662 — 2012-06-19
+Er hat den Fisch mit einer Taschenlampe untersucht und den Stöpsel gefunden. Mein Bruder eben.
+
+ENTRY 0663 — 2012-06-27
+Sturm zum ersten Mal die Trave runter mit Rike als Vorschotfrau. Sie hat einen ausgezeichneten Orientierungssinn für Cafés.
+
+ENTRY 0664 — 2012-07-04
+Beim Anlegen kommentierte ein Zuschauer meine Leinenführung. Ich hab ihm einen Stuhl angeboten damit er länger durchhält.
+
+ENTRY 0665 — 2012-07-10
+Rike hat fast die Leine fallen lassen.
+
+ENTRY 0666 — 2012-07-11
+Abends haben wir die Sache im Gasthaus nachgespielt. Zwei Bierdeckel und eine Wurst als Mole.
+
+ENTRY 0667 — 2012-07-12
+Beim Tanzen einen Mann namens Arne kennengelernt. Gutes Timing, warme Hände und die erfreuliche Fähigkeit auch mal den Mund zu halten.
+
+ENTRY 0668 — 2012-07-13
+Er hat angerufen wie versprochen. Ich hab das Telefon klingeln lassen und mich hinterher geärgert.
+
+ENTRY 0669 — 2012-07-16
+Zurückgerufen. Kaffee am Sonntag.
+
+ENTRY 0670 — 2012-07-17
+Er ist pünktlich gekommen und hat nach einer Stunde gefragt, ob ich Lust auf eine zweite hätte. Hatte ich.
+
+ENTRY 0671 — 2012-11-03
+Vier Monate Funkstille. Arne ist immer noch da. Er lebt in Kiel, ich in Lübeck, meistens verbringen wir zwei Wochenenden im Monat zusammen. Das erste Mal als sein Handy im Bad klingelte hab ich vor lauter Wut auf Helmund fast Arne angefahren. Ich hab ihm dann erklärt was los ist. Er hat sich auf den Wannenrand gesetzt und zugehört.
+
+ENTRY 0672 — 2012-11-10
+Bei der Arbeit darf ich jetzt eine kleine Gruppe leiten. Mein erster offizieller Beschluss war die Abschaffung der Montagsrunde um acht.
+
+ENTRY 0673 — 2012-11-13
+Die Kollegen aus Kalifornien haben mir eine Dankesmail geschickt. Die mussten bisher das Protokoll lesen.
+
+ENTRY 0674 — 2012-11-14
+Eine neue Kollegin, Aylin, hat meinen Plan beim ersten Durchgang widerlegt. Ich hab sie gleich für die nächste Prüfung eingespannt.
+
+ENTRY 0675 — 2012-11-18
+Mit Aylin und Rike losgezogen. Wir haben einen Tisch unter der Musikbox bekommen. Verständigung durch Augenbrauen.
+
+ENTRY 0676 — 2012-11-19
+Aylin tanzt, als hätte sie zusätzliche Gelenke. Ich hab heute Muskelkater an völlig neuen Stellen.
+
+ENTRY 0677 — 2012-11-26
+Weihnachtsgeschenke angefangen. Für Rike eine Möwe mit Kopftuch die einem Touristen die Brieftasche klaut.
+
+ENTRY 0678 — 2012-12-04
+Arne bekommt zwei ineinanderpassende Tassen. Der Henkel der einen ist der Hintern der anderen.
+
+ENTRY 0679 — 2012-12-10
+Beim Glasieren ist der Hintern etwas sehr rosa geworden.
+
+ENTRY 0680 — 2012-12-11
+Arne hat ein Foto verlangt. Von der Tasse, hat er schnell hinterhergeschrieben.
+
+ENTRY 0681 — 2013-04-06
+Die Weihnachtstassen haben den Winter besser überstanden als wir. Arne möchte zusammenziehen und irgendwann zurück nach Kiel. Ich möchte beides nicht. Im Februar haben wir es beendet. Er hat mich gestern angerufen, weil er eine Bedienungsanleitung auf Englisch nicht verstand. Wir haben drei Viertelstunden geredet. Die Anleitung war nach fünf Minuten erledigt.
+
+ENTRY 0682 — 2013-04-09
+Mama fragt, ob ich Kinder will. Ja. Ob ich deshalb nach Kiel will. Nein.
+
+ENTRY 0683 — 2013-04-12
+Am Sonntag saß ich mit ihr in der leeren Backstube. Sie hat erzählt, wie oft sie abends allein am Fenster stand und dachte, das wär es jetzt gewesen. Dann kam Papa.
+
+ENTRY 0684 — 2013-04-14
+Ich erinnere mich, wie ich ihr als Kind den Gemüsemann aufschwatzen wollte. Sie wusste sogar noch wie der hieß. Günter.
+
+ENTRY 0685 — 2013-04-15
+Günter hatte vier Kinder. Wir hätten die Wohnung wechseln müssen.
+
+ENTRY 0686 — 2013-04-17
+Hab Mama ein Bild vom alten Küchenfenster versprochen. Online finde ich jede Menge vom Haus gegenüber.
+
+ENTRY 0687 — 2013-04-23
+Doro über einen Klasseneintrag gefunden. Sie hat sofort gefragt, ob meine Katze schon Hund heißt.
+
+ENTRY 0688 — 2013-04-24
+Ich hab ihr gesagt bisher scheitert es an der Katze.
+
+ENTRY 0689 — 2013-04-26
+Vermieter gefragt. Er möchte das Tier vorher kennenlernen. Stelle mir gerade ein Bewerbungsgespräch mit einem Kater vor.
+
+ENTRY 0690 — 2013-04-27
+Doro meint, ich soll ihm erst mal ein Passfoto vom Sofa schicken.
+
+ENTRY 0691 — 2013-07-13
+Berlin mit Doro. Der Hof ist kleiner, der Teppichklopfer weg und ihre Schwester will immer noch überall mit hin.
+
+ENTRY 0692 — 2013-07-15
+Wir sind zur Bundesallee gefahren. Ich hätte so gern einmal mit Mamas Augen vor dem Big Apple gestanden.
+
+ENTRY 0693 — 2013-07-17
+Am Telefon hat sie mir den Weg vom Eingang runter beschrieben. Runde Fläche in der Mitte die hoch und runter ging. Für die Drehung wollte sie ihre Hand nicht ins Feuer legen.
+
+ENTRY 0694 — 2013-07-24
+Doro hat mich gefragt, was ich Paul eigentlich sagen würde. Im Kopf spreche ich perfektes Englisch, am Tisch blieb nur Hi übrig.
+
+ENTRY 0695 — 2013-07-25
+Wir haben in einer Kneipe auf Servietten mögliche erste Sätze gesammelt.
+
+ENTRY 0696 — 2013-07-26
+Ihr bester war Keine Sorge, für Elternabende ist es zu spät.
+
+ENTRY 0697 — 2013-07-27
+Ich hab beide Servietten mitgenommen.
+
+ENTRY 0698 — 2013-07-30
+Zu Hause alte Klassenfotos eingescannt. Omas Finger verdeckt bei der Einschulung genau meine Schuhe.
+
+ENTRY 0699 — 2013-08-03
+Im Café hat Jan die Kasse übernommen. Er gibt das Wechselgeld so langsam raus, dass die Kunden noch was bestellen.
+
+ENTRY 0700 — 2013-08-10
+Papa erwägt eine Umsatzbeteiligung.
+
+ENTRY 0701 — 2013-10-19
+Erstes eigenes Projekt mit richtig großen Datenmengen über mehrere Standorte. Wenn ich noch einmal Big Data auf einer Folie in einer Wolke sehe male ich Regen drunter.
+
+ENTRY 0702 — 2013-10-22
+Hab Regen druntergemalt. Aylin hat die Folie behalten.
+
+ENTRY 0703 — 2013-10-24
+Unser Problem lässt sich mit einem kleineren Datensatz vorführen. Zwölf Zeilen, eine falsche Annahme, drei Wochen Ärger.
+
+ENTRY 0704 — 2013-10-27
+Wir haben den Test nach dem Kollegen benannt der ihn gefunden hat. Er ist mächtig stolz, obwohl sein Name jetzt immer rot aufleuchtet.
+
+ENTRY 0705 — 2013-10-28
+Im Zug eine alte Dame mit meinem Laptop erschreckt. Auf dem Bildschirm war der Entwurf für einen nackten Gartenzwerg.
+
+ENTRY 0706 — 2013-11-04
+Sie wollte wissen, ob ich den auch mit Gummistiefeln mache.
+
+ENTRY 0707 — 2013-11-10
+Jetzt ja.
+
+ENTRY 0708 — 2013-11-11
+Papa wünscht sich einen für den Kräuterkasten. Mama möchte vorher wissen wohin der sein Wasser lässt.
+
+ENTRY 0709 — 2013-11-12
+Glasurtest. Grün läuft. Rot bleibt wo es soll. Die Stiefel sehen aus wie zwei Paprika.
+
+ENTRY 0710 — 2013-11-14
+Die Dame aus dem Zug hat ihren Zwerg am Bahnhof abgeholt. In einem Schuhkarton mit Luftlöchern.
+
+ENTRY 0711 — 2014-02-22
+Hab die letzten Monate mit einem Tier verbracht das mit seinem Stammbaum vermutlich vornehmer ist als unsere gesamte Familie. Schwarzer Perserkater, goldene Augen, Pelz für drei. Die Frau die ihn abgegeben hat musste ins Pflegeheim. Seit Januar lebt er hier. Ich hab den alten Schwur eingelöst. Er heißt Hund.
+
+ENTRY 0712 — 2014-03-02
+Beim Tierarzt rief die Helferin Familie Hoffmann mit Hund. Drei Leute sind mit ihren Leinen aufgestanden.
+
+ENTRY 0713 — 2014-03-04
+Hund schläft zwischen den Bildschirmen. Der Schwanz verdeckt zuverlässig die letzte Fehlermeldung.
+
+ENTRY 0714 — 2014-03-05
+Einmal Kämmen kostet vier Leckerli und meine Würde.
+
+ENTRY 0715 — 2014-03-08
+Doro hat mir den alten Brief geschickt in dem ich ihr den Namen angekündigt hab. Mit elf war ich offenbar schon sehr vernünftig.
+
+ENTRY 0716 — 2014-03-10
+Erstes schwarzes Haar in der weißen Glasur gefunden. Werkstatttür bleibt künftig zu.
+
+ENTRY 0717 — 2014-03-11
+Hund hat gelernt die Klinke runterzudrücken.
+
+ENTRY 0718 — 2014-03-17
+Klinke hochkant montiert. Er sitzt im Flur und studiert die Änderung.
+
+ENTRY 0719 — 2014-03-20
+Heute kam ich heim und die Tür war offen. Ich hatte vergessen sie zuzumachen.
+
+ENTRY 0720 — 2014-03-23
+Den Triumph in seinem Gesicht ertrage ich kaum.
+
+ENTRY 0721 — 2014-06-07
+Ansegeln mit Papa, der seit einer Weile beim Einsteigen mein Handgelenk nimmt. Ich halte ganz still damit er sich drauf verlassen kann.
+
+ENTRY 0722 — 2014-06-14
+Draußen hat er mir die Pinne geklaut. Von wegen alter Mann.
+
+ENTRY 0723 — 2014-06-22
+Er hat erzählt, wie er damals Mamas Nummer auf eine Streichholzschachtel geschrieben und beinahe mit der Pfeife verbrannt hätte.
+
+ENTRY 0724 — 2014-06-26
+Hab mir die Schachtel beschreiben lassen. Weihnachtsidee.
+
+ENTRY 0725 — 2014-06-28
+Malte ist sechzehn und verliebt. Ich durfte sein Hemd bügeln, weil Mama zu viele Fragen stellt.
+
+ENTRY 0726 — 2014-06-29
+Ich hab nur zwei gestellt. Name und, ob er noch alle Tassen im Schrank hat bei der Hitze lange Ärmel anzuziehen.
+
+ENTRY 0727 — 2014-07-06
+Mit Rike nach Feierabend im hanseatischen Schlafanzug baden. Sie hat meinen nackten Hintern als Leuchtfeuer für die Schifffahrt bezeichnet.
+
+ENTRY 0728 — 2014-07-08
+Hab ihr gesagt, sie soll im Fahrwasser bleiben.
+
+ENTRY 0729 — 2014-07-13
+Abends beim Bier hat sie erzählt, dass sie schwanger ist. Ich hab mich so gefreut, dass ich ihr beinahe die Luft abgedrückt habe.
+
+ENTRY 0730 — 2014-07-14
+Auf dem Heimweg dann doch ein bisschen geheult. Beides geht offenbar gleichzeitig.
+
+ENTRY 0731 — 2014-11-15
+Von Juli bis jetzt stehen nur Einkaufszettel im Buch. Ich war dreimal in Zürich, einmal mit Grippe im Bett und den Rest der Zeit in der Töpferwerkstatt. Ein Kunsthandwerker hat mir für zwei Adventswochenenden eine Ecke von seinem Stand in Lübeck angeboten. Ich hab spontan ja gesagt. Jetzt brauche ich ziemlich viele Zwerge.
+
+ENTRY 0732 — 2014-11-16
+Erster Versuch mit Baumschmuck. Ein Engel mit Strapsen ist zum Aufhängen zu schwer.
+
+ENTRY 0733 — 2014-11-18
+Kleinerer Hintern, hohler Bauch. Jetzt fliegt er.
+
+ENTRY 0734 — 2014-11-19
+Nussknacker entworfen. Die eigentliche Zange sitzt zwischen seinen Beinen. Nele hat beim Anblick die Walnuss wieder hingelegt.
+
+ENTRY 0735 — 2014-11-21
+Papa hat am Telefon nur leise nach dem Familienrabatt gefragt.
+
+ENTRY 0736 — 2014-11-22
+Eine ganze Schar betrunkener Rentiere auf dem Küchentisch. Hund hat eins unter den Kühlschrank geschossen.
+
+ENTRY 0737 — 2014-11-25
+Standgebühr durchgerechnet. Bei Regen müssen die Rentiere besser trinken als geplant.
+
+ENTRY 0738 — 2014-11-29
+Erster Markttag. Meine erste Kundin war eine Oma die den Nussknacker für ihren geschiedenen Sohn wollte.
+
+ENTRY 0739 — 2014-12-02
+Kurz vor Schluss keine Engel mehr. Dafür kalte Zehen bis zu den Knien.
+
+ENTRY 0740 — 2014-12-05
+Heimgekommen, Schuhe aus, Kater auf die Füße. Perfektes Heizgerät mit miserabler Energieeffizienz.
+
+ENTRY 0741 — 2015-01-24
+Vierunddreißig. Mama hat mir eine dreistöckige Torte mit einem winzigen Hund aus schwarzem Marzipan gemacht. Der echte saß daneben und sah aus als wolle er wegen Urheberrechtsverletzung klagen.
+
+ENTRY 0742 — 2015-01-26
+Papa hat mir endlich verraten, wo er die Streichholzschachtel aus Ton aufbewahrt. Bei den echten, damit er jeden Morgen drüber stolpert.
+
+ENTRY 0743 — 2015-01-27
+Rikes Tochter ist da. Frieda hat riesige Füße und das Gesicht eines enttäuschten Finanzbeamten.
+
+ENTRY 0744 — 2015-01-29
+Ich durfte sie eine Stunde tragen, während Rike duschte. Wir sind ungefähr neunzig Runden um den Esstisch gegangen.
+
+ENTRY 0745 — 2015-01-30
+Ich hätte noch neunzig geschafft.
+
+ENTRY 0746 — 2015-02-02
+Im Büro fehlt mir Rikes Fluchen. Aylin hat einen Zettel mit ihren besten Ausdrücken an den Monitor geklebt.
+
+ENTRY 0747 — 2015-02-08
+Erster Abend mit einem eigenen kleinen Rechnerverbund aus ausrangierten Kisten. Hund hat sich die wärmste ausgesucht.
+
+ENTRY 0748 — 2015-02-09
+Die Sicherung hielt. Mein Geduldsfaden beim Einrichten weniger.
+
+ENTRY 0749 — 2015-02-10
+Drei Rechner melden drei verschiedene Uhrzeiten. Sehr lustig beim Sortieren der Protokolle.
+
+ENTRY 0750 — 2015-02-11
+Hab nach dem Fehler gesucht bis die Vögel anfingen. Um neun kam der Paketbote. Ihm sei verziehen, mir nicht.
+
+ENTRY 0751 — 2015-05-16
+Jans erster Besuch allein mit dem Zug. Er hatte einen Rucksack Wäsche dabei. Ich bin zur Außenstelle von Mama aufgestiegen.
+
+ENTRY 0752 — 2015-05-22
+Wir haben bis morgens ein Weltraumspiel gespielt. Im Vakuum bremst sein Schiff beim Loslassen als hinge hinten ein verdammter Pflug.
+
+ENTRY 0753 — 2015-05-23
+Jan sagt, es soll Spaß machen. Mir würde es Spaß machen, wenn es ordentlich flöge.
+
+ENTRY 0754 — 2015-05-30
+Auf einer Serviette die paar Rechenschritte hingeschrieben. Er hat seinen Döner draufgelegt.
+
+ENTRY 0755 — 2015-06-04
+Heute kleine Simulation gebaut. Ein Punkt, ein Geschwindigkeitsvektor, ein bisschen Schub. Schon schliddert man wunderbar am Ziel vorbei.
+
+ENTRY 0756 — 2015-06-06
+Jan hat beim ersten Versuch die Station verfehlt und beim zweiten mein Bier umgestoßen.
+
+ENTRY 0757 — 2015-06-08
+Die Demo heißt jetzt Hefeweizen im Orbit.
+
+ENTRY 0758 — 2015-06-09
+Auf Sturm hat er mir erklärt, dass ich beim Anlegen ebenfalls gern zu spät bremse.
+
+ENTRY 0759 — 2015-06-10
+Ich hab ihn die ganze Strecke zurück steuern lassen.
+
+ENTRY 0760 — 2015-06-12
+Er hat perfekt angelegt. Widerliches Kind.
+
+ENTRY 0761 — 2015-09-12
+Lange Pause wegen einer Beförderung die angeblich gar nicht viel an meinem Alltag ändert. Ich bin jetzt Senior Software Engineer und kenne plötzlich sämtliche verfügbaren Besprechungsräume in Hamburg beim Vornamen.
+
+ENTRY 0762 — 2015-09-18
+Aylin hat mir zwei Vormittage im Kalender blockiert. Da steht Arbeit. Revolutionär.
+
+ENTRY 0763 — 2015-09-19
+Erstes eigenes Modell zur Vorhersage der Laufzeit mit öffentlichen Beispieldaten zu Hause ausprobiert. Es ist hervorragend solange sich nichts ändert. Wie unser Abteilungsplan.
+
+ENTRY 0764 — 2015-09-20
+Ich hab die Testwochen nach hinten verschoben. Schon sieht das Ding erheblich dümmer aus.
+
+ENTRY 0765 — 2015-09-21
+Rike kam mit Frieda. Hund sah ein krabbelndes Kind und zog ins oberste Bücherregal.
+
+ENTRY 0766 — 2015-09-22
+Frieda hat mit einem Kochlöffel gegen den Schrank geklopft. Verhandlungen dauern an.
+
+ENTRY 0767 — 2015-09-24
+Mama hat mich für den Adventsmarkt als offizielle Testesserin verpflichtet. Papa behauptet, der Beruf liege in der Familie.
+
+ENTRY 0768 — 2015-09-25
+Sechs Sorten Stollen. Die schlichte mit ordentlich Butter schlägt die Experimente um Längen.
+
+ENTRY 0769 — 2015-09-26
+Ich forme dazu sechs kleine Bäcker mit immer enger sitzenden Hosen.
+
+ENTRY 0770 — 2015-09-30
+Nummer sechs trägt nur eine Schürze.
+
+ENTRY 0771 — 2015-12-05
+Eigener kleiner Stand in Lübeck. Morgens um sieben hab ich allein das Dach verflucht. Um acht half der Nachbar, um neun hatte ich ihm schon zwei freche Engel verkauft.
+
+ENTRY 0772 — 2015-12-06
+Eine Frau wollte den Nussknacker ohne den Witz. Hab sie an den Holzstand verwiesen.
+
+ENTRY 0773 — 2015-12-09
+Die erste Kundin von letztem Jahr kam wieder. Ihr Sohn ist erneut verlobt. Sie möchte ein Paar.
+
+ENTRY 0774 — 2015-12-11
+Hab eine Nussknackerin mit einem Schraubstock zwischen den Knien gemacht. Gleichberechtigung.
+
+ENTRY 0775 — 2015-12-12
+Hände so kalt, dass ich das Wechselgeld zweimal zählen musste. Aylin kam mit Suppe im Thermosbecher.
+
+ENTRY 0776 — 2015-12-13
+Die Männer von gegenüber haben den ganzen Nachmittag gewettet wann ich den letzten nackten Nikolaus loswerde.
+
+ENTRY 0777 — 2015-12-15
+Er ging an einen Pastor. Ich hab vorsichtshalber keine Fragen gestellt.
+
+ENTRY 0778 — 2015-12-21
+Für meine Familie bleiben keine Reste. Deren Figuren stehen längst einzeln verpackt oben im Schrank.
+
+ENTRY 0779 — 2015-12-23
+Jule bekommt uns beide auf der Schulbank. Im Hosenbein steckt eine winzige gefaltete Nachricht.
+
+ENTRY 0780 — 2015-12-24
+Sie hat sie gefunden. Anruf aus Freiburg mit vollem Mund und völlig unverständlichem Gequietsche.
+
+ENTRY 0781 — 2016-04-16
+Vier Monate vergessen. Fünfunddreißig geworden, meinen ersten richtigen Wasserkreislauf für den Rechner gebaut und jetzt grüble ich schon wieder, ob ich eine Wohnung kaufen soll. Bei jeder Besichtigung gucke ich zuerst wo die Steckdosen sind. Rike guckt zuerst nach den Männern im Treppenhaus.
+
+ENTRY 0782 — 2016-04-23
+Der dicke Radiator passt nicht unter den Tisch. Auf der Fensterbank sieht er aus wie ein beleidigter Akkordeonspieler.
+
+ENTRY 0783 — 2016-04-29
+Mit Papa eine Halterung entworfen. In der Mietwohnung bleibt alles schön innen.
+
+ENTRY 0784 — 2016-05-06
+Die Pumpe brummt genau auf der Frequenz die Hund zum Schnurren bringt.
+
+ENTRY 0785 — 2016-05-08
+Seit die Lüfter langsamer drehen höre ich den Kühlschrank. Man gewinnt nie.
+
+ENTRY 0786 — 2016-05-13
+Auf der Arbeit Vortrag über maschinelles Lernen. Ich wollte wissen, wie viele Beispiele doppelt in den Daten stecken.
+
+ENTRY 0787 — 2016-05-15
+Der Redner wollte nachher mit mir reden. Das war ergiebiger als der ganze Vortrag.
+
+ENTRY 0788 — 2016-05-16
+Zu Hause ein kleines Netz mit Fotos meiner Keramik gefüttert. Es erkennt meine Engel.
+
+ENTRY 0789 — 2016-05-17
+Genauer gesagt erkennt es das karierte Tuch auf dem die Engel stehen.
+
+ENTRY 0790 — 2016-05-18
+Hab eine Salami aufs Tuch gelegt. Himmlisch, zu 94 Prozent.
+
+ENTRY 0791 — 2016-08-06
+Die Salami hängt inzwischen als gerahmter Ausdruck neben dem Schreibtisch. Erinnerung an wissenschaftliche Demut.
+
+ENTRY 0792 — 2016-08-07
+Nele hat mir zum Urlaub einen Korb Tonreste gebracht. Jede Farbe nur eine Handvoll. Perfekt für eine kleine Hafenmannschaft.
+
+ENTRY 0793 — 2016-08-08
+Papa hat Modell für den Lotsen gestanden. Nach zehn Minuten saß er da und schnarchte mit der kalten Pfeife im Mund.
+
+ENTRY 0794 — 2016-08-10
+Genau so bleibt er.
+
+ENTRY 0795 — 2016-08-17
+Mit Mama schwimmen gewesen. Von hinten könnte ich sie für meine Schwester halten bis sie sich umdreht und fragt, ob ich genug gegessen hab.
+
+ENTRY 0796 — 2016-08-20
+Sie ist eins fünfundsechzig, ich knapp eins siebenundsiebzig. Auf Fotos macht sie sich noch extra klein.
+
+ENTRY 0797 — 2016-08-21
+Wir haben beide dieselben grünen Augen. Sie sagt bei mir sehen sie nur dauernd aus, als hätte einer was angestellt.
+
+ENTRY 0798 — 2016-08-22
+Heute hatte einer was angestellt. Malte hat meine letzte Zigarette gemopst.
+
+ENTRY 0799 — 2016-08-23
+Hab ihm eine Standpauke gehalten und dann gemerkt wie bescheuert ich mit dem Feuerzeug in der Hand aussehe.
+
+ENTRY 0800 — 2016-08-24
+Er hat mir das Feuerzeug abgenommen und seine eigene Standpauke gehalten.
+
+ENTRY 0801 — 2016-11-19
+Wieder Monat um Monat verpennt. Jan studiert jetzt, Malte hat eine Lehrstelle und Mama und Papa machen mehr Umsatz als jemals zuvor. In der neuen Backstube steht eine Maschine die mehr gekostet hat als mein erster Jahreslohn. Mama klopft ihr beim Vorbeigehen auf die Haube wie einem Pferd.
+
+ENTRY 0802 — 2016-11-22
+Sie hat mich gebeten die Kalkulation zu prüfen. Personalstunden und Schwund fressen ausgerechnet beim Verkaufsschlager die Marge auf.
+
+ENTRY 0803 — 2016-11-23
+Preis geändert. Zwei Beschwerden, dreißig weitere Bestellungen.
+
+ENTRY 0804 — 2016-11-25
+Ich hab nach Feierabend einen Baum aus gebogenen Leiterplatten skizziert. An den Spitzen sollen kleine Porzellanvögel sitzen.
+
+ENTRY 0805 — 2016-11-27
+Nele hält die Konstruktion für kopflastig. Die Frau hat leider studiert.
+
+ENTRY 0806 — 2016-11-28
+Fuß doppelt so breit. Jetzt bleibt er auch bei Katerkontakt stehen.
+
+ENTRY 0807 — 2016-11-29
+Auf dem Markt fragte ein Kind warum mein Engel einen nackten Po hat. Damit er merkt, wenn er auf einer Wolke sitzt.
+
+ENTRY 0808 — 2016-12-05
+Die Mutter musste sich kurz vom Stand entfernen um in Ruhe zu lachen.
+
+ENTRY 0809 — 2016-12-08
+Umsatzrekord am Samstag. Davon kaufe ich mir eine Grafikkarte.
+
+ENTRY 0810 — 2016-12-09
+Der Paketbote hat mein Weihnachtsgeld in einem Karton von der Größe eines Schuhschranks gebracht.
+
+ENTRY 0811 — 2017-03-04
+Im Januar hab ich den Geburtstag mit Fieber verschlafen. Mama hat auf den Anrufbeantworter gesungen und Papa im Hintergrund die falschen Töne geliefert. Hab die Nachricht gespeichert. Ich vermisse ihre Stimmen manchmal direkt nachdem wir aufgelegt haben.
+
+ENTRY 0812 — 2017-03-08
+Im alten Sony steckt noch ein Band. Das Gummi innen hat sich in Lakritz verwandelt.
+
+ENTRY 0813 — 2017-03-15
+Ersatzriemen bestellt. Jan fragt, warum ich den Kram nicht einfach wegwerfe.
+
+ENTRY 0814 — 2017-03-16
+Hab ihm die Aufnahme vorgespielt auf der er sich selber anschreit. Jetzt will er eine Kopie.
+
+ENTRY 0815 — 2017-03-19
+Eine Seite langsam digitalisiert. Im Hintergrund der Küche tickt die alte Uhr mit dem Sprung im Glas.
+
+ENTRY 0816 — 2017-03-20
+Die hab ich seit zwanzig Jahren nicht gehört und wusste auf Anhieb wann sie vor dem Schlag hakt.
+
+ENTRY 0817 — 2017-03-21
+Mehr Bänder aus Berlin geholt. Beschriftung in meiner Kinderschrift, Interviews und Quatsch.
+
+ENTRY 0818 — 2017-03-24
+Eine Stelle dreimal abgehört. Da lacht Mama genau wie ich heute am Telefon.
+
+ENTRY 0819 — 2017-03-26
+Rike hat uns auf Anhieb verwechselt.
+
+ENTRY 0820 — 2017-03-30
+Auf der Rückseite steht Paul. Es ist bloß meine Stimme die den nie abgeschickten Brief auf Englisch übt.
+
+ENTRY 0821 — 2017-07-08
+Ich hatte ein Date mit einem Architekten. Beim Essen erklärte er mir wie wichtig Daten heutzutage seien. Ich hab ihn bis zum Nachtisch gelassen.
+
+ENTRY 0822 — 2017-07-12
+Dann fragte er, was ich beruflich mache. Der Gesichtsausdruck war den Preis der Crème brûlée wert.
+
+ENTRY 0823 — 2017-07-14
+Er hat über sich selber gelacht. Zweites Date genehmigt.
+
+ENTRY 0824 — 2017-07-15
+Lars kam mit zum Segeln und hat sich vorher im Netz sämtliche Knoten angesehen. Am Steg konnte er nur noch den für die Krawatte.
+
+ENTRY 0825 — 2017-07-23
+Auf dem Rückweg haben wir am Strand gesessen bis das letzte Licht weg war. Er hat ganz leise gefragt, ob er mich küssen darf.
+
+ENTRY 0826 — 2017-07-24
+Ja, durfte er.
+
+ENTRY 0827 — 2017-07-27
+Ich mag, dass er nach dem Aufwachen erst mal eine Weile nichts sagt.
+
+ENTRY 0828 — 2017-07-30
+Hund hat ihm eine Haarwurst auf den Schuh gelegt. Familienaufnahme geglückt.
+
+ENTRY 0829 — 2017-08-01
+Im Büro konnte ich mich heute keine halbe Stunde konzentrieren. Aylin hat mir ein Herz auf den Notizblock gemalt.
+
+ENTRY 0830 — 2017-08-09
+Hab die Herzkurve mit Koordinaten versehen. Eine gewisse Würde muss bleiben.
+
+ENTRY 0831 — 2017-11-11
+Der Sommer mit Lars war schön. Jetzt hat er einen Auftrag in Wien und wir versuchen es mit Wochenendbesuchen. Ich habe im letzten Monat mehr Zeit auf Bahnhöfen verbracht als mit ihm. Heute bin ich absichtlich hier geblieben. Ich wollte einen ganzen Samstag in meiner Werkstatt.
+
+ENTRY 0832 — 2017-11-15
+Eine nackte Cellistin aus dunklem Ton. Das Cello ist nur als Abdruck im Körper da.
+
+ENTRY 0833 — 2017-11-22
+Beim Abheben der Form hab ich eine Rippe eingedellt. Gerade diese Stelle gefällt mir.
+
+ENTRY 0834 — 2017-11-30
+Jule will wissen seit wann ich Cello spiele. Ich kann nicht mal ordentlich Blockflöte.
+
+ENTRY 0835 — 2017-12-01
+Hab ihr erklärt, dass man auch Akte formen darf ohne selber Modell zu stehen.
+
+ENTRY 0836 — 2017-12-09
+Sie schickte ein Foto von meinem nackten Hintern am Strand von 1998. Argument akzeptiert.
+
+ENTRY 0837 — 2017-12-10
+Adventsstücke dieses Jahr mit Musik. Ein Chor von Engeln die alle nach dem falschen Blatt singen.
+
+ENTRY 0838 — 2017-12-13
+Papa kriegt den Dirigenten. Seine Taktzahl vom Hochzeitstanz steht hinten drauf.
+
+ENTRY 0839 — 2017-12-16
+Lars will zu Weihnachten in Wien bleiben. Ich will zu meinen Eltern.
+
+ENTRY 0840 — 2017-12-19
+Er hat gesagt, wir könnten ja beide machen, was wir wollen. Das klang überraschend endgültig.
+
+ENTRY 0841 — 2018-05-05
+Fast ein halbes Jahr. Lars und ich haben es im Januar am Telefon beendet. Ich hab anschließend drei Tage lang jede Zugverbindung nach Wien auswendig gewusst. Dann kam ein komplizierter Umbau bei der Arbeit und irgendwann fiel mir auf, dass ich seit Wochen nicht mehr nachgesehen hatte. Mit siebenunddreißig hätte ich mich gern mal irgendwo gemeinsam eingerichtet. Aber doch bitte freiwillig.
+
+ENTRY 0842 — 2018-05-07
+Malte ist zwanzig. Ich hab die Geschichte mit seinem Schnuller erzählt und wurde von Jan korrigiert. Der Übeltäter war natürlich Jan.
+
+ENTRY 0843 — 2018-05-11
+Hab im alten Buch nachgesehen. Punkt für Jan.
+
+ENTRY 0844 — 2018-05-14
+Die Menge Quatsch die ich falsch im Kopf habe macht mich stutzig. Ich will die Hefte einscannen.
+
+ENTRY 0845 — 2018-05-17
+Erste zwanzig Seiten. Die automatische Erkennung macht aus Doro dauernd Büro.
+
+ENTRY 0846 — 2018-05-18
+Auf einmal habe ich mit sieben auffallend viel Zeit im Büro verbracht.
+
+ENTRY 0847 — 2018-05-26
+Den Rest tippe ich wohl ab. Im Zug hab ich Zeit.
+
+ENTRY 0848 — 2018-05-27
+Ein Mann gegenüber las mit bis zur Stelle mit der Unterhose. Dann guckte er sehr entschlossen aus dem Fenster.
+
+ENTRY 0849 — 2018-06-03
+Sichtschutzfolie gekauft.
+
+ENTRY 0850 — 2018-06-05
+Jetzt sehe ich selber nichts mehr, wenn der Rechner schief steht.
+
+ENTRY 0851 — 2018-08-18
+Sommerhitze. Meine Grafikkarte und ich konkurrieren um den letzten Kubikmeter kalte Luft.
+
+ENTRY 0852 — 2018-08-21
+Am Strand noch vor dem Frühstück im hanseatischen Schlafanzug ins Wasser. Für fünf Minuten gehörte die ganze Bucht mir und einem ziemlich lauten Schwan.
+
+ENTRY 0853 — 2018-08-22
+Auf dem Heimweg einen Prospekt für ein Haus am Rand von Travemünde mitgenommen. Keller trocken, Garten verwildert. Mein Typ.
+
+ENTRY 0854 — 2018-08-28
+Banktermin. Ich könnte es bezahlen, wenn ich künftig auf Nahrung und sämtliche Hobbys verzichte.
+
+ENTRY 0855 — 2018-09-01
+Sparauftrag erhöht. Eigenes Haus vor fünfundvierzig ist jetzt offiziell ein Ziel.
+
+ENTRY 0856 — 2018-09-05
+Rike hat mir einen Zollstock geschenkt. Für den Fortschritt, sagt, sie.
+
+ENTRY 0857 — 2018-09-08
+Mama bot mir Geld an. Sie und Papa sollen erst mal selber in Urlaub fahren.
+
+ENTRY 0858 — 2018-09-14
+Beide waren seit der Eröffnung kaum zusammen weg. Hab die Jungs zu einer Verschwörung eingeladen.
+
+ENTRY 0859 — 2018-09-17
+Jan macht den Einkauf, Malte die Lieferungen, ich alles, was piept.
+
+ENTRY 0860 — 2018-09-20
+Mama hat misstrauisch gefragt, warum wir alle drei gleichzeitig nett sind.
+
+ENTRY 0861 — 2018-10-06
+Sie sind tatsächlich verreist. Sieben Tage Dänemark. Erste Nachricht von Papa war ein Foto von einem Plunderstück mit Lineal daneben.
+
+ENTRY 0862 — 2018-10-08
+Montag ohne Mama. Die Meisterin in der Backstube hat uns gleich erklärt wer hier das Sagen hat. Erleichternd.
+
+ENTRY 0863 — 2018-10-09
+Kasse zwei piept. Mein Zuständigkeitsbereich.
+
+ENTRY 0864 — 2018-10-10
+Bonrolle verkehrt herum eingelegt. Vier Jahre Studium hätten dafür auch gereicht.
+
+ENTRY 0865 — 2018-10-11
+Malte hat die Torten ausgeliefert und sich beim Brautpaar zum Essen einladen lassen.
+
+ENTRY 0866 — 2018-10-12
+Jan will ihn künftig nach Stunden bezahlen die er wirklich fährt.
+
+ENTRY 0867 — 2018-10-13
+Ich hab am Abend selber Marzipanrosen gemacht. Die Hände wissen das noch ohne hinzugucken.
+
+ENTRY 0868 — 2018-10-14
+Mama zurück. Sie hat die Rosen aus der ganzen Auslage sofort rausgepickt. Du machst immer das äußere Blatt zu weit auf.
+
+ENTRY 0869 — 2018-10-15
+Hinterher hat sie eine eingepackt und mit nach Hause genommen.
+
+ENTRY 0870 — 2018-10-16
+Papa sagt, die steht jetzt neben meinem alten Ohr.
+
+ENTRY 0871 — 2019-02-16
+Zum Jahreswechsel hab ich mir vorgenommen jede Woche zu schreiben. Heute endlich der erste Eintrag. Auf dem Weihnachtsmarkt hab ich genug verdient um mir die Töpferscheibe leisten zu können die ich seit drei Jahren im Schaufenster anstarre. Jetzt steht das gute Stück unten und ich hab Rücken vom Schleppen der Tonpakete.
+
+ENTRY 0872 — 2019-02-19
+Erste Schale auf der eigenen Scheibe. Der Rand eiert reizend.
+
+ENTRY 0873 — 2019-02-22
+Zweite in sich zusammengesackt. Hund hätte daraus trinken können, wenn er sich hinlegt.
+
+ENTRY 0874 — 2019-02-25
+Bei Nummer vierzehn war plötzlich alles mittig und meine Hände wurden ganz ruhig.
+
+ENTRY 0875 — 2019-02-28
+Drei Stunden weg. Der Tee hatte schon eine Haut.
+
+ENTRY 0876 — 2019-03-02
+In Hamburg diskutiere ich seit Tagen über den Preis einer zusätzlichen Datenkopie. Es wäre angenehm, wenn Besprechungen auch irgendwann zentriert liefen.
+
+ENTRY 0877 — 2019-03-08
+Aylin hat mit mir eine Seite Zahlen zusammengestellt. Entscheidung in sieben Minuten.
+
+ENTRY 0878 — 2019-03-14
+Zur Belohnung Gasthaus. Rike hat einen Babysitter bis eins organisiert und um halb zwölf auf dem Tisch getanzt.
+
+ENTRY 0879 — 2019-03-15
+Ich war die Vernünftige. Ich hielt ihr Bier.
+
+ENTRY 0880 — 2019-03-17
+Und hab es ausgetrunken. Der Fehler lag im anschließenden Ersatz.
+
+ENTRY 0881 — 2019-06-08
+Heimfahrt mit dem Zug und einem Stück Kuchen auf den Knien. Mama hat das Café um den Nebenraum erweitert. Da wo früher Getränkekisten standen sitzen jetzt achtzehn Menschen unter Messingleuchten.
+
+ENTRY 0882 — 2019-06-09
+Papa trägt nur noch vormittags die Schürze. Nachmittags sitzt er als zahlender Gast am Fenster und kommentiert.
+
+ENTRY 0883 — 2019-06-11
+Er gibt Trinkgeld aus der eigenen Tasche. Mama verbucht es mit ausgesuchter Sorgfalt.
+
+ENTRY 0884 — 2019-06-13
+Auf Sturm zu zweit eine Seeschwalbe begleitet. Eigentlich hat sie uns begleitet, aber sie sah nach Führungskraft aus.
+
+ENTRY 0885 — 2019-06-18
+Jan hat einen neuen Rechner gebaut. Innen so ordentlich verkabelt, dass ich aus Neid einen Fehler gesucht hab.
+
+ENTRY 0886 — 2019-06-24
+Keinen gefunden. Hab ihm das sogar gesagt.
+
+ENTRY 0887 — 2019-06-25
+Eine Kollegin hat mich auf Sprachmodelle aufmerksam gemacht die angefangene Texte fortsetzen. Heute Abend die ersten Beispiele gelesen.
+
+ENTRY 0888 — 2019-06-27
+Wenn man so einem Ding meine alten Hefte gibt, würde es wohl auch nach drei Sätzen das Thema wechseln?
+
+ENTRY 0889 — 2019-06-28
+Aus Spaß eine winzige Wortkette aus den abgeschriebenen Seiten gebastelt. Sie hat Opa mit einer Birne verheiratet.
+
+ENTRY 0890 — 2019-06-29
+Doro verlangt eine Einladung.
+
+ENTRY 0891 — 2019-09-21
+Meine kleine Textmaschine redet jetzt in ganzen Halbsätzen Berlinisch. Am meisten sagt sie „Mama hat gesagt“. Statistisch einwandfreie Kindheit.
+
+ENTRY 0892 — 2019-09-22
+Alte Briefe ergänzt. Plötzlich unterschreibt sie alles mit Deine Kathi. Auch den Einkaufszettel.
+
+ENTRY 0893 — 2019-09-24
+Mich interessiert weniger, ob sie Sätze von mir nachmachen kann als, ob sie bei derselben Geschichte an dieselbe Stelle denken würde.
+
+ENTRY 0894 — 2019-09-26
+Test mit dem Wort Schulter. Ich denke an Mama und Paul. Der Rechner bietet Schweinebraten an. Zu viele Rezepte.
+
+ENTRY 0895 — 2019-09-28
+Hab die Rezepte getrennt. Jetzt fehlt ausgerechnet die Geschichte mit den Birnen.
+
+ENTRY 0896 — 2019-10-01
+Auf der Rückfahrt von Hamburg eine Zeichnung gemacht wie man jeder Notiz ihre Nachbarn lassen könnte.
+
+ENTRY 0897 — 2019-10-02
+Rike nennt das mein elektronisches Poesiealbum. Sie hat eine Seite mit einem Glitzerpferd beigesteuert.
+
+ENTRY 0898 — 2019-10-05
+Gespräch mit Mama über das Abtippen. Sie möchte vorher hören welche Stellen von ihr drin sind.
+
+ENTRY 0899 — 2019-10-07
+Versprochen. Die alten Aufnahmen bleiben bei mir.
+
+ENTRY 0900 — 2019-10-10
+Hab einen Ordner angelegt der nur für uns beide ist. Schon beim Namen musste ich grinsen. Finger weg, Kathi.

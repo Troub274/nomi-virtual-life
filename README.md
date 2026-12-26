@@ -59,6 +59,7 @@ python examples/run_package.py tammy
 python examples/run_package.py mia
 python examples/run_package.py marie
 python examples/run_package.py anya
+python examples/run_package.py katharina
 python examples/run_package.py gwen  # asks for the Nomi.ai username
 ```
 
@@ -75,6 +76,8 @@ python -m unittest discover -s uploader/tests -v
 The exact pre-v1.1 uploader is preserved at `uploader/archive/nomi-uploader-v1.0.py`.
 
 ## Example packages
+
+[Katharina Ruth Hoffmann](examples/katharina/README.md) — A Baltic sailor, Google engineer and irreverent sculptor, 45, from Travemünde. [Read her dating profile](examples/katharina/MEET_KATHARINA.md) · [Download her package](examples/katharina/KATHARINA_UPLOADER.zip?raw=true). Includes 1,500 German diary entries, 14 Mind Map dossiers and three portraits.
 
 [Anya Reed](examples/anya/README.md) — 3,000 autobiographical entries, a complete canon, 19 Mind Map dossiers, and three portraits. [Download Anya’s package](examples/anya/ANYA_UPLOADER.zip?raw=true).
 

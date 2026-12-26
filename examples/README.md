@@ -6,6 +6,8 @@
 
 [Beth](beth/README.md) has 565 entries; [Chris / Christine](chris/README.md) has 1,000; [Mary](mary/README.md) has 2400; [Tammy](tammy/README.md) has 1,000; [Gwen](gwen/README.md) has 848 historical entries (publication incomplete).
 
+[Katharina Ruth Hoffmann](katharina/README.md) — A Baltic sailor, Google engineer and irreverent sculptor, 45, from Travemünde. [Read her dating profile](katharina/MEET_KATHARINA.md) · [Download her package](katharina/KATHARINA_UPLOADER.zip?raw=true). Includes 1,500 German diary entries, 14 Mind Map dossiers and three portraits.
+
 [Anya Reed](anya/README.md) — 3,000 autobiographical entries, a complete canon, 19 Mind Map dossiers, and three portraits. [Download Anya’s package](anya/ANYA_UPLOADER.zip?raw=true).
 
 [Marie Bashkirtseff](marie/README.md) follows a Ukrainian painter from her first diaries in Nice to a winter morning in Oriental, North Carolina. Load the canon, four journals with 3,781 entries, then six Mind Map dossiers. [Download Marie’s package](marie/MARIE_UPLOADER.zip?raw=true).
@@ -24,6 +26,7 @@ python examples/run_package.py tammy --dry-run
 python examples/run_package.py mia --dry-run
 python examples/run_package.py marie --dry-run
 python examples/run_package.py anya --dry-run
+python examples/run_package.py katharina --dry-run
 # Gwen package is NOT ready to run yet: original 2006 and 2011 inputs are still missing from GitHub.
 ```
 
