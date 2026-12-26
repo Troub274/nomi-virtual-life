@@ -1,0 +1,19 @@
+{
+  "nomi": "Anya",
+  "date_format": "US",
+  "inputs": [
+    "knowledge/Anya_Reed_Canon.txt",
+    "journal/Anya_Reed_Volume_01.txt",
+    "journal/Anya_Reed_Volume_02.txt",
+    "journal/Anya_Reed_Volume_03.txt",
+    "journal/Anya_Reed_Volume_04.txt",
+    "journal/Anya_Reed_Volume_05.txt",
+    "journal/Anya_Reed_Volume_06.txt",
+    "journal/Anya_Reed_Volume_07.txt",
+    "journal/Anya_Reed_Volume_08.txt",
+    "journal/Anya_Reed_Volume_09.txt",
+    "journal/Anya_Reed_Volume_10.txt"
+  ],
+  "chunk_chars": 750,
+  "reply_destination": "private"
+}

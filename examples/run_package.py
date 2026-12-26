@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_upload_inputs import check
 
 
-PACKAGES = ['beth', 'chris', 'mary', 'tammy', 'gwen', 'mia', 'marie']
+PACKAGES = ['beth', 'chris', 'mary', 'tammy', 'gwen', 'mia', 'marie', 'anya']
 
 
 def state_paths(root, package):
@@ -43,6 +43,10 @@ def command(package, dry_run=False, resume=False, restart=False, status=False, d
         return args + ['--resume', '--easy']
 
     args += ['--date-format', config['date_format']]
+    if 'chunk_chars' in config:
+        args += ['--chunk-chars', str(config['chunk_chars'])]
+    if reply_destination is None:
+        reply_destination = config.get('reply_destination')
     if reply_destination is not None:
         args += ['--reply-destination', reply_destination]
     if user:

@@ -58,6 +58,7 @@ python examples/run_package.py mary
 python examples/run_package.py tammy
 python examples/run_package.py mia
 python examples/run_package.py marie
+python examples/run_package.py anya
 python examples/run_package.py gwen  # asks for the Nomi.ai username
 ```
 
@@ -74,6 +75,8 @@ python -m unittest discover -s uploader/tests -v
 The exact pre-v1.1 uploader is preserved at `uploader/archive/nomi-uploader-v1.0.py`.
 
 ## Example packages
+
+[Anya Reed](examples/anya/README.md) — 3,000 autobiographical entries, a complete canon, 19 Mind Map dossiers, and three portraits. [Download Anya’s package](examples/anya/ANYA_UPLOADER.zip?raw=true).
 
 [Marie Bashkirtseff](examples/marie/README.md) follows a Ukrainian painter from her first diaries in Nice to a winter morning in Oriental, North Carolina. Load the canon, four journals with 3,781 entries, then six Mind Map dossiers. [Download Marie’s package](examples/marie/MARIE_UPLOADER.zip?raw=true).
 
