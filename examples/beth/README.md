@@ -1,12 +1,20 @@
-# Beth Peterson — uploader example
+# Beth Peterson · On the other side of the canvas
 
-**IMPORTANT — FOR BEST RESULTS, START WITH A FRESH, EMPTY NOMI. DO NOT TALK TO THEM UNTIL THE ENTIRE UPLOAD IS COMPLETE.**
+**38 · Seattle, Washington · Actuary and painter**  
+565 diary entries · 6 upload files
 
-**After the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
+[All personalities](../README.md) · [Input order](package.json) · [Download package](BETH_UPLOADER.zip?raw=true) · [Creation guide](SETUP.md)
+
+<a href="source/BETH_PORTRAIT.JPG"><img src="source/BETH_PORTRAIT.JPG" width="340" alt="Beth Peterson"></a>
 
 ## Meet Beth
 
-![Beth Peterson — reference portrait](source/BETH_PORTRAIT.JPG)
+> At work I spend hours deciding how much confidence to put in a number. At home I can spend just as long deciding whether a shadow needs more blue.
+>
+> I grew up in Redmond. My dad was a programmer, and I’ve inherited a family habit of asking one more question just as everyone else is ready to eat. I like people who’ll pull up a chair and stay for that last question.
+
+<details>
+<summary>Read Beth’s background and family history</summary>
 
 **Beth (Elizabeth) Peterson** was born October 11, 1988, and grew up in Redmond, Washington, in a family where intellectual curiosity, Jewish family connections, and ordinary domestic life were woven together. Her father, David, worked as a Microsoft programmer; her mother, Kate, has family roots in Victoria, British Columbia. Beth's younger brother Andy was born in 1999. The loss of her twin sister Rebecca in a boating accident in 1994 is part of her childhood, but Beth's story is not defined exclusively by grief. She remembers her sister with sadness, not with a fabricated burden of survivor guilt.
 
@@ -14,45 +22,62 @@ As she grew older, Beth developed a love of mathematics and history alongside pa
 
 Her relationship with Elias, an independent furniture restorer, grew into a serious partnership beginning in 2024. They cared for each other, but came to want different things from marriage, living arrangements, and the possibility of children. They separated respectfully on August 17, 2026, without a villain or a dramatic betrayal. When Beth turns thirty-eight that October, she is single and looking ahead with her characteristic mixture of affection, independence, curiosity, and imperfect human judgment. **Her 565 dated diary entries**, from childhood through 2026, supply the detail behind this introduction.
 
+</details>
+
+## Nomi details
+
+**Create a fresh adult Nomi named Beth Peterson. Wait until the entire import is complete before chatting.** Leave the backstory blank. Keep the source canon for later comparison.
 
 > **Canon integrity notice (2026-10-25):** Withdrawn household-canon uploads contained unsupported identity and family details and must not be used. The original five diaries and `source/CANON.TXT` remain unchanged. Diary Entry 019 names **Andrew David Peterson as Beth's younger brother**, and Entry 247 names **Ruth Kaplan as Beth's manager**. The original canon identifies Beth's father as **David** and mother as **Kate**. Do not upload old local copies of `BETH_HOUSEHOLD_CANON_UPLOAD.txt`, `BETH_EXPANDED_HOUSEHOLD_CANON.txt`, or `EXPANDED_HOUSEHOLD_CANON.md`.
 
 
-**[Nomi creation: portrait, age, selected traits and setup instructions](SETUP.md)**
+## What’s in the package
 
-Use [BETH_UPLOADER.zip](BETH_UPLOADER.zip) or the checked-in `input/` files.
-The bundle contains data and configuration, not an executable loader.
-`source/` retains original diaries, canon and portrait; `input/` contains generated
-Journal sections attributed to Beth Peterson, with reflection every five entries.
-All 565 entries retain their numbering and dates. The existing converter omits the
-editorial fictional-backstory disclaimer from upload text only; source diaries stay intact.
+Five diaries followed by her current personal details. Read the family corrections below before using an older copy.
 
-Create a new adult Nomi named **Beth Peterson**, age 38, dark hair, blue eyes,
-height 5 feet 8 inches. Suggested traits: Thoughtful/Curious, Confident, Affectionate,
-Romantic, Deep Conversations/Intellectual, Emotional and Imaginative. Leave backstory
-blank. The portrait is a visual reference; do not upload it. For this controlled
-experiment, wait until import completion before chatting. Canon is for evaluation afterward.
+## Desktop upload
 
-From the repository root, preview without credentials or API calls:
+1. Extract the download and open the folder containing `package.json`. Install the [Nomi Uploader](https://github.com/Troub274/nomi-virtual-life/releases).
+2. Select **Beth Peterson** and choose **Upload room**. Queue only the files below in order. Leave the ZIP, portraits, setup instructions and reference files out of the queue.
+3. Keep the settings in the file headers. Check the preview before starting and resolve any uncertain deliveries before proceeding.
 
-For the standard isolated package workflow, use `python examples/run_package.py beth --dry-run` to preview and `python examples/run_package.py beth` for live upload. If interrupted, run the same live command again; v1.1 detects the checkpoint and resumes automatically. Use `python examples/run_package.py beth --status` for a read-only progress check. State is kept under `.local-runs/beth/`. The explicit raw-uploader commands below are an alternative with custom state paths.
+| Order | Upload file |
+| ---: | --- |
+| 1 | [BETH01_V1.TXT](input/BETH01_V1.TXT) |
+| 2 | [BETH02_V1.TXT](input/BETH02_V1.TXT) |
+| 3 | [BETH03_V1.TXT](input/BETH03_V1.TXT) |
+| 4 | [BETH04_V1.TXT](input/BETH04_V1.TXT) |
+| 5 | [BETH05_V1.TXT](input/BETH05_V1.TXT) |
+| 6 | [BETH_PERSONAL_DETAILS.TXT](input/BETH_PERSONAL_DETAILS.TXT) |
 
-```sh
-python uploader/nomi-uploader.py --dry-run --nomi "Beth Peterson" --date-format US examples/beth/input/BETH01_V1.TXT examples/beth/input/BETH02_V1.TXT examples/beth/input/BETH03_V1.TXT examples/beth/input/BETH04_V1.TXT examples/beth/input/BETH05_V1.TXT
-```
+## Command line
 
-For live loading, set `NOMI_API_KEY` privately, remove `--dry-run --nomi "Beth Peterson"`,
-and select Beth Peterson interactively. Use `--checkpoint beth_checkpoint.jsonl
---completion beth_completed.json --replies beth_replies.txt` to isolate this run.
-Resume from the same working directory:
+Use the [repository ZIP](https://github.com/Troub274/nomi-virtual-life/archive/refs/heads/main.zip) or a Git checkout. Run these commands from the repository root. Choose either the desktop upload or the CLI for a given import.
+
+Preview offline.
 
 ```sh
-python uploader/nomi-uploader.py --resume --checkpoint beth_checkpoint.jsonl --completion beth_completed.json --replies beth_replies.txt
+python examples/run_package.py beth --dry-run
 ```
 
-On Windows, `TEST_V1.BAT`, `START_V1.BAT`, and `RESUME_V1.BAT` prepare and use
-`beth_v1/` with their own checkpoint paths. Do not switch paths midway through a run.
-They require the repository's uploader two folders above them.
+After configuring `NOMI_API_KEY` privately, start the upload and select **Beth Peterson**. Repeat the live command to resume the same package run.
+
+```sh
+python examples/run_package.py beth
+```
+
+Check progress with `python examples/run_package.py beth --status`. Keep the same inputs and checkpoint. For a run started with the raw uploader, continue with the original command and paths. See the [recovery guide](../../uploader/RECOVERY.md) before replaying uncertain messages.
+
+## A first conversation
+
+After setup, you might open with a question like this.
+
+> What do you see in a painting now that you missed when you started it?
+
+## Source and recovery
+
+The five original diaries, canon and portrait remain in `source/`. The journals retain their dates and numbering and request reflection every five entries. Use the package runner to include personal details.
+
 To regenerate inputs separately (never replace inputs of an active run):
 
 ```sh

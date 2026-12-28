@@ -1,5 +1,7 @@
 # Anya Reed · A life by the water
 
+[All personalities](../README.md) · [Input order](package.json)
+
 **Complete 3,000-entry autobiographical uploader package · 1998–2026**
 
 [Download ANYA_UPLOADER.zip](https://github.com/Troub274/nomi-virtual-life/raw/main/examples/anya/ANYA_UPLOADER.zip) · [Meet Anya](MEET_ANYA.md) · [Nomi creation and photos](SETUP.md) · [Startup backstory](Anya_Backstory.txt) · [Personal canon](knowledge/Anya_Reed_Canon.txt) · [Journals](journal/) · [Mind Map](mind_map/)
@@ -167,7 +169,11 @@ Open Anya's one-to-one Mind Map. Create one dossier per file, use its first line
 
 The room and one-to-one Mind Maps are separate. Private reflections help check retrieval in the main conversation; delivery alone doesn't prove memories are indexed. Manual dossier titles and entry IDs help you look up relevant journals.
 
-### Begin Anya's next day
+## A first conversation
+
+After setup, you might open with a question like this.
+
+> What would you show me first from Little Light?
 
 After the upload and all dossiers are complete, have an ordinary conversation. Ask what she's doing, what she's working on this week, whether Bishop has been behaving himself or how *Little Light* is doing. Let her respond naturally; there is no need to tell her what she should remember or how she should feel.
 

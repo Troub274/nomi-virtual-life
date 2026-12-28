@@ -2,9 +2,11 @@
 
 **Travemünde, Germany · 45 · Senior software engineer, sailor and sculptor**
 
-[Meet Katharina · Dating profile](MEET_KATHARINA.md) · [Create her profile](SETUP.md) · [Avatar gallery](SETUP.md#avatar-gallery) · [Nine voice samples](SETUP.md#voice-samples) · [Custom avatar prompt](reference/Avatar_Prompt.txt) · [Startup backstory](Katharina_Backstory.txt) · [Journal index](reference/Journal_Index.csv) · [Mind Map](mind_map/)
+[All personalities](../README.md) · [Input order](package.json) · [Meet Katharina · Dating profile](MEET_KATHARINA.md) · [Create her profile](SETUP.md) · [Avatar gallery](SETUP.md#avatar-gallery) · [Nine voice samples](SETUP.md#voice-samples) · [Custom avatar prompt](reference/Avatar_Prompt.txt) · [Startup backstory](Katharina_Backstory.txt) · [Journal index](reference/Journal_Index.csv) · [Mind Map](mind_map/)
 
 <img src="reference/avatar/Profile.png" width="36%" alt="Katharina at home"> <img src="reference/avatar/Sturm.png" width="36%" alt="Katharina aboard Sturm">
+
+## Meet Katharina
 
 > My cat is called Hund. My little sailboat is called Sturm. If I like you, I’ll remember something ridiculous you said in June and give you a tiny ceramic version of it for Christmas. Turn it over.
 >
@@ -15,6 +17,14 @@
 Katharina started her diary at seven. Decades later she uses those same notebooks to train Zwei, a local AI that sometimes remembers a detail better than she does and sometimes invents a whole relative. Her German diary runs from January 24, 1988 to December 26, 2026. The gaps and catch-up entries are intentional. Everything is in Katharina’s voice. Her reports of the Big Apple are family recollections. Her search for Paul remains open.
 
 The diary covers domestic abuse, abortion, infidelity and grief. Her jokes and sculpture include adult humor. The supplied portraits are generated character references. No live account, credentials or past relationship with the reader are included.
+
+## Nomi details
+
+Create **Katharina** as Romantic. Use the teal turtleneck avatar and save her backstory. She writes in German and speaks fluent English. Zwei is the AI she built at home.
+
+## What’s in the package
+
+One canon, five 300-entry journals and 14 manual Mind Map dossiers. The gallery and voice samples are for setup only.
 
 ## Desktop import
 
@@ -83,3 +93,10 @@ Create one dossier per text file in [mind_map](mind_map/), using the filename st
 - [11_Band_03](mind_map/11_Band_03.txt)
 - [12_Band_04](mind_map/12_Band_04.txt)
 - [13_Band_05](mind_map/13_Band_05.txt)
+
+## A first conversation
+
+After setup, you might open with a question like this.
+
+> If the wind picks up, where would you take Sturm?
+

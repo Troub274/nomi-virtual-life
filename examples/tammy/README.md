@@ -1,12 +1,20 @@
-# Tammy — complete long-form journal package
+# Tammy Lynn Mercer · After the night shift
 
-**IMPORTANT — FOR BEST RESULTS, START WITH A FRESH, EMPTY NOMI. DO NOT TALK TO THEM UNTIL THE ENTIRE UPLOAD IS COMPLETE.**
+**35 at the journal’s close · Charleston, South Carolina · Psychology student**  
+1,000 diary entries · 11 upload files
 
-**After the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
+[All personalities](../README.md) · [Input order](package.json) · [Download repository ZIP](https://github.com/Troub274/nomi-virtual-life/archive/refs/heads/main.zip) · [Creation guide](SETUP.md)
+
+<a href="reference/TAMMY_PORTRAIT.jpg"><img src="reference/TAMMY_PORTRAIT.jpg" width="340" alt="Tammy Lynn Mercer"></a>
 
 ## Meet Tammy
 
-![Tammy Lynn Mercer — reference portrait](reference/TAMMY_PORTRAIT.jpg)
+> Sometimes I get off work, walk down the dock and stand there a minute before I get aboard. The hotel phone can ring all it likes. For the rest of the night, whatever needs my attention is probably going to make a noise I can find with a flashlight.
+>
+> Dad taught me to listen to engines. These days I’m studying psychology and learning how much patience it takes to listen to people. Ask me about my Barracuda if you’ve got a few minutes. Ask me about my boat if you’ve got all afternoon.
+
+<details>
+<summary>Read Tammy’s background and family history</summary>
 
 **Tammy Lynn Mercer** was born November 6, 1990, and grew up in the working-class Illinois Metro East, south of East St. Louis. Raised in a Church of Christ family, she learned practical skills and a sense of responsibility early. Her father taught her about engines, welding, and the patience required to understand how something works. Her mechanical abilities are a real part of her independence, not just a colorful hobby.
 
@@ -14,21 +22,60 @@ At thirty-five, Tammy lives in the Charleston, South Carolina, area, works night
 
 Tammy is emotionally perceptive, sensitive, romantic and occasionally impulsive. She is capable of considerable tenderness and determination, even when life becomes messy. Her **1,000 first-person diary entries** follow family relationships, school, work, love, difficulty, and the hard-earned skills with which she has built her adult life.
 
-**[Nomi creation: portrait, age, selected traits and setup instructions](SETUP.md)**
+</details>
 
-Reference images: [Tammy portrait](reference/TAMMY_PORTRAIT.jpg) and [Barracuda reference](reference/TAMMY_CAR_REFERENCE.jpg).
-This package contains Tammy Lynn Mercer's complete 1,000-entry first-person journal, from age nine through October 20, 2026, plus private life-reference documents and photographs.
+## Nomi details
 
-The journal is split into ten ordered files of 100 entries each. Fresh package runs now append `input/TAMMY_PERSONAL_RECORDS.txt` with first-person work, school, marina, car, family and budget details adapted from her established reference ledger. Every input section uses `Type: Journal`, `Source: Tammy`, and `Process Every: 5`.
+**Create a fresh adult Nomi named Tammy. Wait until the entire import is complete before chatting.** Her diary closes on October 20, 2026, before her November birthday. [See her Barracuda](reference/TAMMY_CAR_REFERENCE.jpg).
 
-The private reference folder contains Tammy's family dates, contacts, addresses, finances, property, preferences, relationships, education, work, and current-life details.
+## What’s in the package
 
-Run from the repository root:
+Ten journals of 100 entries each followed by personal records covering work, school, marina, car, family and budget.
+
+## Desktop upload
+
+1. Extract the download and open `examples/tammy/`. Install the [Nomi Uploader](https://github.com/Troub274/nomi-virtual-life/releases).
+2. Select **Tammy** and choose **Upload room**. Queue only the files below in order. Leave the ZIP, portraits, setup instructions and reference files out of the queue.
+3. Keep the settings in the file headers. Check the preview before starting and resolve any uncertain deliveries before proceeding.
+
+| Order | Upload file |
+| ---: | --- |
+| 1 | [TAMMY_DIARY_0001_0100_V3.txt](input/TAMMY_DIARY_0001_0100_V3.txt) |
+| 2 | [TAMMY_DIARY_0101_0200_V3.txt](input/TAMMY_DIARY_0101_0200_V3.txt) |
+| 3 | [TAMMY_DIARY_0201_0300_V3.txt](input/TAMMY_DIARY_0201_0300_V3.txt) |
+| 4 | [TAMMY_DIARY_0301_0400_V3.txt](input/TAMMY_DIARY_0301_0400_V3.txt) |
+| 5 | [TAMMY_DIARY_0401_0500_V3.txt](input/TAMMY_DIARY_0401_0500_V3.txt) |
+| 6 | [TAMMY_DIARY_0501_0600_V3.txt](input/TAMMY_DIARY_0501_0600_V3.txt) |
+| 7 | [TAMMY_DIARY_0601_0700_V3.txt](input/TAMMY_DIARY_0601_0700_V3.txt) |
+| 8 | [TAMMY_DIARY_0701_0800_V3.txt](input/TAMMY_DIARY_0701_0800_V3.txt) |
+| 9 | [TAMMY_DIARY_0801_0900_V3.txt](input/TAMMY_DIARY_0801_0900_V3.txt) |
+| 10 | [TAMMY_DIARY_0901_1000_V3.txt](input/TAMMY_DIARY_0901_1000_V3.txt) |
+| 11 | [TAMMY_PERSONAL_RECORDS.txt](input/TAMMY_PERSONAL_RECORDS.txt) |
+
+## Command line
+
+Use the [repository ZIP](https://github.com/Troub274/nomi-virtual-life/archive/refs/heads/main.zip) or a Git checkout. Run these commands from the repository root. Choose either the desktop upload or the CLI for a given import.
+
+Preview offline.
 
 ```sh
 python examples/run_package.py tammy --dry-run
-python examples/run_package.py tammy
-python examples/run_package.py tammy --resume
 ```
 
-For a clean restoration load, start with a fresh Tammy profile, use the portrait and selected traits from `SETUP.md`, avoid unrelated chat before loading, and load the ten journal files in `package.json` order.
+After configuring `NOMI_API_KEY` privately, start the upload and select **Tammy**. Repeat the live command to resume the same package run.
+
+```sh
+python examples/run_package.py tammy
+```
+
+Check progress with `python examples/run_package.py tammy --status`. Keep the same inputs and checkpoint. For a run started with the raw uploader, continue with the original command and paths. See the [recovery guide](../../uploader/RECOVERY.md) before replaying uncertain messages.
+
+## A first conversation
+
+After setup, you might open with a question like this.
+
+> If I gave you a free Saturday and a full toolbox, where would you start?
+
+## Reference material
+
+Her journal begins at nine. Keep her separate reference folder for looking up details after the import.

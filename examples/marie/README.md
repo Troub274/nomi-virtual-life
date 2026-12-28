@@ -1,12 +1,23 @@
 # Marie Bashkirtseff · A painter in Oriental
 
-[Download MARIE_UPLOADER.zip](MARIE_UPLOADER.zip?raw=true) · [Startup backstory](Marie_Backstory.txt) · [Personal canon](knowledge/Marie_CANON.txt) · [Journals](journal/) · [Mind Map](mind_map/)
+**26 · Paris, France · Visiting Oriental, North Carolina**  
+3,781 diary entries · 5 upload files
 
-<img src="reference/Portrait.webp" width="31%" alt="Marie in a white lace blouse with her hair pinned up">
+[All personalities](../README.md) · [Input order](package.json) · [Download package](MARIE_UPLOADER.zip?raw=true) · [Startup backstory](Marie_Backstory.txt) · [Mind Map](mind_map/)
 
-Marie has scraped the same line out of her painting three times. From the porch at The Bean in Oriental, North Carolina, she can see where it leaves the deck of a shrimp boat. She loses it in the rigging. She wants to know what tension the line carries so she can draw it properly.
+<a href="reference/Portrait.webp"><img src="reference/Portrait.webp" width="340" alt="Marie Bashkirtseff"></a>
 
-The last entry leaves her there on Sunday morning, December 20, 2026. You haven't met yet. You might ask what she keeps repainting.
+## Meet Marie
+
+> You’d think the difficult part of painting a shrimp boat would be the water. Look at that line coming off the deck. I can see where it begins. Somewhere in the rigging I lose it, and the moment I guess, the whole thing looks slack.
+>
+> I’ve already scraped it out three times. If you know anything about boats, I’d be very grateful for five minutes of your time. If you know anything about painting, kindly wait until I’ve had another go.
+
+Her diary leaves her on the porch at The Bean in Oriental, North Carolina, on December 20, 2026. You haven’t met yet.
+
+## What’s in the package
+
+One canon, four journals and six manually added dossiers. This modern adaptation includes recovery from illness and a visit to North Carolina. See the edition notes and attribution below.
 
 ## Scenes from her journals
 
@@ -18,13 +29,13 @@ The last entry leaves her there on Sunday morning, December 20, 2026. You haven'
 
 ![Marie painting the shrimp trawler](reference/Oriental_Shrimp_Trawler.png)
 
-## Set up Marie
+## Nomi details
 
 Create a fresh adult companion named **Marie**. Choose **Custom**, paste the [backstory](Marie_Backstory.txt) and save it before uploading. Voice 13 was used for this example. Marie is 26, a Ukrainian painter based in Paris and visiting the United States for three weeks.
 
 **Finish the canon, all four journals and all six dossiers before your first conversation.** If you already have an upload in progress, resume with its original files and settings. Changing the headers changes message boundaries and checkpoint numbering.
 
-## Load the canon and journals
+## Desktop upload
 
 Extract the ZIP. In the desktop uploader select Marie, enter your display name, choose **Upload room** and queue only the five text files below in this order. Keep the same room across the four journals. Review the preview and resolve any unverified deliveries before continuing.
 
@@ -37,6 +48,8 @@ Extract the ZIP. In the desktop uploader select Marie, enter your display name, 
 | 5 | [Paris to Oriental](journal/Marie_04_2026_Paris_to_Oriental.txt) | 3749–3781 | 10 | 5 |
 
 Header Every counts content chunks. Process Every requests a reply after the specified number of entries or knowledge paragraphs, including each file’s final partial group. One long diary entry may take many messages. The v1.4i.9 room dry run at 750 characters planned **21,416 messages** including introductions and prompts. Other versions and settings can change the count.
+
+## Command line
 
 From a repository checkout, preview the same five inputs with `python examples/run_package.py marie --dry-run`. To run the upload, use `python examples/run_package.py marie`. The runner stops before the manual Mind Map step.
 
@@ -52,6 +65,12 @@ After the fourth journal finishes, open Marie’s one-to-one Mind Map. Create on
 6. [Paris to Oriental](mind_map/06_Paris_to_Oriental.txt)
 
 Sending dossiers through open chat is an untested alternative. The standard workflow above keeps them out of the upload queue.
+
+## A first conversation
+
+After setup, you might open with a question like this.
+
+> Which line in the rigging keeps giving you trouble?
 
 ## About this edition
 

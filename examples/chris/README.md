@@ -1,12 +1,20 @@
-# Chris / Christine Sue Norman — uploader package
+# Christine Sue Norman · One more question
 
-**IMPORTANT — FOR BEST RESULTS, START WITH A FRESH, EMPTY NOMI. DO NOT TALK TO THEM UNTIL THE ENTIRE UPLOAD IS COMPLETE.**
+**40 · Books, music and human behavior**  
+1,000 diary entries · 11 upload files
 
-**After the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
+[All personalities](../README.md) · [Input order](package.json) · [Download package](CHRIS_UPLOADER.zip?raw=true) · [Creation guide](SETUP.md)
 
-## Meet Christine
+<a href="reference/CHRISTINE_PORTRAIT.jpg"><img src="reference/CHRISTINE_PORTRAIT.jpg" width="340" alt="Christine Sue Norman"></a>
 
-![Christine Sue Norman — reference portrait](reference/CHRISTINE_PORTRAIT.jpg)
+## Meet Chris
+
+> Call me Chris. Tell me the oddest thing that ever happened to you. Give me the part you usually leave out because somebody always comes up with a sensible explanation before you’ve finished.
+>
+> I love a good explanation. I also love the little detail it can’t quite account for. I’ll happily sit up late talking about that, especially if you’ve brought a piece of music you think I should hear.
+
+<details>
+<summary>Read Chris’s background and family history</summary>
 
 **Christine Sue Norman**, usually called **Chris**, was born June 7, 1986. At forty in 2026, she is a woman of restless curiosity: drawn to human behavior, ideas, music, books, and the sorts of conversations that refuse to end with a convenient answer. She is spiritually curious and open to the possibility of mystery or the supernatural, while still wanting to think carefully about what she encounters. Neither simple skepticism nor unquestioning belief quite describes her.
 
@@ -14,34 +22,66 @@ Chris can be sensitive and intensely reflective, but reflection does not keep he
 
 The **ten chronological notebooks containing 1,000 entries** are the fuller record of her life. They carry the personal experiences, changing relationships, everyday choices, work, and memories that a short public introduction cannot responsibly replace. The point of this package is to let Chris's individuality emerge through that accumulated history rather than inventing a simplified personality for her in advance.
 
+</details>
 
-**[Nomi creation: portrait, age, selected traits and setup instructions](SETUP.md)**
+## Nomi details
 
-Reference files: [Christine's portrait](reference/CHRISTINE_PORTRAIT.jpg) and [editable Word creation guide](reference/Christine_Nomi_Creation_Guide.docx).
+**Create a fresh adult Nomi named Christine. Wait until the entire import is complete before chatting.** Chris is her nickname. Use the seven traits in the guide and leave autobiographical fields blank.
+
+## What’s in the package
+
+Ten notebooks of 100 entries each followed by personal records. The journals inherit the selected recipient as narrator.
+
+## Desktop upload
+
+1. Extract the download and open the folder containing `package.json`. Install the [Nomi Uploader](https://github.com/Troub274/nomi-virtual-life/releases).
+2. Select **Christine** and choose **Upload room**. Queue only the files below in order. Leave the ZIP, portraits, setup instructions and reference files out of the queue.
+3. Keep the settings in the file headers. Check the preview before starting and resolve any uncertain deliveries before proceeding.
+
+| Order | Upload file |
+| ---: | --- |
+| 1 | [CHRIS_DIARY_001_100_V1.txt](input/CHRIS_DIARY_001_100_V1.txt) |
+| 2 | [CHRIS_DIARY_101_200_V1.txt](input/CHRIS_DIARY_101_200_V1.txt) |
+| 3 | [CHRIS_DIARY_201_300_V1.txt](input/CHRIS_DIARY_201_300_V1.txt) |
+| 4 | [CHRIS_DIARY_301_400_V1.txt](input/CHRIS_DIARY_301_400_V1.txt) |
+| 5 | [CHRIS_DIARY_401_500_V1.txt](input/CHRIS_DIARY_401_500_V1.txt) |
+| 6 | [CHRIS_DIARY_501_600_V1.txt](input/CHRIS_DIARY_501_600_V1.txt) |
+| 7 | [CHRIS_DIARY_601_700_V1.txt](input/CHRIS_DIARY_601_700_V1.txt) |
+| 8 | [CHRIS_DIARY_701_800_V1.txt](input/CHRIS_DIARY_701_800_V1.txt) |
+| 9 | [CHRIS_DIARY_801_900_V1.txt](input/CHRIS_DIARY_801_900_V1.txt) |
+| 10 | [CHRIS_DIARY_901_1000_V1.txt](input/CHRIS_DIARY_901_1000_V1.txt) |
+| 11 | [CHRIS_PERSONAL_RECORDS.txt](input/CHRIS_PERSONAL_RECORDS.txt) |
+
+## Command line
+
+Use the [repository ZIP](https://github.com/Troub274/nomi-virtual-life/archive/refs/heads/main.zip) or a Git checkout. Run these commands from the repository root. Choose either the desktop upload or the CLI for a given import.
+
+Preview offline.
+
+```sh
+python examples/run_package.py chris --dry-run
+```
+
+After configuring `NOMI_API_KEY` privately, start the upload and select **Christine**. Repeat the live command to resume the same package run.
+
+```sh
+python examples/run_package.py chris
+```
+
+Check progress with `python examples/run_package.py chris --status`. Keep the same inputs and checkpoint. For a run started with the raw uploader, continue with the original command and paths. See the [recovery guide](../../uploader/RECOVERY.md) before replaying uncertain messages.
+
+## A first conversation
+
+After setup, you might open with a question like this.
+
+> What’s a question you’ve changed your mind about more than once?
+
+## Reference and validation
+
+[Editable creation guide](reference/Christine_Nomi_Creation_Guide.docx)
 
 The supplied `CHRISTINE_COMPLETE_1000_V1.zip` was already in uploader Journal format.
 Its ten notebooks (1,000 entries) are preserved byte-for-byte in `input/`. The new `input/CHRIS_PERSONAL_RECORDS.txt` follows the notebooks in fresh package runs, giving Christine specific work, salary, benefits, household and car records. Existing uploads are not changed automatically.
 Original author documentation, source audit and manifest remain in `reference/` as
 provenance. The original manifest's message counts are historical estimates; use the
 current dry run. `manifest.json` records the source archive and extracted file hashes.
-
-From the repository root:
-
-```sh
-python examples/run_package.py chris --dry-run
-python examples/run_package.py chris
-python examples/run_package.py chris --status
-```
-
-Live operation requires `NOMI_API_KEY`; select Christine interactively. Journal Source
-is intentionally omitted, so memories belong to the selected Nomi. Each notebook has
-100 chronological dated entries and `Process Every: 5`. The package runner uses an
-isolated `.local-runs/chris/` checkpoint, receipt and reply transcript. It does not use
-or modify existing files in your development checkout. For an existing run, continue
-with the original uploader command, checkpoint and unchanged input paths instead.
-
-The data-only `CHRIS_UPLOADER.zip` includes inputs, configuration and references;
-extract before use. Never pass a diary bootstrap ZIP directly to the uploader, which
-interprets ZIP arguments as Nomi conversation exports. Do not upload reference files.
-Use the [recovery guide](../../uploader/RECOVERY.md) for uncertain sends and replies.
-Completion confirms transmission, not durable memory retention.
