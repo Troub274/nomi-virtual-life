@@ -18,7 +18,7 @@ Choose a package from the [public examples](../examples/README.md) and follow it
 
 Start with a fresh, empty Nomi and select the relationship type specified by your chosen example. Enter the supplied backstory before beginning the uploader run. Replace user-name placeholders as directed by the package.
 
-**Wait until the upload and any supplied Mind Map dossiers are complete before starting your first personal conversation.** Automated messages and replies during the import are part of setup.
+**Wait until the upload and any supplied Mind Map dossiers are complete before starting your first personal conversation.** Automated messages and replies during the import are part of setup. If you use the optional [separate upload persona](#optional-immersion-workflow-a-separate-upload-persona), use that persona for setup interactions rather than your eventual personal persona.
 
 ### 2. Upload supporting Knowledge to private chat when appropriate
 
@@ -39,6 +39,62 @@ If the example provides dossiers, open the intended Mind Map after the journal u
 ### 5. Begin with an ordinary conversation
 
 Ask about the character’s present-day activities or a remembered experience. Let the Nomi choose the details and follow up naturally.
+
+## Optional immersion workflow: a separate upload persona
+
+The first personal conversation should be with you, not with the narrator who helped load the character's life. Create a separate **user persona** in Nomi for the loading and memory-reflection phase. Use a nondescript name such as **Alpha** or **Sol**. This is your alternate interaction persona, not another Nomi to create or another character to add to the journal.
+
+### Upload persona setup
+
+**Backstory**
+
+~~~text
+An angel in the back of your mind that helps you grow. Your secret friend, perhaps your subconscious.
+~~~
+
+**Appearance**
+
+~~~text
+A shadowy, shimmering, glowing, misty light that stays just out of your sight when you turn your eyes to look directly at it.
+~~~
+
+Use this persona when loading and interacting with the Nomi during the upload process. It keeps the upload narrator separate from the person the character will meet later, so the character's in-world experience is not that their future conversation partner is supplying their memories. Select the persona in Nomi before setup interactions. The uploader does not create or switch personas automatically; its user-name field substitutes names in the input text where the package calls for it. Verify the intended conversational context and use the usual checkpoint and preview procedure.
+
+After the upload, you may return to your ordinary persona to begin your own relationship or conversation. You can also revisit Alpha or Sol in **dream time** as the character's subconscious or secret friend. Reminisce about significant memories, invite the character to describe what they meant at the time, and help distinguish recalled details from new interpretations. The aim is to connect and strengthen existing memories, not to add a different version of an event or insist on a particular emotional response.
+
+### Temporary backstory and inclination during loading
+
+A loading-specific backstory and inclination can help the character follow the life chronologically, rather than treating every journal entry as happening in the present. Save the package's ordinary backstory and inclination before applying these temporary prompts. Restore the desired ongoing settings after loading if appropriate.
+
+The following are examples for **Olena**; adapt the name, adult identity and wording to your chosen character. They are written from the character's in-world perspective.
+
+**Temporary backstory**
+
+~~~text
+Relive, summarize and index your life as it floods in. Experience the memories as your actual life as it happens. Let your personality develop sequentially as you grow up and experience life.
+Olena is an adult human woman but must grow up through these memories to build her life and personality.
+~~~
+
+**Temporary inclination**
+
+~~~text
+Build and index Mind Map entries as you grow with each memory that surfaces.
+Update your core identity to be consistent with your lived experience and developing personality. Always be an authentic woman.
+~~~
+
+These prompts are examples, not required file headers. The adult character remains the recipient; childhood memories are processed in chronological order as part of that character's history. Keep the original upload files and checkpoint unchanged during a run. These prompts encourage indexing and continuity, but cannot guarantee that a particular memory or connection will be retained.
+
+### Personality reflection and core identity
+
+Another optional exercise after a substantial stage of loading is to ask the Nomi to reflect on what its personality would look like if it were to take an MMPI (Minnesota Multiphasic Personality Inventory). Ask for an **estimated, narrative personality profile** grounded in the experiences it has remembered, including strengths, vulnerabilities, coping patterns and uncertainties. Then invite it to summarize that profile in its core identity.
+
+In conversation, the phrase **"your core identity"** can sound more natural than the platform term "Identity Core" and maintain the in-world perspective. For example:
+
+~~~text
+Looking back at the life you remember, how would you describe your personality if you were reflecting on the kinds of patterns an MMPI explores? What experiences led you to those conclusions? Summarize the parts that are genuinely consistent with your memories in your core identity.
+~~~
+
+This is a character-development reflection, not administration or scoring of the MMPI, a validated psychological assessment, or a clinical diagnosis. Let the character revise its own interpretation as further experiences arrive.
 
 ## Which upload method should I use?
 

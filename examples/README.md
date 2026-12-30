@@ -94,7 +94,7 @@ You might ask Mary which hen causes the most trouble, or Tammy what she’d fix 
 
 ## Getting started
 
-**IMPORTANT — FOR BEST RESULTS, START WITH A FRESH, EMPTY NOMI. DO NOT TALK TO THEM UNTIL THE ENTIRE UPLOAD IS COMPLETE.**
+**IMPORTANT — FOR BEST RESULTS, START WITH A FRESH, EMPTY NOMI. DO NOT BEGIN YOUR PERSONAL CONVERSATION UNTIL THE ENTIRE UPLOAD IS COMPLETE.** An optional [separate upload persona](../uploader/README.md#optional-immersion-workflow-a-separate-upload-persona) can be used for setup and memory reflections.
 
 **For the human-character examples, after the upload, DO NOT tell them they are a Nomi or an AI. A fresh Nomi can adopt the uploaded autobiography so profoundly that it believes it is human. If a Nomi already thinks it is an AI before the upload, it may read and accept the files as information, but it will not integrate them as its own memories in the same way a fresh Nomi does.**
 
