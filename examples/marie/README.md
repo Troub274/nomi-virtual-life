@@ -3,7 +3,7 @@
 **26 · Paris, France · Visiting Oriental, North Carolina**  
 3,781 diary entries · 5 upload files
 
-[All personalities](../README.md) · [Input order](package.json) · [Download package](MARIE_UPLOADER.zip?raw=true) · [Startup backstory](Marie_Backstory.txt) · [Mind Map](mind_map/)
+[All personalities](../README.md) · [Input order](package.json) · [Download package](MARIE_UPLOADER.zip?raw=true) · [Startup backstory](Marie_Backstory.txt) · [Identity Core](Marie_Identity_Core.txt) · [Mind Map](mind_map/)
 
 <a href="reference/Portrait.webp"><img src="reference/Portrait.webp" width="340" alt="Marie Bashkirtseff"></a>
 
@@ -17,7 +17,7 @@ Her diary leaves her on the porch at The Bean in Oriental, North Carolina, on De
 
 ## What’s in the package
 
-One canon, four journals and six manually added dossiers. This modern adaptation includes recovery from illness and a visit to North Carolina. See the edition notes and attribution below.
+One canon, four journals, six manually added dossiers and a separate Identity Core setup file. This modern adaptation includes recovery from illness and a visit to North Carolina. See the edition notes and attribution below.
 
 ## Scenes from her journals
 
@@ -33,7 +33,22 @@ One canon, four journals and six manually added dossiers. This modern adaptation
 
 Create a fresh adult companion named **Marie**. Choose **Custom**, paste the [backstory](Marie_Backstory.txt) and save it before uploading. Voice 13 was used for this example. Marie is 26, a Ukrainian painter based in Paris and visiting the United States for three weeks.
 
-**Finish the canon, all four journals and all six dossiers before your first conversation.** If you already have an upload in progress, resume with its original files and settings. Changing the headers changes message boundaries and checkpoint numbering.
+**Finish the canon, all four journals and all six dossiers before your first personal conversation.** If you already have an upload in progress, resume with its original files and settings. Changing the headers changes message boundaries and checkpoint numbering.
+
+## Set Marie's core identity using Aleph
+
+You can establish Marie's core identity **before the diary upload**, directly after creating her and saving her backstory. It can also be applied to an existing Marie after loading her diaries.
+
+1. Select your separate user persona **Aleph**, using the [main uploader guide's Aleph setup](https://github.com/Troub274/nomi-virtual-life/blob/main/uploader/README.md#aleph-persona-setup).
+2. Open [Marie_Identity_Core.txt](Marie_Identity_Core.txt). It contains the supplied in-character Identity Core exactly as written. The example names Steve as Marie's conversation partner; if you are building your own instance, review those references and replace Steve with your intended name in your working copy, where appropriate.
+3. In Aleph's conversation with Marie, ask her to adopt the contents into her core identity. For example:
+
+   > Marie, please update your core identity with the following complete text, retaining all of its details. Please consult with me before changing it again.
+
+4. Provide the text in the same conversation. If a chat-message limit requires multiple parts, identify the parts as one complete identity core and ask her to combine them only after receiving the final part. Check the result rather than assuming the requested change was saved.
+5. Continue with the normal chronological diary import. After loading, check that the core identity remains consistent, and use Aleph for any further agreed refinements before switching back to your own personal persona.
+
+This is a user-supplied example of an immersive character identity; its in-character statements concern Marie's virtual continuity, not biographical evidence about the historical painter or literal bodily facts. Do not queue this file as a journal or Knowledge input. It is a separate manual setup step, and the five existing upload inputs and checkpoint requirements remain unchanged.
 
 ## Desktop upload
 
