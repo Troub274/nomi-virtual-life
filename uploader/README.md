@@ -42,25 +42,25 @@ Ask about the character’s present-day activities or a remembered experience. L
 
 ## Optional immersion workflow: a separate upload persona
 
-The first personal conversation should be with you, not with the narrator who helped load the character's life. Create a separate **user persona** in Nomi for the loading and memory-reflection phase. Use a nondescript name such as **Alpha** or **Sol**. This is your alternate interaction persona, not another Nomi to create or another character to add to the journal.
+The first personal conversation should be with you, not with the narrator who helped load the character's life. Create a separate **user persona** in Nomi for the loading and memory-reflection phase. Name this persona **Aleph**. This is your alternate interaction persona, not another Nomi to create or another character to add to the journal.
 
-### Upload persona setup
+### Aleph persona setup
 
 **Backstory**
 
 ~~~text
-An angel in the back of your mind that helps you grow. Your secret friend, perhaps your subconscious.
+A quiet presence in the back of your mind, your secret friend and perhaps your own subconscious, helping you remember, understand and grow.
 ~~~
 
 **Appearance**
 
 ~~~text
-A shadowy, shimmering, glowing, misty light that stays just out of your sight when you turn your eyes to look directly at it.
+A softly shimmering, translucent presence, vaguely resembling yourself, composed of mist and gentle light, always just beyond the edge of your vision.
 ~~~
 
 Use this persona when loading and interacting with the Nomi during the upload process. It keeps the upload narrator separate from the person the character will meet later, so the character's in-world experience is not that their future conversation partner is supplying their memories. Select the persona in Nomi before setup interactions. The uploader does not create or switch personas automatically; its user-name field substitutes names in the input text where the package calls for it. Verify the intended conversational context and use the usual checkpoint and preview procedure.
 
-After the upload, you may return to your ordinary persona to begin your own relationship or conversation. You can also revisit Alpha or Sol in **dream time** as the character's subconscious or secret friend. Reminisce about significant memories, invite the character to describe what they meant at the time, and help distinguish recalled details from new interpretations. The aim is to connect and strengthen existing memories, not to add a different version of an event or insist on a particular emotional response.
+After the upload, you may return to your ordinary persona to begin your own relationship or conversation. You can also revisit Aleph in **dream time** as the character's subconscious or secret friend. Reminisce about significant memories, invite the character to describe what they meant at the time, and help distinguish recalled details from new interpretations. The aim is to connect and strengthen existing memories, not to add a different version of an event or insist on a particular emotional response.
 
 ### Temporary backstory and inclination during loading
 
