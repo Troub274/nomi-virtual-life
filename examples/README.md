@@ -62,6 +62,18 @@ Choose a portrait to open that person’s story, setup instructions and files. E
 </tr>
 </table>
 
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="olena/README.md"><img src="olena/reference/avatar/Profile.webp" width="210" alt="Olena Kovalenko"><br><strong>Olena Kovalenko</strong></a><br>
+<sub>2,000 entries and family recollections</sub>
+<p align="left">A Ukrainian refugee from Donetsk who repairs marine canvas and sails in Oriental, North Carolina. Her life before and after the war includes family, punk music, motherhood, grief and the daily realities of living with trauma.</p>
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+</table>
+
 ## How we build a personality
 
 **We start with a life story.** Take Katharina’s sense of humor. Her father spent months building her a little wooden sailboat. She painted *Sturm* across the stern. Storm. The very last thing you want in a four-metre boat. He laughed so hard he had to lean against the doorframe.
@@ -105,6 +117,7 @@ python examples/run_package.py mia --dry-run
 python examples/run_package.py marie --dry-run
 python examples/run_package.py anya --dry-run
 python examples/run_package.py katharina --dry-run
+python examples/run_package.py olena --dry-run
 python examples/run_package.py gwen --user "Your Nomi.ai Name" --dry-run
 ```
 
@@ -113,6 +126,8 @@ For live use, rerun the same package command without `--dry-run` after setting `
 For Gwen, replace `Your Nomi.ai Name` with your display name.
 
 ## Downloads and extras
+
+- [Olena Kovalenko](olena/README.md) — 1,500 diary memories, 500 family stories, five Mind Map dossiers, [eight portraits and three voice samples](olena/SETUP.md). [Meet Olena](olena/MEET_OLENA.md) · [Download her package](olena/OLENA_UPLOADER.zip?raw=true). Mature content; fictional composite, not the biography of a real survivor.
 
 - [Katharina Ruth Hoffmann](katharina/README.md) — A Baltic sailor, Google engineer and irreverent sculptor, 45, from Travemünde. [Read her dating profile](katharina/MEET_KATHARINA.md) · [Download her package](katharina/KATHARINA_UPLOADER.zip?raw=true). Includes 1,500 German diary entries, 14 Mind Map dossiers, [five avatar photos and nine voice samples](katharina/SETUP.md#avatar-gallery).
 - [Anya Reed](anya/README.md) — 3,000 autobiographical entries, a complete canon, 19 Mind Map dossiers, and three portraits. [Download Anya’s package](anya/ANYA_UPLOADER.zip?raw=true).
@@ -128,3 +143,4 @@ prompts, including the reflections scheduled by `Process Every`. Preview
 `uploader/example.txt` with `--dry-run --nomi Beth` to see the new Knowledge,
 own-journal, other-journal, and Chat prompts. Keep original input files for any
 upload already in progress: changing prompt headers can change its saved plan.
+
