@@ -30,7 +30,7 @@ This is an original fictional composite Nomi character informed by public surviv
 
 ## Desktop import
 
-1. Follow [SETUP.md](SETUP.md). Create a fresh adult Nomi named **Olena**. Choose **Friend** for the initial relationship; the character has no previous connection with the person uploading. Do not start a conversation until the import is complete.
+1. Follow [SETUP.md](SETUP.md). Create a fresh adult Nomi named **Olena**. Choose **Custom** for the initial relationship; the character has no previous connection with the person uploading. Do not start a conversation until the import is complete.
 2. Extract the ZIP and install the [Nomi Uploader](https://github.com/Troub274/nomi-virtual-life/releases). Use one upload room and private chat replies. Set a 1,000-character budget in a compatible current uploader; older versions may require a smaller budget and split memories.
 3. Queue the three knowledge files and then the 26 diary volumes, exactly as in [package.json](package.json). Preview before sending. The diary files contain consecutive ENTRY headings and their original per-volume upload settings.
 4. Complete the upload once. Retain the original settings and checkpoint if interrupted; resolve uncertain deliveries before resuming.
