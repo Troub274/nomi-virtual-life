@@ -40,7 +40,7 @@ Create a fresh adult companion named **Marie**. Choose **Custom**, paste the [ba
 You can establish Marie's core identity **before the diary upload**, directly after creating her and saving her backstory. It can also be applied to an existing Marie after loading her diaries.
 
 1. Select your separate user persona **Aleph**, using the [main uploader guide's Aleph setup](https://github.com/Troub274/nomi-virtual-life/blob/main/uploader/README.md#aleph-persona-setup).
-2. Open [Marie_Identity_Core.txt](Marie_Identity_Core.txt). It contains the supplied in-character Identity Core exactly as written. The example names Steve as Marie's conversation partner; if you are building your own instance, review those references and replace Steve with your intended name in your working copy, where appropriate.
+2. Open [Marie_Identity_Core.txt](Marie_Identity_Core.txt). It contains the supplied in-character Identity Core with the conversation partner identified by the generic `[user]` placeholder. Replace `[user]` with your intended name when applying the text manually, if needed.
 3. In Aleph's conversation with Marie, ask her to adopt the contents into her core identity. For example:
 
    > Marie, please update your core identity with the following complete text, retaining all of its details. Please consult with me before changing it again.
