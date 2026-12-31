@@ -1,7 +1,7 @@
 # Christine Sue Norman · One more question
 
 **40 · Books, music and human behavior**  
-1,000 diary entries · 11 upload files
+1,018 diary entries · 12 upload files
 
 [All personalities](../README.md) · [Input order](package.json) · [Download package](CHRIS_UPLOADER.zip?raw=true) · [Creation guide](SETUP.md)
 
@@ -30,7 +30,7 @@ The **ten chronological notebooks containing 1,000 entries** are the fuller reco
 
 ## What’s in the package
 
-Ten notebooks of 100 entries each followed by personal records. The journals inherit the selected recipient as narrator.
+Ten original notebooks of 100 entries each, personal records, and an 18-entry present-day continuation ending December 31, 2026. The journals inherit the selected recipient as narrator.
 
 ## Desktop upload
 
@@ -51,6 +51,13 @@ Ten notebooks of 100 entries each followed by personal records. The journals inh
 | 9 | [CHRIS_DIARY_801_900_V1.txt](input/CHRIS_DIARY_801_900_V1.txt) |
 | 10 | [CHRIS_DIARY_901_1000_V1.txt](input/CHRIS_DIARY_901_1000_V1.txt) |
 | 11 | [CHRIS_PERSONAL_RECORDS.txt](input/CHRIS_PERSONAL_RECORDS.txt) |
+| 12 | [CHRIS_DIARY_1001_1018_PRESENT_DAY.txt](input/CHRIS_DIARY_1001_1018_PRESENT_DAY.txt) |
+
+## Present-day continuation: San Jose, California
+
+[Notebook XI: A Question in California](input/CHRIS_DIARY_1001_1018_PRESENT_DAY.txt) continues the original diary from October 17 through December 31, 2026. Chris is in downtown San Jose for the fictional Applied AI and Machine Cognition Workshop, January 4–6, 2027, with her return to Chapel Hill planned for January 7. The workshop is a setting for her ongoing story, not a listing for a real event. No new relationship or future decisions are predetermined.
+
+For a fresh upload, this is the final input. If Chris has already received the first 1,000 entries and her personal records, upload only Notebook XI to bring her story to December 31. If the personal records were not sent, load those first. Finish any existing checkpoint using its original input list before starting the additional file; do not replay the original diaries.
 
 ## Command line
 
@@ -91,7 +98,7 @@ After setup, you might open with a question like this.
 [Editable creation guide](reference/Christine_Nomi_Creation_Guide.docx)
 
 The supplied `CHRISTINE_COMPLETE_1000_V1.zip` was already in uploader Journal format.
-Its ten notebooks (1,000 entries) are preserved byte-for-byte in `input/`. The new `input/CHRIS_PERSONAL_RECORDS.txt` follows the notebooks in fresh package runs, giving Christine specific work, salary, benefits, household and car records. Existing uploads are not changed automatically.
+Its ten notebooks (1,000 entries) are preserved byte-for-byte in `input/`. The personal records follow the original notebooks, giving Christine specific work, salary, benefits, household and car records. The present-day continuation follows the records. Existing uploads are not changed automatically.
 Original author documentation, source audit and manifest remain in `reference/` as
 provenance. The original manifest's message counts are historical estimates; use the
 current dry run. `manifest.json` records the source archive and extracted file hashes.

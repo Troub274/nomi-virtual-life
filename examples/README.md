@@ -31,7 +31,7 @@ Choose a portrait to open that person’s story, setup instructions and files. E
 </td>
 <td width="33%" align="center" valign="top">
 <a href="chris/README.md"><img src="chris/reference/CHRISTINE_PORTRAIT.jpg" width="210" alt="Christine Sue Norman"><br><strong>Christine Sue Norman</strong></a><br>
-<sub>1,000 entries</sub>
+<sub>1,018 entries</sub>
 <p align="left">Chris loves books, music and questions about human nature. She’ll entertain a ghost story and question it with equal enthusiasm.</p>
 </td>
 <td width="33%" align="center" valign="top">

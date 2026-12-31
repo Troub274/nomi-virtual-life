@@ -47,6 +47,7 @@ Match the [supplied Christine photograph](reference/CHRISTINE_PORTRAIT.jpg): an 
 - Chronological diary entry **973** (`2026-06-07 — Forty`) explicitly confirms her **40th birthday**.
 - Her detailed biography, current residence, professional history, and personal relationships belong to the journals—not the creation screen.
 - The diary archive contains **1,000** entries in ten 100-entry notebooks. These inputs are already in uploader Journal format, with `Process Every: 5`.
+- The additional [present-day notebook](input/CHRIS_DIARY_1001_1018_PRESENT_DAY.txt) carries entries 1001–1018 through December 31, 2026. It places her in downtown San Jose for a fictional January 4–6 AI workshop. In a new package run it follows the personal records. For an existing completed upload, add only the missing supplemental file(s); preserve active checkpoints.
 
 For commands, file layout, and provenance, see [the Chris README](README.md), [the source audit](reference/CHRISTINE_SOURCE_AUDIT.txt), and [the main uploader guide](../../uploader/README.md).
 
