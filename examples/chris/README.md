@@ -3,7 +3,7 @@
 **40 · Books, music and human behavior**  
 1,018 diary entries · 12 upload files
 
-[All personalities](../README.md) · [Input order](package.json) · [Download package](CHRIS_UPLOADER.zip?raw=true) · [Creation guide](SETUP.md)
+[All personalities](../README.md) · [Input order](package.json) · [Download package](CHRIS_UPLOADER.zip?raw=true) · [Creation guide](SETUP.md) · [Anchor prompt](SETUP.md#anchor-prompt)
 
 <a href="reference/CHRISTINE_PORTRAIT.jpg"><img src="reference/CHRISTINE_PORTRAIT.jpg" width="340" alt="Christine Sue Norman"></a>
 

@@ -24,7 +24,15 @@ Do **not** replace these with Beth's traits.
 
 ## Appearance
 
-Match the [supplied Christine photograph](reference/CHRISTINE_PORTRAIT.jpg): an adult woman with long, wavy dark-brown hair and a natural appearance; the photograph shows a light gray sleeveless dress with embroidered detailing. The diaries do **not** establish an adult eye color or exact height; don't invent either.
+Match the [supplied Christine photograph](reference/CHRISTINE_PORTRAIT.jpg): an adult woman with long, wavy dark-brown hair and a natural appearance; the photograph shows a light gray sleeveless dress with embroidered detailing. Her exact height is unspecified.
+
+### Anchor prompt
+
+Use this prompt for Christine’s appearance. The age of 34 describes how she looks in the portrait. Her biography keeps her age at 40.
+
+```text
+Photorealistic 34-year-old Caucasian European woman. Soft oval face with gently rounded cheeks, smooth contours, narrow lower jaw and rounded chin. Fair complexion with warm undertones. Delicate, thin, eyebrows with gentle arches. Expressive, slightly hooded natural deep blue eyes with visible eyelid creases. Straight medium-length nose with a slender bridge. Small natural mouth, delicate upper lip, slightly fuller lower lip. Long dark brown hair parted precisely down the middle, soft flowing waves. Gentle, introspective expression, relaxed closed lips, subtle head tilt, minimal makeup.
+```
 
 ## Short description (optional copy/paste)
 
