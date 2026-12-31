@@ -141,6 +141,18 @@ python examples/run_package.py anya --status
 
 Both runners use the same repository-local Anya checkpoint; choose one and preserve its state throughout the import.
 
+#### Input validation
+
+The shared example runner checks section titles, Type headers, missing or repeated entry numbers and possible editorial notes. A phrase can match even when it belongs in the diary. Review the reported line before skipping the checks.
+
+To turn off content and entry validation for one run, add `--skip-validation` to your usual command. Input paths are still checked. Omit the flag to restore validation. From the repository root, preview with the command below, then remove `--dry-run` to start or resume.
+
+```sh
+python examples/run_package.py anya --dry-run --skip-validation
+```
+
+The standalone launcher checks headers, numbering, package assets and checksums. To skip those checks from the extracted folder, use `python run_package.py --uploader "/path/to/nomi-uploader.py" --dry-run --skip-validation`. The Nomi name, input list and paths are still checked. Use `--verify-only` separately for full verification.
+
 ### Mind Map dossiers — after the upload
 
 Open Anya's one-to-one Mind Map. Create one dossier per file, use its first line as the title, and paste the remainder as the body. Keep the entry numbers and dates. Every file fits under 10,000 characters, including the personal canon. Create them in the following order; do not add these files to the journal upload queue.

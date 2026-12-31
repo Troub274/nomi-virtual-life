@@ -68,6 +68,16 @@ Header Every counts content chunks. Process Every requests a reply after the spe
 
 From a repository checkout, preview the same five inputs with `python examples/run_package.py marie --dry-run`. To run the upload, use `python examples/run_package.py marie`. The runner stops before the manual Mind Map step.
 
+### Input validation
+
+The shared example runner checks section titles, Type headers, missing or repeated entry numbers and possible editorial notes. A phrase can match even when it belongs in the diary. Review the reported line before skipping the checks.
+
+To turn off content and entry validation for one run, add `--skip-validation` to your usual command. Input paths are still checked. Omit the flag to restore validation. From the repository root, preview with the command below, then remove `--dry-run` to start or resume.
+
+```sh
+python examples/run_package.py marie --dry-run --skip-validation
+```
+
 ## Add the Mind Map dossiers last
 
 After the fourth journal finishes, open Marie’s one-to-one Mind Map. Create one dossier per file, use the linked title and paste the complete contents. Check that all six have saved. The entry numbers and dates point back to her journals.

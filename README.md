@@ -63,6 +63,8 @@ python examples/run_package.py katharina
 python examples/run_package.py gwen  # asks for the Nomi.ai username
 ```
 
+**Example validation** runs by default. It checks headers, entry numbers and possible editorial text. If a valid passage triggers a match, preview with `python examples/run_package.py chris --dry-run --skip-validation`. Remove `--dry-run` to start or resume. Replace `chris` with any example name. [What validation checks and how to turn it off](examples/README.md#input-validation).
+
 Check progress without API calls with `python examples/run_package.py tammy --status`. Use `--restart` only when intentionally beginning another completed run.
 
 The raw v1.2 uploader supports journal ranges such as `--entries 45-100` and uses a 990-character default transport limit:

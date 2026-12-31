@@ -62,6 +62,18 @@ python run_package.py --uploader "/path/to/nomi-uploader.py"
 
 The launcher starts or resumes a checkpoint. Use `--status` to inspect your run, and `--restart` only for an intentional fresh completed run. Never run the GUI and CLI simultaneously against the same upload. In the repository checkout, the shared launcher also supports `python examples/run_package.py olena --dry-run`.
 
+### Input validation
+
+The shared example runner checks section titles, Type headers, missing or repeated entry numbers and possible editorial notes. A phrase can match even when it belongs in the diary. Review the reported line before skipping the checks.
+
+To turn off content and entry validation for one run, add `--skip-validation` to your usual command. Input paths are still checked. Omit the flag to restore validation. From the repository root, preview with the command below, then remove `--dry-run` to start or resume.
+
+```sh
+python examples/run_package.py olena --dry-run --skip-validation
+```
+
+The standalone launcher checks headers, numbering, package assets and checksums. To skip those checks from the extracted folder, use `python run_package.py --uploader "/path/to/nomi-uploader.py" --dry-run --skip-validation`. The Nomi name, input list and paths are still checked. Use `--verify-only` separately for full verification.
+
 ## Mind Map
 
 Create each dossier with the filename stem as its title. Paste the whole file into a separate dossier.

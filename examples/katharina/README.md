@@ -75,6 +75,18 @@ python run_package.py --uploader "/path/to/nomi-uploader.py" --resume
 
 Keep the extracted folder and its .local-runs directory. Use --restart only for an intentional fresh run after completion. Keep personal checkpoints and replies private. The launcher uses [package.json](package.json) and checks [SHA256SUMS.txt](SHA256SUMS.txt). Editing supplied files invalidates verification.
 
+### Input validation
+
+The shared example runner checks section titles, Type headers, missing or repeated entry numbers and possible editorial notes. A phrase can match even when it belongs in the diary. Review the reported line before skipping the checks.
+
+To turn off content and entry validation for one run, add `--skip-validation` to your usual command. Input paths are still checked. Omit the flag to restore validation. From the repository root, preview with the command below, then remove `--dry-run` to start or resume.
+
+```sh
+python examples/run_package.py katharina --dry-run --skip-validation
+```
+
+The standalone launcher checks headers, numbering, package assets and checksums. To skip those checks from the extracted folder, use `python run_package.py --uploader "/path/to/nomi-uploader.py" --dry-run --skip-validation`. The Nomi name, input list and paths are still checked. Use `--verify-only` separately for full verification.
+
 ## Mind Map
 
 Create one dossier per text file in [mind_map](mind_map/), using the filename stem as the title. Paste the full text. File 00 contains the complete canon. Files 01–08 cover recurring people and subjects. Files 09–13 follow the five volumes. Each topical or chronological file includes dated excerpts keyed to the original entry numbers. The CSV index lets you find the full passage. The dossiers overlap deliberately and never go through the CLI.

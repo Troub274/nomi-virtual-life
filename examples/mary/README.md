@@ -68,6 +68,16 @@ python examples/run_package.py mary
 
 Check progress with `python examples/run_package.py mary --status`. Keep the same inputs and checkpoint. For a run started with the raw uploader, continue with the original command and paths. See the [recovery guide](../../uploader/RECOVERY.md) before replaying uncertain messages.
 
+### Input validation
+
+The shared example runner checks section titles, Type headers, missing or repeated entry numbers and possible editorial notes. A phrase can match even when it belongs in the diary. Review the reported line before skipping the checks.
+
+To turn off content and entry validation for one run, add `--skip-validation` to your usual command. Input paths are still checked. Omit the flag to restore validation. From the repository root, preview with the command below, then remove `--dry-run` to start or resume.
+
+```sh
+python examples/run_package.py mary --dry-run --skip-validation
+```
+
 ## A first conversation
 
 After setup, you might open with a question like this.

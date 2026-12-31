@@ -17,7 +17,7 @@ ENTRY = re.compile(r"(?m)^ENTRY (\d{4}) — (\d{4}-\d{2}-\d{2})\s*$")
 SECTION = re.compile(r"(?m)^\[[^\]\n]+\]\s*$")
 
 
-def verify():
+def verify(skip_validation=False):
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     expected = [
         "setup/Olena_01_Canon.txt",
@@ -31,6 +31,8 @@ def verify():
         p = (ROOT / relative).resolve()
         if ROOT.resolve() not in p.parents or not p.is_file():
             raise ValueError("Invalid package input: " + relative)
+        if skip_validation:
+            continue
         text = p.read_text(encoding="utf-8-sig")
         if i < 3:
             if not all(x in text for x in ("Type: Knowledge", "Source: Olena Kovalenko",
@@ -44,6 +46,8 @@ def verify():
         if not ids:
             raise ValueError("Journal contains no entries: " + relative)
         all_ids.extend(ids)
+    if skip_validation:
+        return cfg
     if all_ids != list(range(1, 2001)):
         raise ValueError("The package does not contain all 2,000 entries in order.")
     maps = list((ROOT / "mind_maps").glob("*.txt"))
@@ -101,7 +105,11 @@ def main():
     ap.add_argument("--chunk-chars", type=int,
                     help="New upload size; defaults to the manifest budget of 1000")
     ap.add_argument("--delay", type=float, help="Optional delay between requests (seconds)")
+    ap.add_argument("--skip-validation", action="store_true",
+                    help="Skip content, asset and checksum checks for this run only")
     ns = ap.parse_args()
+    if ns.verify_only and ns.skip_validation:
+        ap.error("--verify-only cannot be combined with --skip-validation")
     try:
         if ns.verify_only:
             verify()
@@ -121,7 +129,7 @@ def main():
                 print("No Olena upload checkpoint yet.")
                 return 0
             return subprocess.call(cmd + ["--status"])
-        cfg = verify()
+        cfg = verify(skip_validation=ns.skip_validation)
         started = checkpoint.is_file() and checkpoint.stat().st_size > 0
         if ns.resume and not started:
             raise ValueError("No Olena checkpoint exists to resume.")

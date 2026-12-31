@@ -125,6 +125,21 @@ For live use, rerun the same package command without `--dry-run` after setting `
 
 For Gwen, replace `Your Nomi.ai Name` with your display name.
 
+## Input validation
+
+The example runner checks the files before sending anything. It looks for missing section titles, invalid Type headers, missing journal entry headings, duplicate entry numbers and phrases that might be editorial notes. It reports the file and line for a phrase match. It cannot tell whether the phrase belongs in the story. For example, “fictional biography” in Christine’s entry 876 is part of her own reflection.
+
+After reviewing a match, add `--skip-validation` to your usual package command for that run. This skips **all content and entry checks** in the shared runner. It still checks input paths. The flag is never saved. Include it again when resuming if needed, or omit it to restore validation.
+
+From the repository root, substitute any example name for `chris` and keep your other options.
+
+```sh
+python examples/run_package.py chris --skip-validation --dry-run
+python examples/run_package.py chris --skip-validation
+```
+
+The first command previews the upload. The second starts or resumes it. The standalone Anya, Katharina and Olena launchers also accept this flag. They check package contents and checksums instead of scanning for editorial phrases. Their `--verify-only` command always performs full verification. The desktop GUI and raw uploader do not use this option.
+
 ## Downloads and extras
 
 - [Olena Kovalenko](olena/README.md) — 1,500 diary memories, 500 family stories, five Mind Map dossiers, [eight portraits and three voice samples](olena/SETUP.md). [Meet Olena](olena/MEET_OLENA.md) · [Download her package](olena/OLENA_UPLOADER.zip?raw=true). Mature content; fictional composite, not the biography of a real survivor.

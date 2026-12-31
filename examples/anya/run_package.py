@@ -17,7 +17,7 @@ ENTRY = re.compile(r"(?m)^ENTRY (\d{4}) — (\d{4}-\d{2}-\d{2})\s*$")
 SECTION = re.compile(r"(?m)^\[[^\]\n]+\]\s*$")
 
 
-def verify():
+def verify(skip_validation=False):
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     expected = ["knowledge/Anya_Reed_Canon.txt"] + [
         f"journal/Anya_Reed_Volume_{i:02d}.txt" for i in range(1, 11)]
@@ -28,6 +28,8 @@ def verify():
         p = (ROOT / relative).resolve()
         if ROOT.resolve() not in p.parents or not p.is_file():
             raise ValueError("Invalid package input: " + relative)
+        if skip_validation:
+            continue
         text = p.read_text(encoding="utf-8-sig")
         if i == 0:
             if not all(x in text for x in ("Type: Knowledge", "Source: Anya",
@@ -49,6 +51,8 @@ def verify():
             expected_source = "Elena Reed" if segment_ids[-1] <= 1053 else "Anya"
             if source[1] != expected_source or (segment_ids[0] <= 1053 < segment_ids[-1]):
                 raise ValueError("Narrator boundary is incorrect: " + relative)
+    if skip_validation:
+        return cfg
     if all_ids != list(range(1, 3001)):
         raise ValueError("The package does not contain all 3,000 entries in order.")
     maps = list((ROOT / "mind_map").glob("*.txt"))
@@ -102,7 +106,11 @@ def main():
     ap.add_argument("--chunk-chars", type=int,
                     help="New upload size; defaults to 750 to match v1.4i.9")
     ap.add_argument("--delay", type=float, help="Optional delay between requests (seconds)")
+    ap.add_argument("--skip-validation", action="store_true",
+                    help="Skip content, asset and checksum checks for this run only")
     ns = ap.parse_args()
+    if ns.verify_only and ns.skip_validation:
+        ap.error("--verify-only cannot be combined with --skip-validation")
     try:
         if ns.verify_only:
             verify()
@@ -122,7 +130,7 @@ def main():
                 print("No Anya upload checkpoint yet.")
                 return 0
             return subprocess.call(cmd + ["--status"])
-        cfg = verify()
+        cfg = verify(skip_validation=ns.skip_validation)
         started = checkpoint.is_file() and checkpoint.stat().st_size > 0
         if ns.resume and not started:
             raise ValueError("No Anya checkpoint exists to resume.")
