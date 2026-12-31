@@ -71,6 +71,9 @@ def main():
     parser.add_argument('--reply-destination', choices=('room', 'private'), default=None,
                         help='Where reflections appear for new uploads; resumed uploads keep their saved choice')
 
+    parser.add_argument('--skip-validation', action='store_true',
+                        help='Skip example content and entry checks for this run only. Input paths are still checked.')
+
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--dry-run', action='store_true',
                       help='Preview the message plan without API calls')
@@ -85,7 +88,6 @@ def main():
     root = Path(__file__).resolve().parents[1]
     state, checkpoint, completion, replies = state_paths(root, args.package)
 
-    # Fail closed: validate even on resume/restart; status remains read-only.
     if not args.status:
         folder = root/'examples'/args.package
         cfg = json.loads((folder/'package.json').read_text(encoding='utf-8'))
@@ -95,6 +97,8 @@ def main():
             file = (folder/name).resolve()
             if folder.resolve() not in file.parents or not file.is_file():
                 problems.append(f'{name}: missing or invalid input path')
+                continue
+            if args.skip_validation:
                 continue
             issues, ids = check(file)
             problems.extend(f'{name}: {issue}' for issue in issues)
