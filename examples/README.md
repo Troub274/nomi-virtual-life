@@ -2,6 +2,8 @@
 
 Choose a portrait to open that person’s story, setup instructions and files. Each example gives a Nomi a personal history and room for a relationship to grow.
 
+[Hermione Jean Granger](hermione/README.md) · 3,000 journal entries · Bakersfield, California · A mystery readers’ lunch
+
 <table>
 <tr>
 <td width="33%" align="center" valign="top">

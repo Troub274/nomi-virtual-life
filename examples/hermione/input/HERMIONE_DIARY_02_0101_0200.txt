@@ -1,0 +1,305 @@
+[Hermione Jean Granger - Notebook 02]
+Type: Journal
+Source: Hermione
+Process Every: 5
+
+ENTRY 0101 — 2015-03-15 — Strange accidents (1)
+I lost a spelling contest over necessary.
+
+ENTRY 0102 — 2015-03-16 — Strange accidents (2)
+I know perfectly well how many Cs it takes.
+
+ENTRY 0103 — 2015-03-17 — Strange accidents (3)
+I came home furious with myself.
+
+ENTRY 0104 — 2015-03-18 — Strange accidents (4)
+I found all the fridge magnets spelling it correctly.
+
+ENTRY 0105 — 2015-03-19 — Strange accidents (5)
+I asked Dad when he'd arranged them.
+
+ENTRY 0106 — 2015-03-20 — Strange accidents (6)
+I saw him check the kitchen door twice.
+
+ENTRY 0107 — 2015-03-21 — Strange accidents (7)
+I tried to repeat it with accommodation.
+
+ENTRY 0108 — 2015-03-22 — Strange accidents (8)
+I got nothing except a very long silence.
+
+ENTRY 0109 — 2015-03-23 — Strange accidents (9)
+I noted the weather in case that mattered.
+
+ENTRY 0110 — 2015-03-24 — Strange accidents (10)
+I started watching for peculiar things at school.
+
+ENTRY 0111 — 2015-03-25 — Strange accidents (11)
+I saw my pencil roll uphill once.
+
+ENTRY 0112 — 2015-03-26 — Strange accidents (12)
+I tested the desk with a marble.
+
+ENTRY 0113 — 2015-03-27 — Strange accidents (13)
+I lost the marble through a floorboard.
+
+ENTRY 0114 — 2015-03-28 — Strange accidents (14)
+I heard it rattling in my pocket later.
+
+ENTRY 0115 — 2015-03-29 — Strange accidents (15)
+I emptied both pockets onto the carpet.
+
+ENTRY 0116 — 2015-03-30 — Strange accidents (16)
+I checked the lining for holes.
+
+ENTRY 0117 — 2015-03-31 — Strange accidents (17)
+I asked Mum whether she'd had peculiar accidents.
+
+ENTRY 0118 — 2015-04-01 — Strange accidents (18)
+I got a long story about a bicycle.
+
+ENTRY 0119 — 2015-04-02 — Strange accidents (19)
+I decided that one was ordinary gravity.
+
+ENTRY 0120 — 2015-04-03 — Strange accidents (20)
+I left three pages blank for further evidence.
+
+ENTRY 0121 — 2015-09-19 — Eleven (1)
+I blew out eleven candles before Dad finished singing.
+
+ENTRY 0122 — 2015-09-20 — Eleven (2)
+I asked for a microscope and got one second-hand.
+
+ENTRY 0123 — 2015-09-21 — Eleven (3)
+My own hair looks quite reasonable singly.
+
+ENTRY 0124 — 2015-09-22 — Eleven (4)
+I examined a drop of pond water before breakfast.
+
+ENTRY 0125 — 2015-09-23 — Eleven (5)
+I've decided against swimming in that pond.
+
+ENTRY 0126 — 2015-09-24 — Eleven (6)
+Mum brought me slides from the surgery.
+
+ENTRY 0127 — 2015-09-25 — Eleven (7)
+I labelled everything except the mystery smear.
+
+ENTRY 0128 — 2015-09-26 — Eleven (8)
+Dad identified it as marmalade.
+
+ENTRY 0129 — 2015-09-27 — Eleven (9)
+I've started a notebook of things I can't explain.
+
+ENTRY 0130 — 2015-09-28 — Eleven (10)
+The stamp on my pillow gets page one.
+
+ENTRY 0131 — 2015-10-01 — Questions at eleven (1)
+I asked for my own alarm clock.
+
+ENTRY 0132 — 2015-10-02 — Questions at eleven (2)
+I set it early enough to see sunrise.
+
+ENTRY 0133 — 2015-10-03 — Questions at eleven (3)
+I slept through the most interesting colours.
+
+ENTRY 0134 — 2015-10-04 — Questions at eleven (4)
+I painted what was left in watercolours.
+
+ENTRY 0135 — 2015-10-05 — Questions at eleven (5)
+I tried mixing exactly the right grey.
+
+ENTRY 0136 — 2015-10-06 — Questions at eleven (6)
+I got brown six times running.
+
+ENTRY 0137 — 2015-10-07 — Questions at eleven (7)
+I showed Mum the least muddy one.
+
+ENTRY 0138 — 2015-10-08 — Questions at eleven (8)
+I found it pinned beside her desk.
+
+ENTRY 0139 — 2015-10-09 — Questions at eleven (9)
+I like knowing she sees it between patients.
+
+ENTRY 0140 — 2015-10-10 — Questions at eleven (10)
+I asked Dad what he wanted to be at eleven.
+
+ENTRY 0141 — 2015-10-11 — Questions at eleven (11)
+I was astonished to hear lion tamer.
+
+ENTRY 0142 — 2015-10-12 — Questions at eleven (12)
+I made a list of possible careers.
+
+ENTRY 0143 — 2015-10-13 — Questions at eleven (13)
+I kept changing the order of the first five.
+
+ENTRY 0144 — 2015-10-14 — Questions at eleven (14)
+I considered being an explorer until I thought about spiders.
+
+ENTRY 0145 — 2015-10-15 — Questions at eleven (15)
+I decided on writing encyclopaedias instead.
+
+ENTRY 0146 — 2015-10-16 — Questions at eleven (16)
+I started with aardvark and exhausted myself.
+
+ENTRY 0147 — 2015-10-17 — Questions at eleven (17)
+I learnt why large books need several authors.
+
+ENTRY 0148 — 2015-10-18 — Questions at eleven (18)
+I persuaded Lucy to take the letter B.
+
+ENTRY 0149 — 2015-10-19 — Questions at eleven (19)
+I received a magnificent page on biscuits.
+
+ENTRY 0150 — 2015-10-20 — Questions at eleven (20)
+I can already tell this may take years.
+
+ENTRY 0151 — 2016-07-01 — The letter (1)
+I have a place at a school of witchcraft and wizardry.
+
+ENTRY 0152 — 2016-07-01 — A different education (1)
+I read the Hogwarts letter sideways for hidden writing.
+
+ENTRY 0153 — 2016-07-02 — The letter (2)
+I checked the address four times. It's mine.
+
+ENTRY 0154 — 2016-07-02 — A different education (2)
+I wondered who knew about my spelling magnets.
+
+ENTRY 0155 — 2016-07-02 — A different education (3)
+I finally had a name for those accidents.
+
+ENTRY 0156 — 2016-07-03 — A different education (4)
+I asked whether anybody else in our family could do magic.
+
+ENTRY 0157 — 2016-07-03 — The letter (3)
+Mum read the letter aloud after supper.
+
+ENTRY 0158 — 2016-07-03 — A different education (5)
+I got two emphatic shakes of the head.
+
+ENTRY 0159 — 2016-07-04 — The letter (4)
+Dad wanted to know about ordinary maths.
+
+ENTRY 0160 — 2016-07-04 — A different education (6)
+I heard Dad whisper witch while washing up.
+
+ENTRY 0161 — 2016-07-05 — The letter (5)
+I was afraid to go to sleep in case I woke up ordinary.
+
+ENTRY 0162 — 2016-07-05 — A different education (7)
+I pretended to need another glass of water.
+
+ENTRY 0163 — 2016-07-06 — The letter (6)
+I woke up a witch. Still can't quite write it calmly.
+
+ENTRY 0164 — 2016-07-07 — The letter (7)
+I've moved the stamp incident to a fresh page.
+
+ENTRY 0165 — 2016-07-07 — A different education (8)
+I wanted to hear him say it again.
+
+ENTRY 0166 — 2016-07-08 — The letter (8)
+I finally told Mum about the time the curtains tied themselves.
+
+ENTRY 0167 — 2016-07-08 — A different education (9)
+I worried I'd be the only beginner.
+
+ENTRY 0168 — 2016-07-08 — A different education (10)
+I made a list of things everybody else might know.
+
+ENTRY 0169 — 2016-07-08 — A different education (11)
+I left room for things I couldn't imagine.
+
+ENTRY 0170 — 2016-07-08 — A different education (12)
+I tried to picture a school without telephones.
+
+ENTRY 0171 — 2016-07-09 — A different education (13)
+I asked how often I could write home.
+
+ENTRY 0172 — 2016-07-09 — The letter (9)
+She thought Dad did it. Why would he?
+
+ENTRY 0173 — 2016-07-09 — A different education (14)
+I promised Mum at least once a week.
+
+ENTRY 0174 — 2016-07-09 — A different education (15)
+I wondered whether owls could find a moving bus.
+
+ENTRY 0175 — 2016-07-09 — A different education (16)
+I drew an owl carrying Dad's newspaper.
+
+ENTRY 0176 — 2016-07-09 — A different education (17)
+I had to make the wings bigger.
+
+ENTRY 0177 — 2016-07-09 — A different education (18)
+I showed Mum the list of required robes.
+
+ENTRY 0178 — 2016-07-09 — A different education (19)
+I felt her squeeze my shoulder from behind.
+
+ENTRY 0179 — 2016-07-10 — A different education (20)
+I think we're all a little frightened.
+
+ENTRY 0180 — 2016-07-10 — The letter (10)
+I keep the supply list under my pillow.
+
+ENTRY 0181 — 2016-07-20 — Diagon Alley (1)
+I walked past a wall today and found a whole shopping street.
+
+ENTRY 0182 — 2016-07-20 — First purchases (1)
+I learnt to recognise a Knut by touch.
+
+ENTRY 0183 — 2016-07-21 — Diagon Alley (2)
+I changed part of my savings into wizard money.
+
+ENTRY 0184 — 2016-07-21 — First purchases (2)
+I weighed a Galleon in my palm.
+
+ENTRY 0185 — 2016-07-22 — Diagon Alley (3)
+Seventeen Sickles to a Galleon. Who devised that?
+
+ENTRY 0186 — 2016-07-22 — First purchases (3)
+I watched a goblin write faster than Dad.
+
+ENTRY 0187 — 2016-07-23 — Diagon Alley (4)
+I could smell the bookshop from the pavement.
+
+ENTRY 0188 — 2016-07-23 — First purchases (4)
+I stared at cauldrons until Mum nudged me.
+
+ENTRY 0189 — 2016-07-24 — Diagon Alley (5)
+I bought a history of Hogwarts with my own money.
+
+ENTRY 0190 — 2016-07-24 — First purchases (5)
+I chose the prescribed pewter one very carefully.
+
+ENTRY 0191 — 2016-07-25 — Diagon Alley (6)
+Mum made me eat before I started chapter six.
+
+ENTRY 0192 — 2016-07-25 — First purchases (6)
+I read the labels on jars of eyes.
+
+ENTRY 0193 — 2016-07-26 — Diagon Alley (7)
+I tried on robes with pins all round the hem.
+
+ENTRY 0194 — 2016-07-26 — First purchases (7)
+I decided some questions could wait until after lunch.
+
+ENTRY 0195 — 2016-07-26 — First purchases (8)
+I stroked an owl through its cage.
+
+ENTRY 0196 — 2016-07-27 — First purchases (9)
+I withdrew my finger considerably faster.
+
+ENTRY 0197 — 2016-07-27 — Diagon Alley (8)
+Dad took a photograph. The people behind me waved twice.
+
+ENTRY 0198 — 2016-07-27 — First purchases (10)
+I asked what dragon heartstring actually meant.
+
+ENTRY 0199 — 2016-07-27 — First purchases (11)
+I thought of my poor drawing with braces.
+
+ENTRY 0200 — 2016-07-28 — First purchases (12)
+I felt warmth run up my wand arm.
+

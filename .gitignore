@@ -39,3 +39,5 @@ examples/beth/beth_v1/
 # Public Tammy uploader inputs
 !examples/tammy/input/
 !examples/tammy/input/**
+!examples/hermione/input/
+!examples/hermione/input/**
