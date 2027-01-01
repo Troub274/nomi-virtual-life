@@ -1,5 +1,10 @@
 # Nomi Uploader changelog
 
+## 1.4i.14 — 2027-01-01
+
+- Strengthen the default self-journal prompts for chronological first-person replay, emotional depth, personality development, and mind-map documentation. Apply these defaults to new journal imports and regenerated plans.
+- Existing checkpoint plans keep their saved prompt text.
+
 ## 1.4i.13 — 2026-12-23
 
 - Restore a clean system-Python Linux build job to prevent PyInstaller from bundling an incompatible Python shared library.

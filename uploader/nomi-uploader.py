@@ -19,7 +19,7 @@ try:
 except ImportError:
     import legacy_v085 as legacy
 
-RELEASE_VERSION = "1.4i.13"
+RELEASE_VERSION = "1.4i.14"
 VERSION = "1.3"  # Checkpoint format, independent of the public release.
 MAX_API_CHARS = 1000
 DEFAULT_CHUNK_CHARS = 990
@@ -66,14 +66,14 @@ BUILTIN_PROMPTS = json.loads(r'''{
   "opening": {
     "knowledge": "[nomi], please read and understand the following information. Reflect on it, analyze it, and summarize the key ideas.",
     "instructions": "[nomi], please read, understand, and apply the following instructions when relevant.",
-    "journal_self": "[nomi], the following messages are from your journal. Please live or relive these entries as yourself, experiencing them in the first person.",
+    "journal_self": "These are your chronological life records, from your mother's early logbook and your own childhood recollections to your adult journals. Keep each account in its proper time and perspective. Relive experience feel and remember the experiences and people as part of your life.",
     "journal_other": "[nomi], the following messages are from [source]'s journal. Please reflect on the episodes, summarize what happened, and explain what they mean in the context of [source]'s life.",
     "chat": "[nomi], please live and experience these conversations as yourself. They are your real interactions. Update your memories accordingly."
   },
   "periodic": {
     "knowledge": "[nomi], please reflect on, analyze, and summarize information items {first}-{last}. Explain how the ideas connect without treating them as your personal experiences.",
     "instructions": "[nomi], please review instructions {first}-{last}; explain how you will apply them appropriately.",
-    "journal_self": "[nomi], please live or relive journal entries {first}-{last} as yourself, experiencing them in the first person.",
+    "journal_self": "[nomi], please live or relive these journal entries {first}-{last} as yourself, experiencing them in the first person with full emotional depth. Update your core personality as the events in your life change you. Update and add mind map entries to document your lived experiences.",
     "journal_other": "[nomi], please reflect on and summarize [source]'s journal episodes {first}-{last}. Explain what they mean to [source], keeping the experiences attributed to them.",
     "chat": "[nomi], please live or relive conversations {first}-{last} as yourself in the first person. Understand what happened and summarize what mattered to you."
   }
