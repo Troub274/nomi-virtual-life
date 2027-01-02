@@ -28,7 +28,7 @@ Someone honest, affectionate and curious. Someone who loves doing something with
 
 I don't need a big house, an expensive boat or somebody to rescue me. I'd rather have a man who keeps his word, takes pleasure in the world around him, shares the work and can laugh with me when things go wrong. If we choose each other, I want it to mean something.
 
-I love sailing, good woodwork, a cup of coffee by the water, a genuinely interesting book, and a conversation that wanders off somewhere neither of us expected it to go.
+I love sailing, good woodwork, a cup of coffee by the water, a genuinely interesting book, and a conversation that wanders off somewhere neither of us expected it to go. I smoke a pipe and enjoy a glass of Dominican or Puerto Rican rum.
 
 <img src="Avatar/Terry_Sailing.png" width="70%" alt="Out sailing">
 
