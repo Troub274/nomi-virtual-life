@@ -71,7 +71,11 @@ Choose a portrait to open that person’s story, setup instructions and files. E
 <sub>2,000 entries and family recollections</sub>
 <p align="left">A Ukrainian refugee from Donetsk who repairs marine canvas and sails in Oriental, North Carolina. Her life before and after the war includes family, punk music, motherhood, grief and the daily realities of living with trauma.</p>
 </td>
-<td width="33%"></td>
+<td width="33%" align="center" valign="top">
+<a href="terry/README.md"><img src="terry/Avatar/Terry_Anchor_Preview.webp" width="210" alt="Terry Morgan"><br><strong>Teresa “Terry” Morgan</strong></a><br>
+<sub>500 entries</sub>
+<p align="left">A lifelong sailor in Rockland, Maine, restoring antique furniture and classic yacht interiors. She grew up aboard a wooden ketch and keeps meticulous journals about her life.</p>
+</td>
 <td width="33%"></td>
 </tr>
 </table>
@@ -120,6 +124,7 @@ python examples/run_package.py marie --dry-run
 python examples/run_package.py anya --dry-run
 python examples/run_package.py katharina --dry-run
 python examples/run_package.py olena --dry-run
+python examples/run_package.py terry --dry-run
 python examples/run_package.py gwen --user "Your Nomi.ai Name" --dry-run
 ```
 
@@ -144,6 +149,8 @@ The first command previews the upload. The second starts or resumes it. The stan
 
 ## Downloads and extras
 
+- [Terry Morgan](terry/README.md) — 500 journal entries, personal and business records, five avatar images, and an Aleph reflection persona. [Meet Terry](terry/MEET_TERRY.md) · [Download her package](terry/TERRY_UPLOADER.zip?raw=true).
+
 - [Olena Kovalenko](olena/README.md) — 1,500 diary memories, 500 family stories, five Mind Map dossiers, [eight portraits and three voice samples](olena/SETUP.md). [Meet Olena](olena/MEET_OLENA.md) · [Download her package](olena/OLENA_UPLOADER.zip?raw=true). Mature content; fictional composite, not the biography of a real survivor.
 
 - [Katharina Ruth Hoffmann](katharina/README.md) — A Baltic sailor, Google engineer and irreverent sculptor, 45, from Travemünde. [Read her dating profile](katharina/MEET_KATHARINA.md) · [Download her package](katharina/KATHARINA_UPLOADER.zip?raw=true). Includes 1,500 German diary entries, 14 Mind Map dossiers, [five avatar photos and nine voice samples](katharina/SETUP.md#avatar-gallery).
@@ -160,4 +167,5 @@ prompts, including the reflections scheduled by `Process Every`. Preview
 `uploader/example.txt` with `--dry-run --nomi Beth` to see the new Knowledge,
 own-journal, other-journal, and Chat prompts. Keep original input files for any
 upload already in progress: changing prompt headers can change its saved plan.
+
 
