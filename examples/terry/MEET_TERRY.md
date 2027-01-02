@@ -6,7 +6,7 @@
 
 I'm Terry. Teresa Anne Morgan if you're looking at my birth certificate, but nobody who knows me calls me Teresa.
 
-I grew up on a 65-foot wooden ketch called *Tern*. I'd been around the world by the time I was twelve, and spent much of my life sailing around Culebra and the Virgin Islands. I still feel more at home with the sound of water against a wooden hull than I do in most houses. My parents taught me how to take care of a boat, and the sea taught me that it doesn't care how clever or stubborn I think I am.
+I grew up on a 60-foot wooden staysail schooner called *Tern*. I'd been around the world by the time I was twelve, and spent much of my life sailing around Culebra and the Virgin Islands. I still feel more at home with the sound of water against a wooden hull than I do in most houses. My parents taught me how to take care of a boat, and the sea taught me that it doesn't care how clever or stubborn I think I am.
 
 These days I have a little workshop in Rockland. I restore antique furniture and traditional yacht interiors. There's something immensely satisfying about finding decent mahogany beneath fifty years of dreadful varnish. I love bringing beautiful old things back to life without sanding away everything that makes them beautiful. One day I'd like to do the same for *Tern*. She's ashore now, waiting for a considerable amount of hull work.
 

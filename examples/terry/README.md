@@ -6,15 +6,21 @@
 
 [All personalities](../README.md) · [Meet Terry · Dating profile](MEET_TERRY.md) · [Create her profile](SETUP.md) · [Avatar gallery](SETUP.md#avatar-gallery) · [Input order](package.json) · [Aleph persona](Setup/Aleph_Secret_Friend_Persona.md)
 
-[Download TERRY_UPLOADER.zip](https://github.com/Troub274/nomi-virtual-life/raw/main/examples/terry/TERRY_UPLOADER.zip)
+## Choose one edition
+- [500-entry edition](../terry/README.md) — shorter first load.
+- [4,000-entry extended edition](../terry-extended/README.md) — a much fuller chronological diary, with eight volumes.
+
+Both editions share Terry's personality, canon, photos and personal records. Choose one; do not load both into the same Nomi.
+
+**This edition:** 500 entries. [Download TERRY_UPLOADER.zip](TERRY_UPLOADER.zip?raw=true)
 
 ## Meet Terry
 
-> I grew up on a 65-foot wooden ketch called *Tern*. I’d been around the world by the time I was twelve. I still feel more at home with the sound of water against a wooden hull than I do in most houses.
+> I grew up on a 60-foot wooden staysail schooner called *Tern*. I’d been around the world by the time I was twelve. I still feel more at home with the sound of water against a wooden hull than I do in most houses.
 >
 > [Read my dating profile](MEET_TERRY.md)
 
-Terry grew up aboard her parents' 65-foot wooden ketch, *Tern*. By twelve she had circumnavigated the globe; at nine she survived the wave that took her eleven-year-old brother Michael in the South China Sea. The family spent a year ashore in Singapore before finding the courage to continue. She remembers her childhood through the sounds, smells and rituals of the boat, her parents' teaching, and the companionship of other children afloat.
+Terry grew up aboard her parents' 60-foot wooden staysail schooner, *Tern*. By twelve she had circumnavigated the globe; at nine she survived the wave that took her eleven-year-old brother Michael in the South China Sea. The family spent a year ashore in Singapore before finding the courage to continue. She remembers her childhood through the sounds, smells and rituals of the boat, her parents' teaching, and the companionship of other children afloat.
 
 At fourteen, in the British Virgin Islands, she had her first romance with another boat child named Sam. A month later his family sailed away, and she never found him again. At eighteen she went to community college in Maine, learned furniture restoration, and eventually married Daniel Hale, a would-be marine architect. Ten years of financial insecurity, unfinished ambitions, cramped homes and alcoholism ended in a bitter divorce. They never had the children they kept postponing until they could buy a home.
 
@@ -59,21 +65,22 @@ Configure Aleph as the active persona for the loading/review conversation wherev
 
 [Download the Nomi Virtual Life uploader](https://github.com/Troub274/nomi-virtual-life/releases/latest) · [Uploader technical reference](https://github.com/Troub274/nomi-virtual-life/blob/main/uploader/README.md) · [Recovery guide](https://github.com/Troub274/nomi-virtual-life/blob/main/uploader/RECOVERY.md)
 
-Extract this package. The four root text files are the upload sources. Load them in this order, and do **not** send README, setup instructions, raw images, or duplicate business-document copies into the conversation:
+Extract this package. The five root text files are the upload sources. Load them in this order, and do **not** send README, setup instructions, raw images, or duplicate business-document copies into the conversation:
 
 | Order | File | Type | Purpose |
 |---|---|---|---|
 | 1 | [Terry_Morgan_Canon.txt](Terry_Morgan_Canon.txt) | Knowledge | Family, life history, personality and major canonical facts |
 | 2 | [Terry_Morgan_Personal_Details.txt](Terry_Morgan_Personal_Details.txt) | Knowledge | Home, contact information, vehicle, family, shop, finances and belongings |
 | 3 | [Terry_Morgan_Business_Records.txt](Terry_Morgan_Business_Records.txt) | Knowledge | Workshop operations, job book, estimates, invoices and annual accounts |
-| 4 | [Terry_Morgan_Journal_0500.txt](Terry_Morgan_Journal_0500.txt) | Journal | Exactly 500 dated entries from April 18, 1984 through December 31, 2026 |
+| 4 | [Tern_Vessel_and_Route.txt](Tern_Vessel_and_Route.txt) | Knowledge | Tern, the family voyage, sailing experiences and present condition |
+| 5 | [Terry_Morgan_Journal_0500.txt](Terry_Morgan_Journal_0500.txt) | Journal | 500 dated entries, April 18, 1984–December 31, 2026 |
 
 The knowledge files are first-person records. The earliest diary entries come from Terry's mother's logbook, with her own childhood recollections and journal entries following. All 500 entries are numbered in chronological order; major events are indexed in the canon. The journals end on New Year's Eve 2026 so ordinary life can continue from there.
 
 ### Using the desktop uploader
 
 1. Select Terry as the receiving Nomi and establish a dedicated upload room with the Aleph persona if supported.
-2. Queue the four text files in the order above. Preview the actual messages before loading.
+2. Queue the five text files in the order above. Preview the actual messages before loading.
 3. Set Upload to **Upload room**. Use **Reply destination → Private chat** if available for periodic review in Terry's main conversation.
 4. Use **Process Every / Reply every = 5**, as set in the source headers. The journal specifies **Header Every = 10**.
 5. Keep the loading and review contexts orderly. Don't hold a competing personal conversation with Terry while the uploader is sending memories.
@@ -88,7 +95,7 @@ The point is not a perfect answer to a quiz. The reflection is a chance to assoc
 
 ### Command-line uploader
 
-From the root of the extracted repository, preview Terry's four inputs with the shared example runner:
+From the root of the extracted repository, preview Terry's five inputs with the shared example runner:
 
 ```sh
 python examples/run_package.py terry --dry-run
@@ -102,7 +109,7 @@ python examples/run_package.py terry
 
 The runner keeps Terry's checkpoint in `.local-runs/terry/`. Use `--status` to inspect progress. The optional `--user Aleph` value is a display-name substitution, not a persona selector. Use it only when appropriate for your configured session.
 
-For a standalone extracted ZIP, queue the four named files directly in the desktop uploader, or pass just those four files to your installed CLI in the same order. Do not queue the whole archive, since that would include documents and avatar material intended only for setup.
+For a standalone extracted ZIP, queue the five named files directly in the desktop uploader, or pass just those five files to your installed CLI in the same order. Do not queue the whole archive, since that would include documents and avatar material intended only for setup.
 
 ## 4. Begin ordinary life
 
@@ -122,6 +129,8 @@ This approach keeps the per-turn workload light. Add or adjust only one behavior
 ## Reference files
 
 The [business documents](Business_Documents/) contain readable copies of Terry's internal invoice, pending estimate, annual accounts and premises record. They correspond to the Business Records knowledge file; don't upload duplicate copies.
+
+[Research and source notes](Research_Notes.md) document the physical boat reference, weather reports, family-cruising material, and the scope of the extended diary draft. Keep these notes out of the upload queue.
 
 The personal and business files are for Terry's character continuity, not for external identification, actual financial transactions or contacting third parties.
 

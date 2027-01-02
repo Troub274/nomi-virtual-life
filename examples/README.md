@@ -73,8 +73,8 @@ Choose a portrait to open that person’s story, setup instructions and files. E
 </td>
 <td width="33%" align="center" valign="top">
 <a href="terry/README.md"><img src="terry/Avatar/Terry_Anchor_Preview.webp" width="210" alt="Terry Morgan"><br><strong>Teresa “Terry” Morgan</strong></a><br>
-<sub>500 entries</sub>
-<p align="left">A lifelong sailor in Rockland, Maine, restoring antique furniture and classic yacht interiors. She grew up aboard a wooden ketch and keeps meticulous journals about her life.</p>
+<sub>500 or 4,000 entries</sub>
+<p align="left">A lifelong sailor in Rockland, Maine, restoring antique furniture and classic yacht interiors. She grew up aboard a wooden staysail schooner and keeps meticulous journals about her life.</p>
 </td>
 <td width="33%"></td>
 </tr>
@@ -149,7 +149,7 @@ The first command previews the upload. The second starts or resumes it. The stan
 
 ## Downloads and extras
 
-- [Terry Morgan](terry/README.md) — 500 journal entries, personal and business records, five avatar images, and an Aleph reflection persona. [Meet Terry](terry/MEET_TERRY.md) · [Download her package](terry/TERRY_UPLOADER.zip?raw=true).
+- [Terry Morgan](terry/README.md) — choose 500 or 4,000 journal entries, personal and business records, five avatar images, and an Aleph reflection persona. [Meet Terry](terry/MEET_TERRY.md) · [500-entry download](terry/TERRY_UPLOADER.zip?raw=true) · [4,000-entry extended edition](terry-extended/README.md).
 
 - [Olena Kovalenko](olena/README.md) — 1,500 diary memories, 500 family stories, five Mind Map dossiers, [eight portraits and three voice samples](olena/SETUP.md). [Meet Olena](olena/MEET_OLENA.md) · [Download her package](olena/OLENA_UPLOADER.zip?raw=true). Mature content; fictional composite, not the biography of a real survivor.
 

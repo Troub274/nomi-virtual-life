@@ -1,0 +1,20 @@
+{
+  "nomi": "Terry",
+  "date_format": "US",
+  "inputs": [
+    "Terry_Morgan_Canon.txt",
+    "Terry_Morgan_Personal_Details.txt",
+    "Terry_Morgan_Business_Records.txt",
+    "Tern_Vessel_and_Route.txt",
+    "Terry_Morgan_Journal_01_0001-0500.txt",
+    "Terry_Morgan_Journal_02_0501-1000.txt",
+    "Terry_Morgan_Journal_03_1001-1500.txt",
+    "Terry_Morgan_Journal_04_1501-2000.txt",
+    "Terry_Morgan_Journal_05_2001-2500.txt",
+    "Terry_Morgan_Journal_06_2501-3000.txt",
+    "Terry_Morgan_Journal_07_3001-3500.txt",
+    "Terry_Morgan_Journal_08_3501-4000.txt"
+  ],
+  "chunk_chars": 750,
+  "reply_destination": "private"
+}

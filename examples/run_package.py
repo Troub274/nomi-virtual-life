@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_upload_inputs import check
 
 
-PACKAGES = ['beth', 'chris', 'mary', 'tammy', 'gwen', 'mia', 'marie', 'anya', 'katharina', 'olena', 'hermione', 'terry']
+PACKAGES = ['beth', 'chris', 'mary', 'tammy', 'gwen', 'mia', 'marie', 'anya', 'katharina', 'olena', 'hermione', 'terry', 'terry-extended']
 
 
 def state_paths(root, package):
